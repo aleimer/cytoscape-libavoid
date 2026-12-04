@@ -15,7 +15,7 @@
     "",
     "@param cytoscape die Cytoscape-Factory, bei der die Erweiterung registriert wird"
   ],
-  "162d5667bf": [
+  "c2263ac775": [
     "Öffentliche API: registriert `cy.libavoid()` und exportiert, was eine Anwendung braucht.",
     "Andere Bausteine werden aus ihren Dateien importiert.",
     "",
@@ -28,6 +28,6 @@
     "  shared/              Geometrie, das einfache Graphmodell, Meldungen und",
     "                       Optionsprüfungen; von allen Ordnern genutzt, importiert nichts sonst",
     "",
-    "Jeder Ordner importiert nur aus den Ordnern unter ihm (npm run deps:check)."
+    "Jeder Ordner importiert nur aus den Ordnern unter ihm."
   ]
 }

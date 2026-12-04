@@ -11,7 +11,7 @@
  *   shared/              geometry, the plain graph model, messages and option
  *                        checks; used by all folders, imports nothing else
  *
- * Each folder only imports from the ones below it (npm run deps:check).
+ * Each folder only imports from the ones below it.
  */
 
 import type cytoscapeFactory from "cytoscape";

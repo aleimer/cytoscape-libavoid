@@ -11,7 +11,7 @@
  *   shared/              Geometrie, das einfache Graphmodell, Meldungen und
  *                        Optionsprüfungen; von allen Ordnern genutzt, importiert nichts sonst
  *
- * Jeder Ordner importiert nur aus den Ordnern unter ihm (npm run deps:check).
+ * Jeder Ordner importiert nur aus den Ordnern unter ihm.
  */
 
 import type cytoscapeFactory from "cytoscape";
