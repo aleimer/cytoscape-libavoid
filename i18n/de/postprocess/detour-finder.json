@@ -1,0 +1,77 @@
+{
+  "474aae09be": "Findet Umwege für Kanten, die nicht in eine dichte Lücke passen, siehe route-geometry.ts.",
+  "a23e50f170": "Die Lücke eines Umwegs ist mindestens so viele Male so breit wie die dichte...",
+  "2664840bda": "...und hat Platz für mindestens so viele Striche des Segments.",
+  "03c05d8a2f": "Die unbegrenzten Bereiche außerhalb der äußersten Knoten zählen als so viele Striche breit.",
+  "a3886ab0c6": "Was {@link findDetours} über die Routen hinaus wissen muss.",
+  "d7fcdd5978": "Abstand zwischen benachbarten Strichen (px).",
+  "823e4c81dc": "shapeBufferDistance von libavoid; die Umweg-Lücke hält ihn zu den Knoten ein.",
+  "5dd9bf8113": [
+    "Höchstens so viele Umwege, die Segmente mit der längsten Durchfahrt zuerst:",
+    "Jeder Checkpoint macht den zweiten libavoid-Lauf langsamer."
+  ],
+  "28882e01c5": "Eine Lücke zwischen Knoten quer zur Achse eines Segments.",
+  "ded6f3371a": "Wo die Lücke auf der {@link Segment.positionAxis} des Segments beginnt; kann -Infinity sein.",
+  "e31d7e732a": "Wo sie endet; kann Infinity sein.",
+  "e039ea9cad": "Ein Segment, das nicht in seine dichte Lücke passt.",
+  "ae9e3cfffc": "Das Segment, das einen Umweg bekommt.",
+  "0d450582f1": "Wie breit die dichte Lücke ist (px).",
+  "1b9794756c": [
+    "Findet Lücken zwischen Knoten, die mehr parallele Kanten nutzen, als hineinpassen. In",
+    "einer solchen Lücke bleiben die kurzen, lokalen Segmente; für jedes der übrigen wählt",
+    "es einen Punkt in der nächsten Lücke, die über die ganze Länge des Segments frei von",
+    "Knoten und deutlich breiter ist. Erneutes Routen mit diesen Punkten als Checkpoints",
+    "verlegt die Kanten dorthin.",
+    "",
+    "@param geometry die Routen eines libavoid-Laufs, bevor sie getrennt werden; unverändert",
+    "@param options  Abstand, Freiraum und die Höchstzahl an Umwegen",
+    "@returns Kanten-ID -> Checkpoint"
+  ],
+  "284e00aec7": "Die Suche hinter {@link findDetours}, mit der Buchführung über die Lücken, die schon Umwege bekommen haben.",
+  "41fcf53ed1": "Die zu durchsuchenden Routen; werden nie geändert.",
+  "fdf00d884b": "Siehe {@link findDetours}.",
+  "be14562305": "Wie viele Umwege jede Lücke bisher bekommen hat, um sie aufzureihen; Schlüssel aus Achse und Lückengrenzen.",
+  "32c7be4194": [
+    "@param geometry die zu durchsuchenden Routen",
+    "@param options  Abstand, Freiraum und die Höchstzahl an Umwegen"
+  ],
+  "3fe51b43bd": [
+    "Wählt einen Checkpoint für jede Kante, die nicht in ihre Lücke passt: die längsten",
+    "Segmente zuerst, höchstens `maxDetours`, nur wo eine deutlich breitere Lücke nahe ist.",
+    "",
+    "@returns Kanten-ID -> Checkpoint"
+  ],
+  "1b5fc1f566": [
+    "Die nächste freie Position in einer Lücke für einen Umweg, die danach als belegt zählt:",
+    "Umwege in dieselbe Lücke reihen sich von ihrer Seite zur dichten Lücke hin auf, aber nicht",
+    "über ihre Mitte hinaus.",
+    "",
+    "@param segment das Segment, das einen Umweg bekommt; seine Breite bestimmt den Schritt",
+    "@param gap     die Lücke, in die es geht, siehe {@link DetourFinder.nearestWideGap}",
+    "@returns die Position auf der {@link Segment.positionAxis} des Segments"
+  ],
+  "30d285aaca": [
+    "Die Segmente, die nicht in ihre Lücke passen. Pro Bündel überlappender innerer Segmente",
+    "bleiben die kürzesten, solange Platz ist; die übrigen werden verdrängt.",
+    "",
+    "@returns die verdrängten Segmente mit dem Platz ihrer Lücke, unsortiert"
+  ],
+  "e7f0a15294": "End-Segmente können ihren Knoten nicht verlassen, daher bekommen nur innere Segmente Umwege",
+  "8c32a8c492": [
+    "Die nächste Lücke quer zur Achse des Segments, die über die ganze Länge des Segments frei",
+    "ist (mit dem Freiraum zu den Knoten) und deutlich breiter als die dichte. Außerhalb der",
+    "äußersten Knoten ist immer Platz.",
+    "",
+    "@param segment     das Segment, das einen Umweg bekommt",
+    "@param crowdedRoom die Breite seiner dichten Lücke (px)",
+    "@returns die Lücke, eine unbegrenzte Seite endlich gemacht, oder undefined, wenn keine breit genug ist"
+  ],
+  "e410b6604a": "eine endliche ferne Seite für die unbegrenzten äußeren Bereiche",
+  "bdc80c5ce5": "die dichte Lücke selbst",
+  "de64d8953b": [
+    "Die Lücken zwischen den Knoten neben einem Segment, quer zu seiner Achse.",
+    "",
+    "@param segment das Segment, in dessen Spanne die Knoten hineinreichen müssen",
+    "@returns die Lücken von unten nach oben; die erste und letzte sind unbegrenzt"
+  ]
+}

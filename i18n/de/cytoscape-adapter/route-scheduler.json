@@ -1,0 +1,37 @@
+{
+  "4044403695": [
+    "Wann neu geroutet wird: höchstens ein Lauf pro Animation-Frame, und beim Ziehen eines",
+    "Knotens nach einer Ruhezeit (`dragRouteDelay`) und einer Pause (`dragRouteInterval`).",
+    "Weiß nichts über Cytoscape oder das Routing; sein Besitzer liefert beides."
+  ],
+  "d96c90cc37": "Was der Scheduler seinen Besitzer jedes Mal fragt, damit geänderte Optionen sofort gelten.",
+  "8fa794a540": "@returns true, solange ein Knoten gezogen wird",
+  "2e3c29eaf7": "@returns beim Ziehen: wie lange die Änderungen vor einem Lauf ruhen müssen (ms); 0 = keine Ruhezeit",
+  "2a91ab3297": "@returns beim Ziehen: wie lange bis zum nächsten Lauf gewartet wird (ms); <= 0 = keine Pause",
+  "b1e9d5d167": [
+    "Ruft im nächsten Animation-Frame zurück: requestAnimationFrame im Browser,",
+    "ein Timer in Node.js (Tests).",
+    "",
+    "@param callback wird einmal aufgerufen"
+  ],
+  "0e75389eb6": "Fasst viele Aufrufe von {@link RouteScheduler.schedule} zu einem Aufruf von `run` zusammen.",
+  "9e3bc89394": "Bei jedem schedule gefragt, siehe {@link ScheduleTiming}.",
+  "1da968cab2": "Was ein geplanter Lauf aufruft.",
+  "9e6bfa55a5": "Ein Lauf wartet auf seinen Frame (oder seine Pause); weitere schedule()-Aufrufe schließen sich ihm an.",
+  "7d4815eb5d": "Wartet beim Ziehen darauf, dass die Änderungen ruhen; jedes schedule() startet ihn neu.",
+  "a55e28eed1": "Gesetzt von {@link RouteScheduler.stop}; es läuft nichts mehr.",
+  "c6c7916792": [
+    "@param timing bei jedem schedule gefragt, damit geänderte Optionen sofort gelten",
+    "@param run    wird für jeden geplanten Lauf aufgerufen"
+  ],
+  "04d47b6620": [
+    "Fordert einen Lauf an. Ohne Ziehen kommt er im nächsten Frame. Beim Ziehen wartet er,",
+    "bis `restDelay()` lang kein schedule()-Aufruf kam, dann noch `pause()`."
+  ],
+  "f2e757dc78": "Verwirft, was geplant ist; spätere Aufrufe von {@link RouteScheduler.schedule} tun nichts.",
+  "c467c623a2": [
+    "Läuft im nächsten Frame, nach der Zieh-Pause, falls es eine gibt; schließt sich einem",
+    "schon wartenden Lauf an, statt einen zweiten hinzuzufügen."
+  ],
+  "5b064da474": "ein inzwischen begonnenes Ziehen wartet die Ruhezeit ab, z. B. nach den Style-Events eines mousedown"
+}

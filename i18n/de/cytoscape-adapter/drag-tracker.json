@@ -1,0 +1,24 @@
+{
+  "c441f45016": [
+    "Ob gerade ein Knoten gezogen wird, ohne bei jedem Change-Event `:grabbed` über den",
+    "ganzen Graphen zu selektieren."
+  ],
+  "7f47ef2b0f": "Die gegriffenen Knoten, aktuell gehalten über die Events `grab`, `free` und `remove`.",
+  "349673d326": "Die jetzt gegriffenen Knoten, soweit die Events es melden.",
+  "0a9415fbdf": "True, solange ein Knoten gegriffen ist. Prüft die gemerkten Knoten erneut, damit ein verpasstes `free` nicht hängen bleibt.",
+  "fa826cfc8d": [
+    "Beginnt mit den jetzt gegriffenen Knoten, z. B. wenn das Zuhören während eines Ziehens beginnt.",
+    "",
+    "@param cy der Graph, aus dem die gegriffenen Knoten gelesen werden"
+  ],
+  "f051aa5407": [
+    "Listener für `grab`.",
+    "",
+    "@param event sein Ziel ist der gegriffene Knoten"
+  ],
+  "49ee2e5129": [
+    "Listener für `free` und `remove`.",
+    "",
+    "@param event sein Ziel ist der losgelassene oder entfernte Knoten"
+  ]
+}

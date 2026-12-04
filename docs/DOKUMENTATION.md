@@ -1,6 +1,6 @@
 # cytoscape-libavoid – Entwicklerdokumentation
 
-Version 1.0.1 · für Cytoscape.js ≥ 3.2 · libavoid-js 0.5.0-beta.5
+Version 1.0.1 · für Cytoscape.js ≥ 3.2 · libavoid-js 0.5.0
 
 `cytoscape-libavoid` ist eine Cytoscape.js-Erweiterung, die Kanten mit
 [libavoid](https://www.adaptagrams.org/documentation/libavoid.html) routet,
@@ -62,13 +62,11 @@ und Prozessdiagramme: Pfeile im Taxi-Stil, die um Knoten herumführen.
 cytoscape-libavoid/
 ├── src/                             das Plugin (TypeScript), zum Kopieren in andere Projekte
 │   ├── index.ts                     öffentliche API: Registrierung von cy.libavoid(), Exporte für Anwendungen
-│   ├── routing.worker.ts            Einstieg für das optionale Routing im Web Worker
 │   ├── shared/                      Basis für alle Ordner: Geometrie, Datenmodell, Meldungen und Prüfung der Optionen
 │   ├── cytoscape-adapter/           einziger Ordner, der Cytoscape kennt: Klasse LibavoidRouting, Optionen, Route → Style, Klasse EdgeStyler
 │   ├── routing/                     Routing-Logik: Klasse EdgeRouter, Schnittstelle RoutingBackend, Klasse LocalRouter
 │   ├── postprocess/                 Nachbearbeitung auf einer RouteGeometry: simplify, Auseinanderschieben, Umwege, breiteste Kante mittig, Qualität
 │   ├── libavoid/                    libavoid-Anbindung: loadLibavoid, Klasse LibavoidSession, Typen
-│   ├── worker/                      Web Worker: Nachrichten, Klasse WorkerRouter
 │   └── README.md                    Einbindungsanleitung (englisch)
 ├── demo/
 │   ├── index.html                   Interaktive Demo (Materialfluss)
@@ -90,7 +88,7 @@ cytoscape-libavoid/
 ├── scripts/serve.ts                 Mini-Webserver für die Demo
 ├── scripts/deps.ts                  Importgraph und Schichtprüfung (npm run deps, deps:check)
 ├── scripts/style-check.ts           Stilregeln für src/ (Teil von npm run lint)
-├── test/                            Tests (node:test): routing, separation, route-style, plugin, scheduling, worker, memory + helpers.ts; e2e/ im Browser
+├── test/                            Tests (node:test): routing, separation, route-style, plugin, scheduling, memory + helpers.ts; unit/ Jasmine-Specs je Modul (Karma); e2e/ im Browser
 ├── .github/workflows/               ci.yml (Typprüfung, TypeScript 5.0, Format, Lint, Schichten, Tests, e2e), pages.yml (Demo)
 ├── tsconfig.json                    Typprüfung (npm run typecheck) mit üblichen App-Einstellungen
 ├── tsconfig.strict.json             src/ mit allen Strenge-Optionen
@@ -269,7 +267,7 @@ Mögliche `routingOptions` (libavoid):
 |---|---|---|---|
 | `live` | `boolean` | `true` | Bei Änderungen am Graphen automatisch neu routen. Bei `false` routen Sie selbst mit `routing.refresh()`. |
 | `rerouteOnDrag` | `boolean` | `true` | Nur bei `live`: auch während des Ziehens routen. Bei `false` erst beim Loslassen. |
-| `dragRouteInterval` | `number` (ms) `\| 'auto'` | `'auto'` | Nur bei `rerouteOnDrag`: Mindestpause zwischen zwei Läufen während des Ziehens. `auto` = so lange, wie der letzte Lauf den Haupt-Thread belegt hat; das Routing belegt dann höchstens etwa die Hälfte der Zeit und das Ziehen bleibt flüssig. Mit `worker` keine Pause. `0` = in jedem Frame routen. Beim Loslassen wird immer die Endposition geroutet. |
+| `dragRouteInterval` | `number` (ms) `\| 'auto'` | `'auto'` | Nur bei `rerouteOnDrag`: Mindestpause zwischen zwei Läufen während des Ziehens. `auto` = so lange, wie der letzte Lauf den Haupt-Thread belegt hat; das Routing belegt dann höchstens etwa die Hälfte der Zeit und das Ziehen bleibt flüssig. `0` = in jedem Frame routen. Beim Loslassen wird immer die Endposition geroutet. |
 | `dragRouteDelay` | `number` (ms) | `0` | Nur bei `rerouteOnDrag`: erst routen, wenn die gezogenen Knoten so lange ruhen, statt während der Bewegung. `0` = aus. Beim Loslassen wird sofort geroutet. |
 | `hideEdgesOnDrag` | `boolean` | `false` | Kanten gezogener Knoten ab der ersten Bewegung ausblenden (`line-opacity` und `text-opacity` 0), bis eine Route für die neue Position anliegt, statt veraltete Routen zu zeigen. Passt zu `dragRouteDelay` oder `rerouteOnDrag: false`. Eigene Bypässe dieser beiden Eigenschaften kommen beim Einblenden zurück; welche, die während des Ausblendens gesetzt werden, gehen verloren. |
 
@@ -278,8 +276,7 @@ Mögliche `routingOptions` (libavoid):
 | Option | Typ | Standard | Beschreibung |
 |---|---|---|---|
 | `wasmUrl` | `string` | – | URL von `libavoid.wasm`, siehe [Abschnitt 4](#4-die-webassembly-datei). Wirkt nur beim ersten Laden der Seite. |
-| `libavoid` | `object` | – | Bereits geladene libavoid-js-Instanz (`AvoidLib.getInstance()`). Überspringt das Laden. Nicht mit `worker`. |
-| `worker` | `Worker` | – | Routet in diesem Web Worker (mit `routing.worker.ts`) statt im Haupt-Thread, siehe [Routing im Web Worker](#routing-im-web-worker). |
+| `libavoid` | `object` | – | Bereits geladene libavoid-js-Instanz (`AvoidLib.getInstance()`). Überspringt das Laden. |
 
 ## 7. Daten an Knoten und Kanten
 
@@ -327,8 +324,7 @@ liegt am Rand der Quelle, der letzte am Rand des Ziels.
 
 #### `refresh()` → `Promise<Map<string, Point[]>>`
 
-Routet alle passenden Kanten, setzt die Styles und löst `avoidrouted` aus, im
-Haupt-Thread oder im Worker. Läuft gerade ein Lauf, wartet `refresh()` auf
+Routet alle passenden Kanten, setzt die Styles und löst `avoidrouted` aus. Läuft gerade ein Lauf, wartet `refresh()` auf
 einen neuen mit dem aktuellen Stand. Fehler lehnen das Promise ab. Bei
 `live: true` müssen Sie `refresh()` normalerweise nicht selbst aufrufen.
 
@@ -354,7 +350,7 @@ Führt die übergebenen Optionen mit den aktuellen zusammen, prüft sie und
 routet neu. Ungültige Optionen (z. B. ein negativer Abstand oder ein
 unbekannter libavoid-Parameter) wirft `setOptions()` sofort; Fehler beim
 Routen kommen als Event `avoiderror`. Ein Wechsel von `live` bindet die
-Event-Listener an oder löst sie. `wasmUrl`, `libavoid` und `worker` wirken nach
+Event-Listener an oder löst sie. `wasmUrl` und `libavoid` wirken nach
 dem Erzeugen nicht mehr.
 
 ```js
@@ -370,8 +366,7 @@ Liefert das Datenmodell, das an den Routing-Kern geht (siehe
 
 Beendet das Routing: Listener werden entfernt, die gesetzten Style-Bypässe
 gelöscht und die Kanten zeigen wieder ihren Stylesheet-Stil. Danach gibt
-`cy.libavoid()` eine neue Instanz zurück. Ein `worker` läuft weiter (er gehört
-der Anwendung). `cy.destroy()` beendet das Routing automatisch mit.
+`cy.libavoid()` eine neue Instanz zurück. `cy.destroy()` beendet das Routing automatisch mit.
 
 ### 8.4 Weitere Exporte
 
@@ -379,7 +374,6 @@ der Anwendung). `cy.destroy()` beendet das Routing automatisch mit.
 import cytoscapeLibavoid, {
   LibavoidRouting, DEFAULT_OPTIONS,
   loadLibavoid, EdgeRouter, DEFAULT_ROUTING_OPTIONS, measureRoutes,
-  WorkerRouter,
 } from './cytoscape-libavoid';
 ```
 
@@ -392,13 +386,12 @@ import cytoscapeLibavoid, {
 | `EdgeRouter` | `routing/edge-router.ts` | Routet ein Datenmodell ohne Cytoscape, siehe 8.5 |
 | `DEFAULT_ROUTING_OPTIONS` | `routing/options.ts` | Standardwerte der Routing-Optionen (eingefroren) |
 | `measureRoutes(routes, model)` | `postprocess/route-quality.ts` | `{ overlapLength, crossings, length }` einer Routenmenge, zum Vergleichen |
-| `WorkerRouter` | `worker/worker-router.ts` | Asynchrones Gegenstück zu `EdgeRouter` in einem Worker mit `routing.worker.ts`: `new WorkerRouter(worker, wasmUrl)`, `route(model, options)`, `busy`, `dispose()` |
 
 Dazu die Typen `LibavoidOptions`, `EdgeSides`, `RoutedEventInfo`,
 `RoutingOptions` (= `PluginRoutingOptions` & `RawLibavoidOptions`),
 `GraphModel`, `GraphNode`, `GraphEdge`, `Point`, `Side`,
-`RouteQuality`, `RoutingWorker` sowie `RoutingBackend` und `RouteResult`, die
-gemeinsame Schnittstelle von `WorkerRouter` und dem Routing im Haupt-Thread.
+`RouteQuality` sowie `RoutingBackend` und `RouteResult`, die Schnittstelle,
+über die das Plugin routet (umgesetzt von `LocalRouter`).
 Weitere Bausteine (z. B. `EdgeStyler`, `segmentStyleFor`, `separateOverlaps`,
 `LibavoidSession`) gehören nicht zur öffentlichen API; wer sie braucht,
 importiert sie aus ihrer Datei.
@@ -463,8 +456,8 @@ Ungültige Optionen wirft schon `new EdgeRouter()`; `router.options` ist eingefr
 | `avoiderror` | `cy` | `Error` | wenn ein automatischer Lauf (durch eine Änderung am Graphen ausgelöst) fehlschlägt |
 
 - `edgeCount`: Anzahl gerouteter Kanten
-- `routingMs`: Zeit für das Routing (libavoid plus Nachbearbeitung), im Haupt-Thread oder im Worker
-- `totalMs`: vom Start des Laufs bis zu den gesetzten Styles, mit Worker inklusive Hin- und Rückweg
+- `routingMs`: Zeit für das Routing (libavoid plus Nachbearbeitung)
+- `totalMs`: vom Start des Laufs bis zu den gesetzten Styles, inklusive Warten auf das Laden von libavoid
 
 ```js
 cy.on('avoidrouted', (evt, info) => {
@@ -682,38 +675,6 @@ const d = (pts) => 'M' + pts.map((p) => `${p.x},${p.y}`).join('L');
 const pfade = [...routing.routes].map(([id, pts]) => `<path id="${id}" d="${d(pts)}"/>`);
 ```
 
-### Routing im Web Worker
-
-Bei großen Graphen dauert ein Lauf 100 ms bis 1 s (siehe
-[Performance](#12-performance)) und blockiert so lange die Seite. Mit einem
-Worker baut der Haupt-Thread nur das Modell und setzt die Styles; libavoid
-läuft im Worker.
-
-```ts
-const worker = new Worker(new URL('./cytoscape-libavoid/routing.worker', import.meta.url), { type: 'module' });
-const routing = cy.libavoid({ worker, wasmUrl: 'libavoid.wasm' });
-await routing.ready;
-```
-
-- Angular, Vite und webpack 5 erkennen das Muster `new Worker(new URL(...), …)`
-  und bündeln `routing.worker.ts` als eigene Datei. Bei esbuild ohne dieses
-  Feature den Worker als eigenen Einstiegspunkt bauen (so macht es
-  `scripts/build-demo.ts`).
-- `wasmUrl` wird vor dem Senden gegen die Seiten-URL aufgelöst, denn der
-  Worker würde relative URLs gegen sein eigenes Skript auflösen.
-- Es ist immer nur eine Anfrage unterwegs. Änderungen in der Zwischenzeit
-  werden gesendet, sobald die Antwort da ist; bei schnellen Änderungen wird so
-  immer der neueste Stand geroutet.
-- `dragRouteInterval: 'auto'` legt mit Worker keine Pause ein, weil der
-  Haupt-Thread nicht blockiert.
-- Mehrere Instanzen dürfen sich einen Worker teilen. Das Plugin beendet ihn
-  nicht; bei Bedarf `worker.terminate()` selbst aufrufen.
-
-Im Angular-Benchmark (Graph M) läuft das Ziehen mit Worker mit
-175 fps statt 87 fps ohne, ohne lange Tasks im Haupt-Thread; Knoten
-hinzufügen und entfernen kostet 48 ms statt 650 ms Skriptzeit. Die Demo nutzt
-den Worker mit `?worker=1`.
-
 ## 12. Performance
 
 Ein Lauf routet immer den kompletten Graphen neu. Gemessen mit `npm run perf`
@@ -727,9 +688,7 @@ des Angular-Benchmarks:
 | L: 300 Knoten, 488 Kanten | ~520 ms | ~1200 ms |
 
 Die Umwege (`detourCrowdedAreas`) brauchen einen zweiten libavoid-Lauf und
-verdoppeln damit etwa die Zeit; `separateOverlaps` kostet ~15 %. Bei großen
-Graphen ist der Worker (siehe [Routing im Web Worker](#routing-im-web-worker))
-der richtige Weg, dann bleibt alles außerhalb des Haupt-Threads;
+verdoppeln damit etwa die Zeit; `separateOverlaps` kostet ~15 %.
 `detourCrowdedAreas: false` spart den zweiten Lauf.
 
 Im Browser liegen die Zeiten in derselben Größenordnung. Fast die gesamte Zeit
@@ -813,7 +772,6 @@ Repo-Ordner gestartet wird.
 | Verzögerung | `dragRouteDelay`, Start 600 ms: erst routen, wenn der Knoten so lange ruht, damit langsames Ziehen nicht ständig neu routet |
 | Kanten beim Ziehen ausblenden | `hideEdgesOnDrag`, zu Beginn an |
 | Label auf längstem Segment | `labelPosition: 'longest-segment'` (Kantenbeschriftung = Menge) |
-| Worker | routet in einem Web Worker (`worker`, lädt die Seite mit `?worker=1` neu) |
 | Knoten ziehen | Live-Routing |
 
 Unten rechts zeigt die Demo die Werte aus dem Event `avoidrouted`.
@@ -826,6 +784,7 @@ genau so, wie es ein anderes Projekt tut, und eignet sich als Vorlage.
 ```sh
 npm install
 npm test            # Tests (node:test), inkl. Integrationstest mit headless Cytoscape
+npm run test:unit   # Unit-Specs je Modul (test/unit/**/*.spec.ts, Jasmine) in headless Chrome mit Karma
 npm run test:e2e    # zieht Knoten der Demo in Chrome (playwright-core, nutzt das installierte Chrome)
 npm run lint        # oxlint und die Stilregeln von src/ (scripts/style-check.ts)
 npm run format      # dprint; format:check prüft nur
@@ -849,7 +808,7 @@ Aufbau des Quellcodes (eine Klasse pro Datei, nach Aufgabe in Ordnern):
 | `shared/geometry.ts` | – | `Point`, `Rect`, `Side`, `Axis` und Hilfen dazu (`extentOf`, `halfSize`, `sideFacing`, `sideCentre`), von allen Teilen genutzt. |
 | `shared/graph.ts` | – | Das einfache Datenmodell (`GraphModel`, `GraphNode`, `GraphEdge`), `isObstacle`, `nodesById`, `routableEdges`. |
 | `shared/errors.ts` | – | `pluginError()` / `pluginMessage()` mit dem Namen des Plugins, Prüfungen für Optionen. |
-| `cytoscape-adapter/libavoid-routing.ts` | `LibavoidRouting` | Plugin: auf Änderungen hören, routen (im Haupt-Thread oder im Worker), Ergebnisse anwenden. |
+| `cytoscape-adapter/libavoid-routing.ts` | `LibavoidRouting` | Plugin: auf Änderungen hören, routen, Ergebnisse anwenden. |
 | `cytoscape-adapter/options.ts` | – | `LibavoidOptions`, `DEFAULT_OPTIONS`, `RoutedEventInfo`. |
 | `cytoscape-adapter/snapshot.ts` | – | Liest das Modell aus `cy` (sichtbare Hindernisse und Kanten). |
 | `cytoscape-adapter/route-style.ts` | – | Route → Cytoscape-Style (`segmentStyleFor`, reine Geometrie), Beschriftungsposition. |
@@ -869,24 +828,21 @@ Aufbau des Quellcodes (eine Klasse pro Datei, nach Aufgabe in Ordnern):
 | `postprocess/widest-edge-centring.ts` | – | `centreWidestEdges(geometry)`: setzt die breiteste von mehr als zwei Kanten an einer Knotenseite in deren Mitte (siehe 10.2). |
 | `postprocess/route-quality.ts` | – | `measureGeometry(geometry)`: Überlappung, Kreuzungen und Länge, zum Vergleichen. |
 | `libavoid/load.ts` | – | Lädt die `.wasm` einmalig. |
-| `libavoid/api.ts` | – | Typen des genutzten Teils der libavoid-js-API. |
+| `libavoid/api.ts` | – | Die genutzten Typen aus den Typings von libavoid-js und die Namen der Routing-Parameter und -Optionen. |
 | `libavoid/libavoid-session.ts` | `LibavoidSession` | Ein Routing-Lauf mit der libavoid-API, gibt danach deren Speicher frei. |
-| `worker/messages.ts` | – | Nachrichten zwischen Plugin und Worker (`RouteRequest`, `RouteResponse`) und `RoutingWorker`, der Teil eines Workers, der sie sendet und empfängt. |
-| `worker/answer-route-request.ts` | – | `answerRouteRequest()`: die Seite des Workers, beantwortet eine Anfrage. |
-| `worker/worker-router.ts` | `WorkerRouter` | `RoutingBackend` im Worker: schickt Anfragen und ordnet die Antworten zu. |
-| `routing.worker.ts` | – | Einstieg des Web Workers: beantwortet `RouteRequest`s mit `answerRouteRequest()`. |
 
-Wichtig beim Arbeiten mit libavoid-js: Jedes mit `new` erzeugte Objekt liegt im
-WebAssembly-Speicher und muss mit `.delete()` freigegeben werden. Dasselbe gilt
-für Objekte, die Methoden zurückgeben: libavoid-js nutzt embind, das Kopien
-herausgibt, z. B. `displayRoute()` (eine `PolyLine`) und `at(i)` (ein `Point`).
+Wichtig beim Arbeiten mit libavoid-js: Der Router liegt im
+WebAssembly-Speicher und muss mit `.delete()` freigegeben werden. Ihm gehört
+alles, was mit `router.addShape()`, `shape.addPin()` und
+`router.addConnector()` hinzukommt; `router.delete()` gibt es mit frei.
+Verbindungsenden und Checkpoints sind einfache Objekte (`{ x, y }`,
+`{ shape, pin }`), und `displayRoute()` gibt ein gewöhnliches Array von Punkten
+zurück, das nicht freigegeben werden muss.
 
-All das übernimmt `LibavoidSession`: Hilfsobjekte merkt sie sich und gibt sie in
-`dispose()` frei, zurückgegebene Kopien gibt sie sofort nach dem Auslesen frei,
-und Objekte, die dem libavoid-Router gehören (Shapes, Pins, Connectors), werden
-mit dem Router freigegeben. `EdgeRouter.route()` ruft `dispose()` im
-`finally`-Block auf. Der Test `test/memory.test.ts` prüft, dass alle
-zurückgegebenen Kopien freigegeben werden.
+`LibavoidSession` legt pro Routing-Lauf einen Router an und gibt ihn in
+`dispose()` frei; `EdgeRouter.route()` ruft `dispose()` im `finally`-Block auf.
+Der Test `test/memory.test.ts` prüft, dass jeder Router eines Laufs danach
+freigegeben ist.
 
 Formatiert wird mit dprint (`npm run format`, Prüfung: `npm run format:check`,
 Einstellungen in `dprint.json`). Code-Stil:

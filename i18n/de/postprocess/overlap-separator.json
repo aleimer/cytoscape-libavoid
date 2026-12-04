@@ -1,0 +1,67 @@
+{
+  "53f2a930df": "Schiebt parallele Segmente auseinander, die übereinanderliegen, siehe route-geometry.ts.",
+  "360448e91b": "Höchstens so viele Runden über alle Bündel; das Verschieben eines Bündels kann neue Überlappungen erzeugen.",
+  "f5aee4248e": [
+    "Ein Bündel, das nicht passt, wird in Schritten von 1/SQUEEZE_STEPS seiner idealen Breite",
+    "gestaucht, bis hinunter zu {@link MIN_SQUEEZE_STEPS} davon; darunter bleibt es, wie es ist."
+  ],
+  "1acd820edc": "Die stärkste Stauchung eines Bündels, in Schritten von 1/{@link SQUEEZE_STEPS}.",
+  "8efe21a99d": [
+    "Schiebt parallele Segmente verschiedener Kanten auseinander, deren Striche sich überlappen.",
+    "Nur orthogonale Routen; andere Segmente bleiben, wie sie sind.",
+    "",
+    "@param geometry die Routen; werden direkt geändert",
+    "@param spacing  Abstand zwischen benachbarten Strichen (px)"
+  ],
+  "c318dab09a": [
+    "{@link separateOverlaps} für einfache Routen.",
+    "",
+    "@param routes  Kanten-ID -> Routenpunkte; unverändert",
+    "@param model   der Graph, zu dem die Routen gehören, für Kantenbreiten und Knoten",
+    "@param spacing Abstand zwischen benachbarten Strichen (px)",
+    "@returns getrennte Kopien der Routen"
+  ],
+  "621f3e8c6a": "Die Arbeit hinter {@link separateOverlaps}.",
+  "434002c145": "Die zu ändernden Routen.",
+  "0761da1e33": "Abstand zwischen benachbarten Strichen (px).",
+  "5ff5b82e06": [
+    "@param geometry die zu ändernden Routen",
+    "@param spacing  Abstand zwischen benachbarten Strichen (px)"
+  ],
+  "a1ef8b4ae9": [
+    "Schiebt jedes überlappende Bündel auseinander, wo das die Überlappungen verringert, in",
+    "bis zu {@link MAX_PASSES} Durchgängen, bis einer nichts mehr ändert. Ändert die Geometrie direkt."
+  ],
+  "ce55694c53": [
+    "Schiebt ein Bündel auseinander, wenn das die Überlappungen um es herum verringert, sonst zurück.",
+    "",
+    "@param bundle überlappende Segmente, siehe {@link RouteGeometry.overlappingBundles}; wird direkt sortiert",
+    "@returns true, wenn das Bündel verschoben wurde"
+  ],
+  "af9e4ccc35": "ein Gewinn kürzer als sich berührende Ecken zählt nicht",
+  "e7c89391db": [
+    "Verschiebt die beweglichen Segmente eines Bündels; feste bleiben.",
+    "",
+    "@param bundle    die Segmente",
+    "@param positions eine neue Position für jedes, in derselben Reihenfolge"
+  ],
+  "239a74c7de": [
+    "Neue Positionen für ein Bündel, nach Breite und Abstand um seine aktuelle Mitte verteilt",
+    "und innerhalb des freien Intervalls jedes Segments gehalten. Rechnet nur; nichts bewegt sich.",
+    "",
+    "@param bundle die Segmente, in ihrer Reihenfolge quer zur Achse",
+    "@returns eine Position für jedes, so wenig wie möglich gestaucht; undefined, wenn selbst",
+    "  die am stärksten gestauchte Verteilung nicht passt"
+  ],
+  "9cdff0c009": "die volle Verteilung, wenn sie passt, sonst so wenig wie möglich gestaucht",
+  "2f7f4bc317": [
+    "Reihenfolge der Segmente eines Bündels quer zur Achse. Segmente behalten die Reihenfolge",
+    "von libavoid; Segmente auf derselben Linie werden danach geordnet, wohin ihre Nachbarn",
+    "führen, sodass ein Segment, dessen Nachbarn zu kleineren Koordinaten führen, zuerst kommt.",
+    "",
+    "@param a ein Segment des Bündels",
+    "@param b ein anderes",
+    "@returns negativ, wenn `a` zuerst kommt, positiv, wenn `b`; bei Gleichstand entscheidet die Kanten-ID"
+  ],
+  "49e222d4cc": "-2 … 2: wohin die Nachbarn des Segments führen, relativ zu seiner Position"
+}

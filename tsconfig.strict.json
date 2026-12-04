@@ -20,9 +20,9 @@
     "allowUnreachableCode": false,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    // libavoid-js ships broken .d.ts files
+    // as in Angular / Vite templates; needed for libavoid-js's typings with TypeScript < 5.2 (src/README.md)
     "skipLibCheck": true,
     "noEmit": true
   },
-  "files": ["src/index.ts", "src/routing.worker.ts"]
+  "files": ["src/index.ts"]
 }

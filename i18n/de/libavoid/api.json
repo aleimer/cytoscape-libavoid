@@ -1,0 +1,11 @@
+{
+  "acc26bbfe2": [
+    "Die libavoid-js-Typen, die dieses Paket nutzt, aus den eigenen Typings von libavoid-js,",
+    "und die Namen der Routing-Parameter und -Optionen von libavoid, damit Optionen geprüft",
+    "werden können, bevor libavoid geladen ist."
+  ],
+  "b4ae4b069e": "Ein RoutingParameter-Name von libavoid; mit {@link ROUTING_PARAMETER_NAMES} abgleichen.",
+  "76a41b60f5": "Alle {@link RoutingParameterName}s, damit Optionen geprüft werden können, bevor libavoid geladen ist.",
+  "f47e66d6e4": "Ein RoutingOption-Name von libavoid; mit {@link ROUTING_OPTION_NAMES} abgleichen.",
+  "1fa5c8b44b": "Alle {@link RoutingOptionName}s, damit Optionen geprüft werden können, bevor libavoid geladen ist."
+}

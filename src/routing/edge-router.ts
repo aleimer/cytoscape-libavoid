@@ -4,7 +4,7 @@
  * renderers.
  */
 
-import type { Avoid, ConnEnd, ConnRef, ShapeRef } from "../libavoid/api";
+import type { Avoid, ConnEndLike, ConnRef, ShapeRef } from "../libavoid/api";
 import { LibavoidSession } from "../libavoid/libavoid-session";
 import { findDetours } from "../postprocess/detour-finder";
 import { separateOverlaps } from "../postprocess/overlap-separator";
@@ -269,11 +269,11 @@ export class EdgeRouter
     {
         const nodes: Map<string, GraphNode> = nodesById(model);
         // the connector end at `node`: a pin class of its shape, or the side centre facing `other`
-        const end: (node: GraphNode, sides: Side[] | undefined, other: GraphNode) => ConnEnd = (
+        const end: (node: GraphNode, sides: Side[] | undefined, other: GraphNode) => ConnEndLike = (
             node: GraphNode,
             sides: Side[] | undefined,
             other: GraphNode,
-        ): ConnEnd =>
+        ): ConnEndLike =>
         {
             const shape: ShapeRef | undefined = shapes.get(node.id);
             if (shape)
@@ -287,7 +287,7 @@ export class EdgeRouter
         {
             const source: GraphNode = defined(nodes.get(edge.source), `source node ${edge.source}`);
             const target: GraphNode = defined(nodes.get(edge.target), `target node ${edge.target}`);
-            const sourceEnd: ConnEnd = end(source, edge.sourceSides, target);
+            const sourceEnd: ConnEndLike = end(source, edge.sourceSides, target);
             connectors.set(edge.id, session.connectEnds(sourceEnd, end(target, edge.targetSides, source)));
         }
         return connectors;

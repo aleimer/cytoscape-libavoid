@@ -1,29 +1,12 @@
-/// <reference path="./libavoid-js.d.ts" />
-/*! cytoscape-libavoid uses libavoid-js (c) Vladyslav Hnatiuk and libavoid (c) Monash University,
- * both licensed under LGPL-2.1-or-later: https://github.com/Aksem/libavoid-js, https://github.com/mjwybrow/adaptagrams
- * See THIRD-PARTY-NOTICES.md and licenses/LGPL-2.1.txt of cytoscape-libavoid. */
-
 /** Loads the libavoid WebAssembly module, once per page. */
 
-import * as libavoidJs from "libavoid-js";
+import { AvoidLib } from "libavoid-js";
+import type { AvoidLibType } from "libavoid-js";
 import { pluginMessage } from "../shared/errors";
 import type { Avoid } from "./api";
 
-/** What libavoid-js exports; its own typings say `any`, see api.ts. */
-interface AvoidLibLoader
-{
-    /**
-     * Fetches and compiles the WebAssembly module.
-     *
-     * @param wasmUrl where libavoid.wasm is served; libavoid-js's default if left out
-     */
-    load(wasmUrl?: string | undefined): Promise<void>;
-    /** @returns the instance; only after {@link AvoidLibLoader.load} has resolved */
-    getInstance(): Avoid;
-}
-
 /** libavoid-js's loader, a singleton: the module can only be loaded once per page. */
-const AVOID_LIB: AvoidLibLoader = (libavoidJs as unknown as { AvoidLib: AvoidLibLoader; }).AvoidLib;
+const AVOID_LIB: AvoidLibType = AvoidLib;
 
 /** The load in progress or done, shared by all callers; null before the first call and after a failed one. */
 let loading: Promise<Avoid> | null = null;

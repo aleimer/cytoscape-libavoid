@@ -1,0 +1,122 @@
+{
+  "476f8d05b9": [
+    "Zeichnet Routen als Style-Bypass auf Cytoscape-Kanten, nach Art eines Stores: Die",
+    "öffentlichen Methoden ändern nur, wie jede Kante aussehen soll (`wanted`), und",
+    "allein render() schreibt den Unterschied nach Cytoscape. So muss keine Methode wissen,",
+    "was eine andere auf einer Kante hinterlassen hat, z. B. dass das Entfernen einer Route",
+    "auch das Ausblenden rückgängig machen muss."
+  ],
+  "31b80fed9d": "Ein Routen-Style samt seiner serialisierten Form, um Styles billig zu vergleichen.",
+  "cecf8ac42e": "Der Style-Bypass, siehe {@link segmentStyleFor}.",
+  "9927b2a83f": "`style` als JSON; gleiche Schlüssel bedeuten gleiche Styles.",
+  "f150e5a089": "Wie eine Kante aussehen soll; eine Kante ohne beides bleibt dem Stylesheet überlassen.",
+  "f44e915de2": "Der Segments-Style, der ihre Route zeichnet.",
+  "86cd699f9c": "Unsichtbar, bis ihre Route wieder aktuell ist, siehe `hideEdgesOnDrag`.",
+  "aff688efad": "Was {@link EdgeStyler.render} auf eine Kante geschrieben hat.",
+  "e81392d1c2": "Das beschriebene Element: Eine Kante, die entfernt und mit derselben ID neu hinzugefügt wird, ist ein neues Element ohne den Style.",
+  "338ee3526d": "Der Routen-Style, der jetzt auf der Kante liegt.",
+  "56fd61ebc4": "Gesetzt, solange sie ausgeblendet ist: die eigenen Bypasses der Anwendung für {@link HIDING_PROPERTIES}, die beim Wiedereinblenden zurückgegeben werden.",
+  "17d595bf18": "Das gewünschte Aussehen einer Kante, die das Plugin in Ruhe lässt.",
+  "30ffe72999": "Zeichnet Routen als Style-Bypass auf Cytoscape-Kanten, blendet Kanten aus, solange ihre Route veraltet ist, und macht beides rückgängig.",
+  "81c5e2dc3a": "Der Graph, dessen Kanten gestylt werden.",
+  "507ab84b81": "Zustand: Kanten-ID -> wie sie aussehen soll. Nur die öffentlichen Methoden ändern ihn.",
+  "6928264d40": "Kanten-ID -> was jetzt auf ihr steht. Nur {@link EdgeStyler.render} ändert das.",
+  "dfefa2749d": "Die Kanten, deren gewünschtes Aussehen (`wanted`) sich seit dem letzten render() geändert hat.",
+  "b54f91aa84": "@param cy der Graph, dessen Kanten gestylt werden",
+  "54ca9955b2": "entfernt, seit die Routen berechnet wurden",
+  "6a47f25c2b": [
+    "Blendet Kanten aus, bis {@link EdgeStyler.setRoutes} oder {@link EdgeStyler.unhideUpToDate}",
+    "ihre Route aktuell findet.",
+    "",
+    "@param edges die auszublendenden Kanten; nur solche mit Routen-Style werden ausgeblendet"
+  ],
+  "a7ea8ab98b": [
+    "Blendet die ausgeblendeten Kanten ein, deren Knoten noch dort sind, wo sie beim Berechnen der Routen waren.",
+    "",
+    "@param nodePositions die Knotenpositionen, für die die aktuellen Routen berechnet wurden"
+  ],
+  "69e0c5b7a1": "Gibt jeder bisher gestylten Kante ihr eigenes Aussehen aus dem Stylesheet zurück.",
+  "811083f53f": [
+    "Ändert das gewünschte Aussehen einer Kante; das nächste {@link EdgeStyler.render} schreibt es.",
+    "",
+    "@param edgeId die Kante",
+    "@param change die zu ändernden Felder; die übrigen behalten ihren gewünschten Wert"
+  ],
+  "ea8b6bf574": [
+    "Markiert die ausgeblendeten Kanten als sichtbar, deren Knoten dort sind, wo geroutet wurde, oder die nicht mehr existieren.",
+    "",
+    "@param nodePositions die Knotenpositionen, für die die aktuellen Routen berechnet wurden"
+  ],
+  "163ce6b72f": [
+    "Schreibt für die geänderten Kanten den Unterschied zwischen gewünschtem und",
+    "geschriebenem Aussehen, in einem Batch. Nur was sich unterscheidet, wird geschrieben:",
+    "Jedes Style-Update ist teuer und löst bei Compound-Knoten `style` auf allen Knoten aus."
+  ],
+  "c504b07daa": [
+    "Schreibt den Unterschied für eine Kante und aktualisiert ihre Einträge; eine Kante, die",
+    "nicht mehr existiert oder nichts mehr braucht, wird vergessen.",
+    "",
+    "@param edgeId eine geänderte Kante"
+  ],
+  "e64c13a582": "weg: nichts zu schreiben; eine neue Kante mit dieser ID beginnt beim Stylesheet",
+  "110c05b433": [
+    "Vergisst das gewünschte Aussehen einer Kante, sobald es {@link NOTHING_WANTED} ist, damit die Map nicht wächst.",
+    "",
+    "@param edgeId die Kante",
+    "@param wanted ihr gewünschtes Aussehen"
+  ],
+  "b3ca511f24": [
+    "Ersetzt den geschriebenen Routen-Style durch den gewünschten. Entfernt Eigenschaften,",
+    "die der neue Style nicht mehr setzt, z. B. Eckenradien oder Label-Abstände.",
+    "",
+    "@param edge die Kante, auf die geschrieben wird",
+    "@param from der Routen-Style, der jetzt auf ihr liegt, falls vorhanden",
+    "@param to   der zu schreibende Routen-Style; undefined = die eigene Linie des Stylesheets"
+  ],
+  "bba7c66b3b": [
+    "Eine ausgeblendete Kante behält `opacity`, damit Cytoscape sie weiter als sichtbar zählt",
+    "und sie geroutet wird: `line-opacity` blendet die Linie und beide Pfeile aus (die mit ihr",
+    "gezeichnet werden), `text-opacity` das Label samt Hintergrund."
+  ],
+  "f6d3aacb2c": "Eine der {@link HIDING_PROPERTIES}.",
+  "431304dc08": [
+    "Macht eine Kante unsichtbar.",
+    "",
+    "@param edge die auszublendende Kante",
+    "@returns die eigenen Bypasses der Anwendung für die Ausblend-Eigenschaften, für {@link unhideEdge}"
+  ],
+  "602ae47561": [
+    "Macht eine ausgeblendete Kante wieder sichtbar.",
+    "",
+    "@param edge        die einzublendende Kante",
+    "@param appBypasses was {@link hideEdge} für sie zurückgegeben hat; Eigenschaften ohne Wert gehen ans Stylesheet zurück"
+  ],
+  "e743072011": [
+    "Der Bypass der Kante für eine Style-Eigenschaft, den die Anwendung gesetzt hat. Cytoscape",
+    "markiert Eigenschaften mit Bypass im geparsten Style, den pstyle() zurückgibt; beides steht",
+    "nicht in seinen Typings.",
+    "",
+    "@param edge     die Kante",
+    "@param property ein Style-Eigenschaftsname",
+    "@returns der Bypass-Wert als Text, oder undefined, wenn die Eigenschaft aus dem Stylesheet kommt"
+  ],
+  "acc8c28da5": [
+    "Ob sich ein Knoten bewegt hat, seit die Routen berechnet wurden.",
+    "",
+    "@param node            der Knoten",
+    "@param routedPositions Knoten-ID -> Position beim Berechnen der Routen",
+    "@returns true, wenn er jetzt woanders ist; ein Knoten ohne geroutete Position zählt als bewegt"
+  ],
+  "9e170a1877": [
+    "Zeichnet jede geroutete Kante entlang ihrer Route, gibt den Kanten, die nicht mehr",
+    "geroutet werden, ihr eigenes Aussehen zurück und blendet die ausgeblendeten Kanten ein,",
+    "deren Route jetzt aktuell ist.",
+    "",
+    "@param routes        Kanten-ID -> Routenpunkte; Kanten, die fehlen, verlieren ihren Routen-Style",
+    "@param options       Eckenradius und Label-Position, siehe {@link segmentStyleFor}",
+    "@param nodePositions Positionen der Knoten, als die Routen berechnet wurden. Die",
+    "  Kantenenden werden relativ zu ihnen verankert, sodass Routen, die verspätet ankommen",
+    "  (z. B. nach dem Laden von libavoid), trotzdem an ihren Knoten beginnen und enden, falls",
+    "  diese sich inzwischen bewegt haben. Fehlende Knoten nutzen ihre aktuelle Position."
+  ]
+}

@@ -67,8 +67,8 @@ export class EdgeStyler
      * @param routes        edge id -> route points; edges not in it lose their route style
      * @param options       corner radius and label position, see {@link segmentStyleFor}
      * @param nodePositions positions of the nodes when the routes were computed. The
-     *   edge ends are anchored relative to them, so routes that arrive late (from a
-     *   worker) still start and end at their nodes if those moved in the meantime.
+     *   edge ends are anchored relative to them, so routes that arrive late (e.g. after
+     *   libavoid loaded) still start and end at their nodes if those moved in the meantime.
      *   Missing nodes use their current position.
      */
     setRoutes(

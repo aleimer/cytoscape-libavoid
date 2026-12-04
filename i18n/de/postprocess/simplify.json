@@ -1,0 +1,27 @@
+{
+  "c52a2267cc": "Bereinigt die Punkte, die libavoid zurückgibt.",
+  "885dc3d4e8": "libavoid gibt Gleitkomma-Rauschen wie 12.000000001 zurück; Koordinaten werden auf 1/1000 px gerundet.",
+  "83172d34f8": "Ein Punkt so nah an der Linie durch seine Nachbarn liegt auf ihr.",
+  "446cd3c815": [
+    "Rundet eine Koordinate auf 1/{@link COORDINATE_PRECISION} px. Auch SegmentIndex rundet damit",
+    "die Positionen, auf die er Segmente verschiebt, sodass verschobene und unverschobene Punkte gleich verglichen werden.",
+    "",
+    "@param value eine x- oder y-Koordinate",
+    "@returns die gerundete Koordinate"
+  ],
+  "6e67ceb8ca": [
+    "Rundet Gleitkomma-Rauschen weg und entfernt doppelte Punkte und Punkte, die auf einem",
+    "geraden Segment zwischen dessen Enden liegen.",
+    "",
+    "@param points eine Route, wie libavoid sie zurückgibt",
+    "@returns eine neue Route nur mit ihren Endpunkten und Knicken"
+  ],
+  "1b6bdf51d4": [
+    "Ob ein Pfad gerade durch seinen mittleren Punkt läuft.",
+    "",
+    "@param a der Punkt davor",
+    "@param b der zu prüfende Punkt",
+    "@param c der Punkt danach",
+    "@returns true, wenn `b` auf der Geraden von `a` nach `c` liegt und der Pfad bei `b` nicht umkehrt"
+  ]
+}

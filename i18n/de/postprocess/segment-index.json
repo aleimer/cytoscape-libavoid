@@ -1,0 +1,44 @@
+{
+  "4e06550d8e": "Räumlicher Index von Segmenten, damit benachbarte Segmente gefunden werden, ohne alle Paare zu vergleichen.",
+  "542301df2c": [
+    "Segmente, nach Achse und Position in Fächer einsortiert, damit die Segmente nahe einer",
+    "Position gefunden werden, ohne alle Paare zu vergleichen. Segmente werden nur über den",
+    "Index verschoben, sodass er nie veraltet."
+  ],
+  "581394ad0b": "Der breiteste Strich: Segmente, die weiter auseinanderliegen als seine halbe plus ihre eigene halbe Breite, können sich nicht berühren.",
+  "96ca4e27cd": "Fachbreite (px): breiter als jeder Strich, sodass eine Suche nach Überlappungen nur wenige Fächer ansieht.",
+  "0c3dbf127c": "Fachschlüssel (Achse und Fachnummer, siehe {@link SegmentIndex.key}) -> die Segmente darin.",
+  "c3e54c722e": "@param segments alle zu indexierenden Segmente; sie werden nur über {@link SegmentIndex.move} verschoben",
+  "ca314be3f2": [
+    "Segmente auf einer Achse, die zwischen zwei Koordinaten liegen. Es werden ganze Fächer",
+    "zurückgegeben, daher liegen manche bis zu ein Fach außerhalb: Aufrufer prüfen genau.",
+    "",
+    "@param axis die {@link Segment.positionAxis} der gesuchten Segmente",
+    "@param low  die kleinste Position",
+    "@param high die größte Position",
+    "@returns die Segmente, in keiner bestimmten Reihenfolge"
+  ],
+  "e357bb947e": [
+    "Segmente anderer Kanten, deren Striche ein Segment überlappen, siehe {@link Segment.overlapLength}.",
+    "",
+    "@param segment das Segment, mit dem verglichen wird",
+    "@returns die überlappenden Segmente, ohne `segment` selbst"
+  ],
+  "88a9e2aabc": [
+    "Verschiebt ein Segment auf eine neue Position auf seiner Achse, gerundet mit {@link roundCoordinate}.",
+    "Beide Punkte bewegen sich, sodass sich die Nachbarsegmente entsprechend dehnen.",
+    "",
+    "@param segment  ein indexiertes Segment",
+    "@param position die neue Position auf der {@link Segment.positionAxis}"
+  ],
+  "d630aa787c": [
+    "@param position eine Position auf einer beliebigen Achse",
+    "@returns die Nummer des Fachs, in das sie fällt"
+  ],
+  "80c60c4bb7": [
+    "@param segment ein indexiertes Segment",
+    "@returns der Schlüssel des Fachs, in dem es jetzt liegt, z. B. `x12`"
+  ],
+  "b9b4e25f38": "@param segment wird in das Fach seiner aktuellen Position gelegt",
+  "b646460b04": "@param segment wird aus dem Fach seiner aktuellen Position genommen, bevor es sich bewegt"
+}

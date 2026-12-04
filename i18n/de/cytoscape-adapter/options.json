@@ -1,0 +1,76 @@
+{
+  "a10e4ce906": "Die Optionen von `cy.libavoid()` und ihre Vorgaben.",
+  "c18355a852": [
+    "Die Optionen, nachdem die Vorgaben angewendet sind. `cy.libavoid()` und `setOptions()`",
+    "nehmen jeden Teil davon; nur die mit `?` markierten Felder haben keine Vorgabe. Die",
+    "Routing-Felder sind bei {@link RoutingOptions} beschrieben."
+  ],
+  "66ade15e22": "URL von libavoid.wasm, wie die Anwendung sie ausliefert. In Node.js nicht nötig. Nur das erste Laden verwendet sie.",
+  "bf69b32fa8": "Selektor der zu routenden Kanten. @default 'edge'",
+  "7ce4fcdf96": [
+    "Selektor der Knoten, die als Hindernisse dienen. Kanten zu anderen sichtbaren Knoten,",
+    "z. B. Compound-Knoten, werden ebenfalls geroutet: Sie enden in der Mitte der Seite, die",
+    "zu ihrem anderen Ende zeigt, und andere Kanten dürfen diese Knoten kreuzen. Kanten",
+    "zwischen einem Compound-Knoten und einem Knoten darin werden nicht geroutet.",
+    "@default 'node:childless'"
+  ],
+  "bcec48272e": "Knoten-Labels zählen zum Hindernis. @default false",
+  "088e1a9bf5": [
+    "Strichbreite einer Kante (px), um parallele Segmente auseinanderzuhalten. Wird bei jedem",
+    "Lauf mit jeder gerouteten Kante aufgerufen. Die Vorgabe liest den gezeichneten",
+    "`width`-Style, sodass das Routing Kanten so verteilt, wie sie gezeichnet werden.",
+    "@default der `width`-Style"
+  ],
+  "8f87d426fa": [
+    "Die Seiten ihrer Knoten, an denen eine Kante beginnen (`source`) und enden (`target`) darf:",
+    "eine Seite oder eine Liste, fehlend = alle vier, siehe {@link EdgeSides}. Z. B. ein Fluss",
+    "von links nach rechts: `edge => ({ source: 'right', target: 'left' })`. Wird mit jeder",
+    "gerouteten Kante aufgerufen, sobald sich der Graph ändert."
+  ],
+  "9b149b3c5a": "0 = spitze Ecken, > 0 = abgerundete Ecken mit diesem Radius (px). @default 0",
+  "dce7b5d247": [
+    "`'middle'`: die Label-Position von Cytoscape, bei Routen mit ungerader Zahl von Knicken eine Ecke.",
+    "`'longest-segment'`: die Mitte des längsten Segments (ein waagrechtes, wenn es mindestens",
+    "halb so lang ist); ersetzt `text-margin-x` / `-y` der Kanten.",
+    "@default 'middle'"
+  ],
+  "2a49defd1d": "Automatisch neu routen, wenn Elemente hinzugefügt, entfernt, bewegt oder geändert werden. @default true",
+  "001a67a2c2": "Mit `live`: fortlaufend neu routen, während ein Knoten gezogen wird; false = nur beim Loslassen. @default true",
+  "1d0b0f89db": [
+    "Mit `rerouteOnDrag`: erst neu routen, wenn die gezogenen Knoten so lange geruht haben (ms),",
+    "statt während sie sich bewegen. 0 = aus. Beim Loslassen wird immer sofort geroutet.",
+    "@default 0"
+  ],
+  "57769915a1": [
+    "Die Kanten gezogener Knoten ausblenden (`line-opacity` und `text-opacity` 0), ab dem",
+    "Moment, in dem sie sich bewegen, bis eine Route für ihre neue Position angewendet ist,",
+    "statt veraltete Routen zu zeigen. Am besten kombiniert mit `dragRouteDelay` oder",
+    "`rerouteOnDrag: false`. Bypasses dieser beiden Eigenschaften, die die Anwendung gesetzt",
+    "hat, kommen beim Einblenden zurück; solche, die während des Ausblendens gesetzt werden,",
+    "gehen verloren.",
+    "@default false"
+  ],
+  "250ef5f763": "Ergebnis der Option {@link LibavoidOptions.edgeSides}.",
+  "1f2f0db0b9": "Die Seite(n) des Quellknotens, an denen die Kante beginnen darf; fehlend = alle vier.",
+  "60d4c501dd": "Die Seite(n) des Zielknotens, an denen die Kante enden darf; fehlend = alle vier.",
+  "99c8d18866": "Inhalt des `avoidrouted`-Events.",
+  "fa8e735f09": "Anzahl der gerouteten Kanten.",
+  "f1e4722f3f": "Die Vorgaben von {@link LibavoidOptions}, eingefroren; `cy.libavoid(options)` legt `options` darüber.",
+  "023be26c29": [
+    "Legt Optionen über {@link DEFAULT_OPTIONS}, prüft sie und friert das Ergebnis ein.",
+    "",
+    "@param options die zu ändernden Werte, z. B. aus `cy.libavoid(options)` oder `setOptions()`",
+    "@returns die vollständigen Optionen, eingefroren",
+    "@throws {Error} bei ungültigen Werten, siehe auch {@link resolveRoutingOptions}"
+  ],
+  "92d4db1884": "Eine bereits geladene libavoid-Instanz (`AvoidLib.getInstance()`); überspringt das Laden.",
+  "61a193e32f": [
+    "Mit `rerouteOnDrag`: Mindestpause zwischen Neu-Routings, während ein Knoten gezogen wird (ms).",
+    "`'auto'` = so lange, wie der letzte Lauf den Haupt-Thread belegt hat, sodass das Routing",
+    "höchstens etwa die Hälfte davon belegt und das Ziehen auch bei großen Graphen flüssig",
+    "bleibt. 0 = in jedem Frame neu routen.",
+    "@default 'auto'"
+  ],
+  "6e9d5c9513": "Wie lange das Routing gedauert hat (ms): libavoid plus die Nachbearbeitung.",
+  "bb8dcd9e61": "Vom Start des Laufs bis zu den gestylten Kanten (ms), inkl. Warten auf das Laden von libavoid."
+}

@@ -1,0 +1,41 @@
+{
+  "0cdfe093b5": [
+    "Der einfache Graph, auf dem das Routing arbeitet: Knoten als Rechtecke, Kanten",
+    "dazwischen. Weiß nichts über Cytoscape oder libavoid."
+  ],
+  "06c202614c": "Ein Rechteck, um das Kanten herumgeroutet werden (ein Hindernis) und an dem seine eigenen Kanten beginnen oder enden.",
+  "e4e580b009": "Eindeutig unter den Knoten; Kanten beziehen sich darauf.",
+  "8847440b8d": [
+    "false: nur ein Endpunkt, z. B. ein Compound-Knoten um andere Knoten. Seine Kanten enden",
+    "in der Mitte der Seite, die zu ihrem anderen Ende zeigt; andere Kanten dürfen ihn kreuzen.",
+    "@default true"
+  ],
+  "d8a3fa03ce": "Eine zu routende Verbindung zwischen zwei Knoten, angegeben über ihre IDs.",
+  "456836641a": "Eindeutig unter den Kanten; die Routen sind danach geschlüsselt.",
+  "fe58a82e32": "{@link GraphNode.id} des Knotens, an dem die Kante beginnt.",
+  "c3272b7e3a": "{@link GraphNode.id} des Knotens, an dem die Kante endet.",
+  "4361a7c5e4": "Strichbreite (px), um parallele Segmente auseinanderzuhalten. @default 0",
+  "512a94ef97": "Die Seiten des Quellknotens, an denen die Kante beginnen darf. @default alle vier",
+  "6095b0a381": "Die Seiten des Zielknotens, an denen die Kante enden darf. @default alle vier",
+  "dc50181da6": "Die Eingabe des Routings: Positionen und Größen in Modellkoordinaten.",
+  "218cadb469": "Die Hindernisse und reinen Endpunkt-Knoten.",
+  "caeaf1de0c": "Die zu routenden Kanten; welche routbar sind, siehe {@link routableEdges}.",
+  "cfe59d1e72": [
+    "Ob Kanten um den Knoten herumgeroutet werden.",
+    "",
+    "@param node ein Knoten des Modells",
+    "@returns true, außer der Knoten ist als reiner Endpunkt markiert (`obstacle: false`)"
+  ],
+  "ab7c7d5820": [
+    "Findet Knoten über ihre ID.",
+    "",
+    "@param model der Graph",
+    "@returns Knoten-ID -> Knoten"
+  ],
+  "c18368262e": [
+    "Die Kanten, die das Routing bearbeitet: Beide Enden existieren und sind verschieden (keine Schleifen).",
+    "",
+    "@param model der Graph",
+    "@returns die routbaren Kanten, in Modellreihenfolge"
+  ]
+}

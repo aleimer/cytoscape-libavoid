@@ -1,0 +1,19 @@
+{
+  "21713ebf97": "Routet mit {@link EdgeRouter} in diesem Thread, sobald libavoid geladen ist.",
+  "b12df30f04": "libavoid, sobald geladen.",
+  "c3c6b05f52": "Gesetzt von {@link LocalRouter.dispose}; spätere Anfragen werden abgelehnt.",
+  "f90ec1f607": "@param avoid libavoid oder das Promise darauf, siehe `loadLibavoid()`",
+  "98689f6b37": [
+    "Routet mit {@link EdgeRouter}, sobald libavoid geladen ist.",
+    "",
+    "@param model   der zu routende Graph",
+    "@param options die Routing-Optionen; andere Felder werden ignoriert",
+    "@returns die Routen und wie lange das Routing gedauert hat; wird abgelehnt, wenn das",
+    "  Routing fehlschlägt oder nach {@link LocalRouter.dispose}"
+  ],
+  "35bb841e36": [
+    "Spätere Anfragen werden abgelehnt, ebenso die, die noch auf das Laden von libavoid warten.",
+    "Ein begonnener Lauf lässt sich nicht anhalten: Er ist synchron."
+  ],
+  "19575874f4": "Routing in diesem Thread, hinter der Schnittstelle RoutingBackend."
+}

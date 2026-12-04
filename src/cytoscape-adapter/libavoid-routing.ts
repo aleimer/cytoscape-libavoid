@@ -1,6 +1,6 @@
 /**
  * Keeps the routes of a Cytoscape graph up to date. Routing is done by a
- * RoutingBackend (in this thread or in a Web Worker), styling by EdgeStyler,
+ * RoutingBackend (LocalRouter), styling by EdgeStyler,
  * timing by RouteScheduler.
  */
 
@@ -11,7 +11,6 @@ import type { RouteResult, RoutingBackend } from "../routing/routing-backend";
 import { pluginMessage } from "../shared/errors";
 import type { Point } from "../shared/geometry";
 import type { GraphModel } from "../shared/graph";
-import { WorkerRouter } from "../worker/worker-router";
 import { DragTracker } from "./drag-tracker";
 import { EdgeStyler } from "./edge-styler";
 import { resolveOptions } from "./options";
@@ -37,7 +36,7 @@ export class LibavoidRouting
 
     /** See {@link LibavoidRouting.options}. */
     private currentOptions: Readonly<LibavoidOptions>;
-    /** Routes in this thread ({@link LocalRouter}) or in a worker ({@link WorkerRouter}). */
+    /** Routes the graph models ({@link LocalRouter}). */
     private readonly backend: RoutingBackend;
     /** Draws the routes on the edges. */
     private readonly styler: EdgeStyler;
@@ -70,9 +69,26 @@ export class LibavoidRouting
     };
     /** The Cytoscape listeners added by {@link LibavoidRouting.startListening}, to remove them again. */
     private listeners: Array<[events: string, selector: string, handler: EventHandler]> = [];
+    /** Listener for `destroy`: `cy.destroy()` also ends the routing, so no pending re-route touches the destroyed graph. */
+    private readonly onGraphDestroyed: () => void = (): void => this.stop(false);
 
     /**
-     * Starts loading libavoid (unless a worker routes) and routes once, see {@link LibavoidRouting.ready}.
+     * For runs nobody awaits: an `avoiderror` event and the console. Silent once destroyed.
+     *
+     * @param error why the run failed
+     */
+    private readonly reportError: (error: unknown) => void = (error: unknown): void =>
+    {
+        if (this.state === "destroyed")
+        {
+            return;
+        }
+        this.cy.emit(ERROR_EVENT, [error]);
+        console.error(pluginMessage("re-route failed"), error);
+    };
+
+    /**
+     * Starts loading libavoid and routes once, see {@link LibavoidRouting.ready}.
      *
      * @param cy      the graph whose edges to route
      * @param options the options to change, see {@link LibavoidOptions}
@@ -82,10 +98,8 @@ export class LibavoidRouting
     {
         this.cy = cy;
         this.currentOptions = resolveOptions(options);
-        const { worker, wasmUrl, libavoid }: Readonly<LibavoidOptions> = this.currentOptions;
-        this.backend = worker ?
-            new WorkerRouter(worker, absoluteUrl(wasmUrl)) :
-            new LocalRouter(libavoid ?? loadLibavoid(wasmUrl));
+        const { wasmUrl, libavoid }: Readonly<LibavoidOptions> = this.currentOptions;
+        this.backend = new LocalRouter(libavoid ?? loadLibavoid(wasmUrl));
         this.styler = new EdgeStyler(cy);
         this.scheduler = new RouteScheduler(
             {
@@ -168,7 +182,7 @@ export class LibavoidRouting
 
     /**
      * Changes options and re-routes. Routing errors arrive as `avoiderror` events.
-     * `worker`, `wasmUrl` and `libavoid` only count on creation.
+     * `wasmUrl` and `libavoid` only count on creation.
      *
      * @param options the options to change; the others keep their current value
      * @returns this instance, for chaining
@@ -202,14 +216,14 @@ export class LibavoidRouting
         return this;
     }
 
-    /** Stops routing and restores the edges' own styles. A `worker` is left running. */
+    /** Stops routing and restores the edges' own styles. */
     destroy(): void
     {
         this.stop(true);
     }
 
     /**
-     * Routes once (loading libavoid unless a worker does the routing), then listens for changes.
+     * Routes once (loading libavoid first), then listens for changes.
      *
      * @returns resolves once the first run is done; rejects if it fails, unless destroyed meanwhile
      */
@@ -240,7 +254,7 @@ export class LibavoidRouting
             return;
         }
         this.startListening();
-        // changes made while the first run was in flight, e.g. with a worker, were not heard
+        // changes made while the first run was in flight, e.g. while libavoid loaded, were not heard
         if (this.snapshot().modelKey !== this.lastRun.modelKey)
         {
             this.scheduleRoute();
@@ -274,9 +288,6 @@ export class LibavoidRouting
             this.cy.removeScratch(SCRATCH_KEY);
         }
     }
-
-    /** Listener for `destroy`: `cy.destroy()` also ends the routing, so no pending re-route touches the destroyed graph. */
-    private readonly onGraphDestroyed: () => void = (): void => this.stop(false);
 
     /**
      * The run the scheduler asks for. Waits while dragging without `rerouteOnDrag`,
@@ -365,7 +376,7 @@ export class LibavoidRouting
         this.currentRoutes = routes;
         const end: number = performance.now();
         this.lastRun.endedAt = end;
-        // the time the run kept a thread busy; waiting (for libavoid, a worker or other code) does not count
+        // the time the run kept a thread busy; waiting (for libavoid or other code) does not count
         this.lastRun.busyMs = routingMs + (end - stylingStart);
         const info: RoutedEventInfo = { edgeCount: routes.size, routingMs, totalMs: end - start };
         this.cy.emit(ROUTED_EVENT, [info]);
@@ -386,21 +397,6 @@ export class LibavoidRouting
     }
 
     /**
-     * For runs nobody awaits: an `avoiderror` event and the console. Silent once destroyed.
-     *
-     * @param error why the run failed
-     */
-    private readonly reportError: (error: unknown) => void = (error: unknown): void =>
-    {
-        if (this.state === "destroyed")
-        {
-            return;
-        }
-        this.cy.emit(ERROR_EVENT, [error]);
-        console.error(pluginMessage("re-route failed"), error);
-    };
-
-    /**
      * How long to wait before the next re-route while dragging, see `dragRouteInterval`.
      *
      * @returns the wait (ms); <= 0 = no wait
@@ -408,10 +404,6 @@ export class LibavoidRouting
     private dragPause(): number
     {
         const { dragRouteInterval }: Readonly<LibavoidOptions> = this.currentOptions;
-        if (dragRouteInterval === "auto" && !this.backend.blocksThread)
-        {
-            return 0; // e.g. a worker
-        }
         const interval: number = dragRouteInterval === "auto" ? this.lastRun.busyMs : dragRouteInterval;
         return this.lastRun.endedAt + interval - performance.now();
     }
@@ -476,20 +468,4 @@ export class LibavoidRouting
         this.cy.on(events, selector, handler);
         this.listeners.push([events, selector, handler]);
     }
-}
-
-/**
- * Makes a URL absolute against the page: a worker would resolve a relative URL
- * against its own script instead.
- *
- * @param url relative or absolute; undefined = libavoid-js's default
- * @returns the absolute URL; unchanged outside a browser page
- */
-function absoluteUrl(url: string | undefined): string | undefined
-{
-    if (url === undefined || typeof document === "undefined")
-    {
-        return url;
-    }
-    return new URL(url, document.baseURI).href;
 }

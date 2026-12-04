@@ -1,0 +1,116 @@
+{
+  "bbdd8f7715": [
+    "Routing-Logik: macht aus einem einfachen Graphmodell orthogonale Routen. Weiß nichts",
+    "über Cytoscape, kann also in Node getestet und mit anderen Renderern wiederverwendet werden."
+  ],
+  "90215a84a0": [
+    "Pins sitzen in der Mitte der Seiten eines Knotens. Die Pin-Klasse eines Kantenendes ist",
+    "die Summe der Bits der Seiten, die es nutzen darf (15 = alle vier); jedes Hindernis",
+    "bekommt die Pins jeder Klasse, die seine Kanten nutzen, und libavoid wählt einen der",
+    "Pins der Klasse."
+  ],
+  "bf2a5171c7": "Mit `idealNudgingDistance: 'auto'`: der kleinste Abstand zwischen parallelen Segmenten (px), auch für dünne Kanten.",
+  "d85dc7d756": [
+    "Anteil der Kanten, die einen Umweg bekommen dürfen, die mit der längsten Durchfahrt",
+    "zuerst. 30 % funktionierten auf den Bench-Graphen am besten; mehr Checkpoints machen den",
+    "zweiten libavoid-Lauf langsamer, ohne die Überlappungen deutlich weiter zu verringern."
+  ],
+  "5ecd657252": "libavoid braucht ein nicht leeres Rechteck.",
+  "6b55faa4be": "Routen mit Umweg werden behalten, wenn ihre Überlappung mindestens 20 % kleiner ist als die der direkten...",
+  "ed31f208ab": "...sie höchstens 10 % länger sind...",
+  "8ca3335999": "...und sie sich höchstens 50 % öfter kreuzen...",
+  "7eca79e234": "...plus 5 Kreuzungen, für Graphen mit wenigen.",
+  "5b11cedd4f": "Routet die Kanten eines Graphmodells mit libavoid um seine Knoten herum.",
+  "5d83a28542": "Die verwendeten Optionen, über {@link DEFAULT_ROUTING_OPTIONS} gelegt und eingefroren.",
+  "b8d768bcc3": "Die geladene libavoid-Instanz, die jeder Lauf verwendet.",
+  "b1ee459628": [
+    "@param avoid   initialisierte libavoid-Instanz, siehe `loadLibavoid()`",
+    "@param options die zu ändernden Optionen; die übrigen behalten ihre Vorgaben",
+    "@throws {Error} bei ungültigen Optionen, siehe {@link resolveRoutingOptions}"
+  ],
+  "884808e595": [
+    "Routet einmal mit libavoid, sucht Kanten, die nicht in dichte Lücken passen, und schiebt",
+    "überlappende Segmente auseinander. Wenn manche Kanten einen Umweg brauchen, routet es ein",
+    "zweites Mal durch Checkpoints in breiteren Lücken und behält das bessere Ergebnis (siehe",
+    "{@link isBetter}). Zum Schluss kommt die breiteste Kante auf einer Knotenseite mit mehr",
+    "als zwei Kanten in deren Mitte, und die Überlappungen, die das verursacht, werden wieder",
+    "auseinandergeschoben. Schleifen und Kanten mit fehlendem Ende werden übersprungen. Knoten",
+    "und Kanten werden in der Reihenfolge ihrer IDs geroutet: Die Ergebnisse von libavoid und",
+    "die Reihenfolge, in der die Nachbearbeitungsschritte Knotenseiten besuchen, hängen von der",
+    "Eingabereihenfolge ab, die die Routen nicht ändern soll.",
+    "",
+    "@param model der zu routende Graph; er wird nicht geändert",
+    "@returns Kanten-ID -> Routenpunkte, vom Quell- zum Zielende"
+  ],
+  "8486b126fb": "die umgeordneten Fächer können Knicke neben dem Knoten übereinanderlegen",
+  "32eab8754e": [
+    "Checkpoints für die Kanten, die nicht in dichte Lücken passen, siehe {@link findDetours}.",
+    "",
+    "@param geometry die Routen des ersten Laufs, bevor sie getrennt werden",
+    "@returns Kanten-ID -> Checkpoint; höchstens {@link MAX_DETOUR_SHARE} der Kanten"
+  ],
+  "ed7d5ce981": [
+    "Mit der Option `separateOverlaps`: schiebt überlappende Segmente auseinander, siehe {@link separateOverlaps}.",
+    "",
+    "@param geometry die direkt zu ändernden Routen"
+  ],
+  "57287485e6": [
+    "Ein libavoid-Lauf, danach ist sein ganzer WebAssembly-Speicher freigegeben.",
+    "",
+    "@param model       der Graph; seine Kanten müssen routbar sein, siehe {@link routableEdges}",
+    "@param checkpoints Kanten-ID -> ein Punkt, durch den die Kante laufen muss",
+    "@returns Kanten-ID -> vereinfachte Routenpunkte"
+  ],
+  "efe2e84b45": [
+    "Setzt die Parameter von libavoid aus den Optionen; die rohen `routingParameters` /",
+    "`routingOptions` werden zuletzt gesetzt und gewinnen daher.",
+    "",
+    "@param session der zu konfigurierende Lauf",
+    "@param edges   die Kanten des Laufs, für den breitesten Strich"
+  ],
+  "2aac516252": [
+    "in libavoid standardmäßig an; braucht ~98 % der Routing-Zeit (64 Knoten /",
+    "112 Kanten: 3,4 s statt 50 ms) für etwas weniger Knicke"
+  ],
+  "e2ccde97bb": "rohe Werte zuletzt, damit sie alles oben überschreiben",
+  "1c584c4b54": [
+    "Fügt für jedes Hindernis ein Shape hinzu, mit Pins für die Pin-Klassen, die seine Kanten nutzen.",
+    "",
+    "@param session der Lauf, dem sie hinzugefügt werden",
+    "@param model   der Graph; reine Endpunkt-Knoten bekommen kein Shape",
+    "@returns Knoten-ID -> Shape, nur für die Hindernisse"
+  ],
+  "6df8be1aea": "merkt sich, dass ein Knoten Pins der Klasse für diese Seiten braucht; sie kommen unten mit seinem Shape dazu",
+  "1f3755eca6": [
+    "Fügt einen Connector pro Kante hinzu, von einer Pin-Klasse ihrer Quelle zu einer ihres Ziels.",
+    "Ein reiner Endpunkt-Knoten hat kein Shape: Die Kante endet in der Mitte seiner (erlaubten)",
+    "Seite, die zum anderen Ende zeigt.",
+    "",
+    "@param session der Lauf, dem sie hinzugefügt werden",
+    "@param shapes  Knoten-ID -> Shape, siehe {@link EdgeRouter.addShapes}",
+    "@param model   der Graph; seine Kanten müssen routbar sein, siehe {@link routableEdges}",
+    "@returns Kanten-ID -> Connector"
+  ],
+  "332734cdc4": "das Connector-Ende an `node`: eine Pin-Klasse seines Shapes, oder die Seitenmitte, die zu `other` zeigt",
+  "7dc3d628e3": [
+    "Die Pin-Klasse eines Kantenendes, siehe {@link SIDE_BIT}.",
+    "",
+    "@param sides die Seiten, die das Ende nutzen darf; keine (oder nur ungültige) = alle vier",
+    "@returns die Summe der Bits der Seiten, 1 bis 15"
+  ],
+  "938f870363": [
+    "Eine nach ID sortierte Kopie, damit die Routen nicht von der Eingabereihenfolge abhängen, siehe {@link EdgeRouter.route}.",
+    "",
+    "@param items Knoten oder Kanten",
+    "@returns ein neues Array, nach `id` sortiert"
+  ],
+  "5f927de44a": [
+    "Ob sich Umwege lohnen: Sie verringern die Überlappungen deutlich, ohne die Routen viel",
+    "länger zu machen oder viel öfter zu kreuzen. Überlappungen wiegen mehr als Kreuzungen:",
+    "Sie verdecken Kanten, Kreuzungen nicht.",
+    "",
+    "@param detoured die Qualität des Laufs durch die Umweg-Checkpoints",
+    "@param direct   die Qualität des Laufs ohne sie",
+    "@returns true, wenn die Routen mit Umweg behalten werden sollen"
+  ]
+}

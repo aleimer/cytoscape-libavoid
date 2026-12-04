@@ -1,6 +1,4 @@
-/**
- * The options of EdgeRouter. They are plain data, so they can be posted to a worker.
- */
+/** The options of EdgeRouter. */
 
 import { ROUTING_OPTION_NAMES, ROUTING_PARAMETER_NAMES } from "../libavoid/api";
 import type { RoutingOptionName, RoutingParameterName } from "../libavoid/api";
@@ -100,23 +98,6 @@ export const DEFAULT_ROUTING_OPTIONS: Readonly<RoutingOptions> = Object.freeze({
     routingParameters: Object.freeze({}),
     routingOptions: Object.freeze({}),
 });
-
-/**
- * Only the routing options of a larger options object, e.g. to send them to a
- * worker, where functions such as `edgeWidth` cannot be posted.
- *
- * @param options any object with all routing options, e.g. the plugin's options
- * @returns a new object with only the keys of {@link DEFAULT_ROUTING_OPTIONS}
- */
-export function pickRoutingOptions(options: RoutingOptions): RoutingOptions
-{
-    const picked: Partial<Record<keyof RoutingOptions, unknown>> = {};
-    for (const key of Object.keys(DEFAULT_ROUTING_OPTIONS) as Array<keyof RoutingOptions>)
-    {
-        picked[key] = options[key];
-    }
-    return picked as RoutingOptions;
-}
 
 /**
  * Merges options onto the defaults, checks the routing options and freezes the

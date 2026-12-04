@@ -9,9 +9,7 @@ export interface OptionsDialogSource
 {
     /** The options main.ts passed to cy.libavoid(). */
     passed: Partial<LibavoidOptions>;
-    /** Source code for values that cannot be shown as JSON, e.g. the worker. */
-    sourceOf: Partial<Record<keyof LibavoidOptions, string>>;
-    /** Where libavoid runs and whether it is ready, e.g. "Web Worker · bereit". */
+    /** Where libavoid.wasm comes from and whether it is ready, e.g. "build/libavoid.wasm · bereit". */
     loadState: () => string;
 }
 
@@ -22,19 +20,13 @@ function formatValue(value: unknown): string
     {
         return value.toString();
     }
-    if (typeof Worker !== "undefined" && value instanceof Worker)
-    {
-        return "Worker";
-    }
     return value === undefined ? "undefined" : JSON.stringify(value);
 }
 
 /** The cy.libavoid() call with these options, one per line. */
-function callSource({ passed, sourceOf }: OptionsDialogSource): string
+function callSource({ passed }: OptionsDialogSource): string
 {
-    const lines = Object.entries(passed).map(([name, value]) =>
-        `  ${name}: ${sourceOf[name as keyof LibavoidOptions] ?? formatValue(value)},`
-    );
+    const lines = Object.entries(passed).map(([name, value]) => `  ${name}: ${formatValue(value)},`);
     return `const routing = cy.libavoid({\n${lines.join("\n")}\n});`;
 }
 

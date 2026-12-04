@@ -220,7 +220,8 @@ function typedefProblems(path: string, source: string, program: AstNode): string
 /**
  * Like @typescript-eslint/member-ordering with its default order: index signatures,
  * fields, constructor, accessors, methods; within each static before instance, then
- * public, protected, private. A property holding a function counts as a method.
+ * public, protected, private. A property is a field even if it holds a function (an
+ * arrow-function listener), so every field comes before the constructor.
  */
 function memberOrderProblems(path: string, source: string, program: AstNode): string[]
 {
@@ -229,13 +230,11 @@ function memberOrderProblems(path: string, source: string, program: AstNode): st
     const ACCESS = ["public", "protected", "private", "#private"];
     const describe = (member: AstNode): { label: string; rank: number; } =>
     {
-        const value = member["value"] as AstNode | null | undefined;
-        const holdsFunction = !!value && /^(ArrowFunctionExpression|FunctionExpression)$/.test(value.type);
         const group = member.type === "TSIndexSignature" ?
             "signature" :
             member.type === "MethodDefinition" ?
             (member["kind"] === "constructor" ? "constructor" : member["kind"] === "method" ? "method" : "accessor") :
-            (holdsFunction ? "method" : "field");
+            "field";
         const key = member["key"] as AstNode | undefined;
         const access = key?.type === "PrivateIdentifier" ? "#private" : String(member["accessibility"] ?? "public");
         const scope = member["static"] ? "static" : "instance";

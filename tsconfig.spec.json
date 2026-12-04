@@ -1,0 +1,10 @@
+{
+  // Type-checks the Jasmine unit specs (test/unit/**/*.spec.ts, run by Karma),
+  // with Jasmine's globals instead of Node's test runner.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["jasmine", "node"]
+  },
+  "include": ["test/unit"],
+  "exclude": []
+}

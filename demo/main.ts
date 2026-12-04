@@ -141,10 +141,6 @@ const read = (): Partial<LibavoidOptions> => ({
 });
 
 const stats = $("stats");
-// ?worker=1 routes in a Web Worker; the checkbox reloads the page with or without it
-const useWorker = params.has("worker");
-const workerToggle = $<HTMLInputElement>("worker");
-workerToggle.checked = useWorker;
 const reloadWith = (key: string, value: string | undefined): void =>
 {
     if (value === undefined)
@@ -157,16 +153,13 @@ const reloadWith = (key: string, value: string | undefined): void =>
     }
     location.search = params.toString();
 };
-workerToggle.addEventListener("change", () => reloadWith("worker", workerToggle.checked ? "1" : undefined));
 const graphSelect = $<HTMLSelectElement>("graph");
 graphSelect.value = graph === "plant" || graph === "tw" ? graph : "small";
 graphSelect.addEventListener(
     "change",
     () => reloadWith("graph", graphSelect.value === "small" ? undefined : graphSelect.value),
 );
-const worker = useWorker ? new Worker("build/routing.worker.js", { type: "module" }) : undefined;
-
-const passed: Partial<LibavoidOptions> = { ...read(), wasmUrl: "build/libavoid.wasm", worker };
+const passed: Partial<LibavoidOptions> = { ...read(), wasmUrl: "build/libavoid.wasm" };
 const routing = cy.libavoid(passed);
 // for trying things out in the browser console
 Object.assign(window, { demo: { cy, routing } });
@@ -178,8 +171,7 @@ routing.ready.then(
 $("showOptions").addEventListener("click", () =>
     openOptionsDialog(routing, {
         passed,
-        sourceOf: worker ? { worker: "new Worker('build/routing.worker.js', { type: 'module' })" } : {},
-        loadState: () => `${worker ? "im Web Worker" : "im Hauptthread"} · ${passed.wasmUrl} · ${loadState}`,
+        loadState: () => `${passed.wasmUrl} · ${loadState}`,
     }));
 cy.on("avoidrouted", (_evt, info: RoutedEventInfo) =>
 {

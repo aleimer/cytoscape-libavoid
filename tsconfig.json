@@ -15,11 +15,9 @@
     "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
-    // libavoid-js ships broken .d.ts files
-    "skipLibCheck": true,
     "noEmit": true
   },
   "include": ["src", "test", "bench", "scripts", "demo"],
-  // separate Angular project with its own tsconfig
-  "exclude": ["bench/angular", "demo/build"]
+  // separate Angular project with its own tsconfig; Jasmine specs: tsconfig.spec.json
+  "exclude": ["bench/angular", "demo/build", "test/unit"]
 }

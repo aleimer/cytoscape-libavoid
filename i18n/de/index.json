@@ -1,0 +1,33 @@
+{
+  "f704034482": "das Plugin",
+  "d7934b1c59": "Routing ohne Cytoscape",
+  "74c439be55": "Die Graph-Instanz von Cytoscape (`cy`), von {@link register} um `cy.libavoid()` erweitert.",
+  "2bdec348bf": [
+    "Mit Optionen: erzeugt eine neue Routing-Instanz (ersetzt die vorige).",
+    "Ohne Optionen: gibt die aktuelle Instanz zurück und erzeugt sie bei Bedarf mit den Vorgaben.",
+    "",
+    "@param options die zu ändernden Optionen, siehe {@link LibavoidOptions}",
+    "@returns die Routing-Instanz dieses Graphen",
+    "@throws {Error} bei ungültigen Optionen"
+  ],
+  "0eacb4de09": [
+    "Einstiegspunkt der Cytoscape-Erweiterung: `cytoscape.use(cytoscapeLibavoid)` fügt `cy.libavoid()` hinzu.",
+    "",
+    "@param cytoscape die Cytoscape-Factory, bei der die Erweiterung registriert wird"
+  ],
+  "162d5667bf": [
+    "Öffentliche API: registriert `cy.libavoid()` und exportiert, was eine Anwendung braucht.",
+    "Andere Bausteine werden aus ihren Dateien importiert.",
+    "",
+    "  cytoscape-adapter/   der einzige Ordner, der Cytoscape kennt: LibavoidRouting,",
+    "                       Optionen, Kanten-Styles, Zeitplanung",
+    "  routing/             EdgeRouter: Graphmodell -> Routen; LocalRouter und das",
+    "                       RoutingBackend-Interface, das er umsetzt",
+    "  postprocess/         Trennen überlappender Kanten, Umwege, Routenqualität",
+    "  libavoid/            Laden von libavoid-js und Kapseln seiner API",
+    "  shared/              Geometrie, das einfache Graphmodell, Meldungen und",
+    "                       Optionsprüfungen; von allen Ordnern genutzt, importiert nichts sonst",
+    "",
+    "Jeder Ordner importiert nur aus den Ordnern unter ihm (npm run deps:check)."
+  ]
+}

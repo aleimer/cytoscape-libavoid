@@ -1,10 +1,8 @@
 // Shared test helpers (not a test file itself: not matched by *.test.ts).
 import cytoscape from "cytoscape";
 import type { Core, ElementDefinition, NodeSingular } from "cytoscape";
-import type { GraphNode, Point, RoutingWorker } from "../src";
+import type { GraphNode, Point } from "../src";
 import type { EdgeSegmentStyle } from "../src/cytoscape-adapter/route-style";
-import { answerRouteRequest } from "../src/worker/answer-route-request";
-import type { RouteRequest, RouteResponse } from "../src/worker/messages";
 
 export interface Rect
 {
@@ -85,81 +83,6 @@ export function countRoutes(cy: Core): { readonly count: number; reset(): void; 
             count = 0;
         },
     };
-}
-
-type WorkerListener = (event: MessageEvent<RouteResponse>) => void;
-type ErrorListener = (event: Event) => void;
-
-/**
- * Stands in for a Web Worker running routing.worker.ts: answers asynchronously
- * after `delayMs`. Requests go through structuredClone, as with a real worker.
- */
-export class InProcessWorker implements RoutingWorker
-{
-    readonly requests: RouteRequest[] = [];
-    delayMs = 5;
-    /** Like a worker whose script did not load: requests are never answered. */
-    silent = false;
-    /** Answer every request with this error, like a routing run that failed in the worker. */
-    answerError: string | undefined;
-    private readonly listeners = new Set<WorkerListener>();
-    private readonly errorListeners = new Set<ErrorListener>();
-
-    postMessage(request: RouteRequest): void
-    {
-        const copy = structuredClone(request); // throws for functions and other uncloneable options
-        this.requests.push(copy);
-        if (this.silent)
-        {
-            return;
-        }
-        setTimeout(async () =>
-        {
-            const response = this.answerError ? { id: copy.id, error: this.answerError } : await answerRouteRequest(copy);
-            for (const listener of this.listeners)
-            {
-                listener({ data: response } as MessageEvent<RouteResponse>);
-            }
-        }, this.delayMs);
-    }
-
-    /** Fires `error` like a worker whose script failed to load. */
-    fail(message: string): void
-    {
-        const event = Object.assign(new Event("error"), { message });
-        for (const listener of this.errorListeners)
-        {
-            listener(event);
-        }
-    }
-
-    addEventListener(type: "message", listener: WorkerListener): void;
-    addEventListener(type: "error" | "messageerror", listener: ErrorListener): void;
-    addEventListener(type: string, listener: WorkerListener | ErrorListener): void
-    {
-        if (type === "message")
-        {
-            this.listeners.add(listener as WorkerListener);
-        }
-        else
-        {
-            this.errorListeners.add(listener as ErrorListener);
-        }
-    }
-
-    removeEventListener(type: "message", listener: WorkerListener): void;
-    removeEventListener(type: "error" | "messageerror", listener: ErrorListener): void;
-    removeEventListener(type: string, listener: WorkerListener | ErrorListener): void
-    {
-        if (type === "message")
-        {
-            this.listeners.delete(listener as WorkerListener);
-        }
-        else
-        {
-            this.errorListeners.delete(listener as ErrorListener);
-        }
-    }
 }
 
 /**

@@ -1,0 +1,92 @@
+{
+  "c40f98a19e": [
+    "Eine dünne Schicht über dem Teil der libavoid-API, der für orthogonales Routing nötig ist:",
+    "Shapes, Pins, Connectoren und Checkpoints, in Modellkoordinaten."
+  ],
+  "626d0acddb": [
+    "Ein Element eines libavoid-Enums nach Name, oder undefined für einen Namen, den es nicht",
+    "hat; nur eigene Eigenschaften, damit Namen wie \"toString\" nicht gefunden werden.",
+    "",
+    "@param members das Enum, z. B. `avoid.RoutingParameter`",
+    "@param name    der Name des Elements, aus den Optionen",
+    "@returns der Wert des Elements"
+  ],
+  "6c065cdf11": [
+    "Ein libavoid-Routing-Lauf. Dem Router gehört alles, was ihm im WebAssembly-Speicher",
+    "hinzugefügt wird, daher immer mit {@link LibavoidSession.dispose} beenden, z. B. in einem `finally`-Block."
+  ],
+  "a4d7949150": "Die geladene libavoid-Instanz, mit der der Router erzeugt wird.",
+  "dafd277b7c": "Der Router dieses Laufs; ihm gehören die Shapes, Pins und Connectoren.",
+  "88ddb7a490": [
+    "Erzeugt einen libavoid-Router für orthogonale Routen: nur waagrechte und senkrechte Segmente.",
+    "",
+    "@param avoid initialisierte libavoid-Instanz"
+  ],
+  "06cdf09839": [
+    "Setzt einen der RoutingParameter von libavoid nach Name.",
+    "",
+    "@param name  ein RoutingParameter-Name von libavoid",
+    "@param value der neue Wert",
+    "@throws {Error} für einen Namen, den libavoid nicht kennt"
+  ],
+  "e2b0160c9a": [
+    "Schaltet eine der RoutingOptions von libavoid nach Name ein oder aus.",
+    "",
+    "@param name  ein RoutingOption-Name von libavoid",
+    "@param value ein oder aus",
+    "@throws {Error} für einen Namen, den libavoid nicht kennt"
+  ],
+  "d1567c5e3e": [
+    "Fügt ein rechteckiges Hindernis hinzu.",
+    "",
+    "@param centre die Mitte des Rechtecks",
+    "@param width  ganze Breite (px)",
+    "@param height ganze Höhe (px)",
+    "@returns das Shape, das dem Router gehört"
+  ],
+  "124f01cc00": [
+    "Fügt einen Pin in der Mitte einer Seite eines Shapes hinzu. Connectoren hängen an einer",
+    "Pin-Klasse; alle Pins eines Shapes mit derselben Klasse sind austauschbar, und beliebig",
+    "viele Connectoren dürfen sich einen Pin teilen.",
+    "",
+    "@param shape   das Shape, siehe {@link LibavoidSession.addShape}",
+    "@param classId die Pin-Klasse, auf die sich Connectoren beziehen, siehe {@link LibavoidSession.shapeEnd}",
+    "@param side    die Seite, auf der der Pin sitzt; Connectoren verlassen ihn nach außen"
+  ],
+  "82e620daf2": "Anteile der Shape-Größe, (0, 0) = linke obere Ecke; genau auf dem Rand",
+  "33461e0764": "libavoids Vorgabe für Pins mit Richtung ist ein Connector pro Pin",
+  "9355fe1cc0": [
+    "Ein Connector-Ende an einem beliebigen Pin einer Klasse eines Shapes; libavoid wählt den Pin.",
+    "",
+    "@param shape    das Shape, an dem der Connector hängt",
+    "@param pinClass die Klasse der Pins, die er nutzen darf, siehe {@link LibavoidSession.addPin}",
+    "@returns das Ende, für {@link LibavoidSession.connectEnds}"
+  ],
+  "fd66dd6fdc": [
+    "Ein Connector-Ende an einem freien Punkt, nicht an einem Shape; der Connector darf ihn in jede Richtung verlassen.",
+    "",
+    "@param point wo der Connector beginnt oder endet",
+    "@returns das Ende, für {@link LibavoidSession.connectEnds}"
+  ],
+  "001a86d172": [
+    "Fügt einen Connector zwischen zwei Enden hinzu.",
+    "",
+    "@param source das Ende, an dem die Route beginnt, siehe {@link LibavoidSession.shapeEnd} und {@link LibavoidSession.pointEnd}",
+    "@param target das Ende, an dem die Route endet",
+    "@returns der Connector, der dem Router gehört"
+  ],
+  "8230738480": [
+    "Lässt den Connector der Reihe nach durch diese Punkte laufen.",
+    "",
+    "@param connector der Connector, siehe {@link LibavoidSession.connectEnds}",
+    "@param points    die Checkpoints"
+  ],
+  "4e83e66380": "Routet alle Connectoren; danach gibt {@link LibavoidSession.pointsOf} ihre Routen zurück.",
+  "789379b8de": [
+    "Die gerouteten Punkte eines Connectors.",
+    "",
+    "@param connector ein Connector dieser Session, nach {@link LibavoidSession.route}",
+    "@returns die Routenpunkte, vom Quell- zum Zielende, als einfache Objekte"
+  ],
+  "d604db8b4c": "Gibt den Router und alles, was ihm hinzugefügt wurde, frei; die Session ist danach nicht mehr nutzbar."
+}

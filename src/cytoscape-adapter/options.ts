@@ -6,7 +6,6 @@ import { DEFAULT_ROUTING_OPTIONS, resolveRoutingOptions } from "../routing/optio
 import type { RoutingOptions } from "../routing/options";
 import { checkNonNegative, checkOneOf, pluginError } from "../shared/errors";
 import type { Side } from "../shared/geometry";
-import type { RoutingWorker } from "../worker/messages";
 import type { EdgeStyleOptions } from "./route-style";
 
 /**
@@ -18,13 +17,8 @@ export interface LibavoidOptions extends RoutingOptions
 {
     /** URL of libavoid.wasm as served by the app. Not needed in Node.js. Only the first load uses it. */
     wasmUrl?: string | undefined;
-    /** An already loaded libavoid instance (`AvoidLib.getInstance()`); skips loading. Not used with `worker`. */
+    /** An already loaded libavoid instance (`AvoidLib.getInstance()`); skips loading. */
     libavoid?: Avoid | undefined;
-    /**
-     * Route in this Web Worker (running routing.worker.ts) instead of the main thread,
-     * so large graphs do not block rendering. The plugin does not terminate it.
-     */
-    worker?: RoutingWorker | undefined;
     /** Selector of the edges to route. @default 'edge' */
     edges: string;
     /**
@@ -67,8 +61,8 @@ export interface LibavoidOptions extends RoutingOptions
     /**
      * With `rerouteOnDrag`: minimum pause between re-routes while a node is dragged (ms).
      * `'auto'` = as long as the last run kept the main thread busy, so routing uses at
-     * most about half of it and dragging stays smooth on large graphs (with a `worker`:
-     * no pause, the next run starts when the worker is done). 0 = re-route on every frame.
+     * most about half of it and dragging stays smooth on large graphs. 0 = re-route on
+     * every frame.
      * @default 'auto'
      */
     dragRouteInterval: number | "auto";
@@ -103,9 +97,9 @@ export interface RoutedEventInfo
 {
     /** Number of routed edges. */
     edgeCount: number;
-    /** How long routing took (ms): libavoid plus the post-processing, in this thread or the worker. */
+    /** How long routing took (ms): libavoid plus the post-processing. */
     routingMs: number;
-    /** From the start of the run to the styled edges (ms); with a worker incl. the round trip. */
+    /** From the start of the run to the styled edges (ms), incl. waiting for libavoid to load. */
     totalMs: number;
 }
 

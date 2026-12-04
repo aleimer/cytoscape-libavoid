@@ -1,6 +1,6 @@
 /**
- * Where a graph is routed: in this thread (LocalRouter) or in a Web Worker
- * (WorkerRouter). Callers route the same way in both.
+ * Where a graph is routed: the interface LibavoidRouting routes through,
+ * implemented by LocalRouter.
  */
 
 import type { Point } from "../shared/geometry";
@@ -14,19 +14,14 @@ export interface RouteResult
     routes: Map<string, Point[]>;
     /**
      * How long EdgeRouter took (ms): libavoid plus the post-processing. Without
-     * waiting for libavoid to load or for a worker's messages.
+     * waiting for libavoid to load.
      */
     routingMs: number;
 }
 
-/** Routes graph models, one request after another, in this thread or elsewhere. */
+/** Routes graph models, one request after another. */
 export interface RoutingBackend
 {
-    /**
-     * True if routing blocks this thread while it runs. `dragRouteInterval: 'auto'`
-     * only pauses between runs while dragging if it does.
-     */
-    readonly blocksThread: boolean;
     /**
      * Routes a graph model.
      *

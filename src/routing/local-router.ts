@@ -1,4 +1,4 @@
-/** Routing in this thread, behind the same interface as routing in a worker. */
+/** Routing in this thread, behind the RoutingBackend interface. */
 
 import type { Avoid } from "../libavoid/api";
 import { pluginError } from "../shared/errors";
@@ -11,8 +11,6 @@ import type { RouteResult, RoutingBackend } from "./routing-backend";
 /** Routes with {@link EdgeRouter} in this thread, once libavoid is loaded. */
 export class LocalRouter implements RoutingBackend
 {
-    /** Always true: {@link EdgeRouter.route} runs synchronously in this thread. */
-    readonly blocksThread: boolean = true;
     /** libavoid, once loaded. */
     private readonly avoid: Promise<Avoid>;
     /** Set by {@link LocalRouter.dispose}; later requests reject. */

@@ -1,0 +1,23 @@
+{
+  "a05034ec3d": "Die Routen eines Laufs.",
+  "69803cae90": "Kanten-ID -> Routenpunkte, vom Quell- zum Zielende.",
+  "dd3e8477ab": [
+    "Routet ein Graphmodell.",
+    "",
+    "@param model   der zu routende Graph",
+    "@param options darf ein größeres Objekt sein, z. B. die Optionen des Plugins; nur die",
+    "  {@link RoutingOptions} werden verwendet",
+    "@returns die Routen und wie lange das Routing gedauert hat; wird abgelehnt, wenn das",
+    "  Routing fehlschlägt oder das Backend freigegeben ist"
+  ],
+  "5afaa4b20c": "Lehnt die laufenden Anfragen und alle späteren ab.",
+  "1b46a5dc81": [
+    "Wo ein Graph geroutet wird: die Schnittstelle, über die LibavoidRouting routet,",
+    "umgesetzt von LocalRouter."
+  ],
+  "19c80f2c91": [
+    "Wie lange EdgeRouter gebraucht hat (ms): libavoid plus die Nachbearbeitung. Ohne",
+    "das Warten auf das Laden von libavoid."
+  ],
+  "c5c24effe2": "Routet Graphmodelle, eine Anfrage nach der anderen."
+}

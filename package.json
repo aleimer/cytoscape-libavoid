@@ -15,7 +15,7 @@
   "author": "Alexander Leimer",
   "type": "module",
   "scripts": {
-    "typecheck": "tsc && tsc -p tsconfig.strict.json",
+    "typecheck": "tsc && tsc -p tsconfig.strict.json && tsc -p tsconfig.spec.json",
     "test": "node --import ./scripts/ts-resolve.ts --test \"test/**/*.test.ts\"",
     "test:e2e": "npm run build:demo && node --import ./scripts/ts-resolve.ts --test \"test/e2e/*.e2e.ts\"",
     "perf": "node --import ./scripts/ts-resolve.ts bench/perf.ts",
@@ -27,16 +27,25 @@
     "lint": "npx --yes oxlint@1.88.0 --deny-warnings src test scripts demo bench && node scripts/style-check.ts",
     "deps": "node scripts/deps.ts",
     "deps:check": "node scripts/deps.ts --check",
-    "style:check": "node scripts/style-check.ts"
+    "style:check": "node scripts/style-check.ts",
+    "de": "node scripts/translate-src.ts",
+    "de:check": "node scripts/translate-src.ts --check",
+    "test:unit": "karma start karma.conf.cjs"
   },
   "dependencies": {
-    "libavoid-js": "^0.5.0-beta.5"
+    "libavoid-js": "^0.5.0"
   },
   "devDependencies": {
+    "@types/jasmine": "^7.0.0",
     "@types/node": "^25.9.9",
-    "cytoscape": "^3.34.3",
+    "cytoscape": "~3.35.0",
     "dprint": "^0.64.3",
     "esbuild": "^0.28.2",
+    "jasmine-core": "^7.0.2",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-esbuild": "^2.3.0",
+    "karma-jasmine": "^5.1.0",
     "oxc-parser": "^0.156.0",
     "playwright-core": "^1.64.1",
     "typescript": "^7.0.2"

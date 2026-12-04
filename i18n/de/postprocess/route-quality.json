@@ -1,0 +1,21 @@
+{
+  "c593c5997f": "Misst Routen, um verschiedene Routings desselben Modells zu vergleichen.",
+  "9f9b7246ca": "Wie gut ein Satz Routen ist: von allem ist weniger besser.",
+  "be742df485": "Länge, auf der Striche verschiedener Kanten übereinanderliegen (px).",
+  "d3057a634f": "Kreuzungen von Segmenten verschiedener Kanten.",
+  "47063c9033": "Gesamtlänge der Routen (px).",
+  "c57822440b": [
+    "Misst die orthogonalen Routen einer Geometrie.",
+    "",
+    "@param geometry die zu messenden Routen; sie werden nicht geändert",
+    "@returns ihre Überlappungen, Kreuzungen und Länge"
+  ],
+  "e5b9c8ceb5": "jedes Paar wird zweimal gesehen",
+  "f385731cc2": [
+    "{@link measureGeometry} für einfache Routen.",
+    "",
+    "@param routes Kanten-ID -> Routenpunkte",
+    "@param model  der Graph, zu dem die Routen gehören, für Kantenbreiten und Knoten",
+    "@returns ihre Überlappungen, Kreuzungen und Länge"
+  ]
+}

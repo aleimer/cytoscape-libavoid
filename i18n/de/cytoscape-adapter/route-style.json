@@ -1,0 +1,64 @@
+{
+  "1331080092": "Routen, deren Anfang und Ende näher beieinander liegen (quadriert, px²), lassen sich nicht als Segmente ausdrücken.",
+  "8e1c443f91": [
+    "Macht aus Routen `segments`-Kanten-Styles von Cytoscape.",
+    "",
+    "Mit `edge-distances: endpoints` und manuellem `source-endpoint` /",
+    "`target-endpoint` setzt Cytoscape Segmentpunkt i auf",
+    "  S + w_i * (T - S) + d_i * n,   n = (-(T-S).y, (T-S).x) / |T-S|",
+    "wobei S / T die manuellen Endpunkte sind (unten start / end). segmentStyleFor()",
+    "kehrt genau das um: Gewicht w_i und Abstand d_i jedes Segmentpunkts (der",
+    "Routenpunkte zwischen den Endpunkten)."
+  ],
+  "6b8c2ce0d1": "Der Style-Bypass, mit dem Cytoscape eine Kante entlang einer Route zeichnet.",
+  "3b3702f9e2": "`round-segments` mit Eckenradius, `segments` ohne.",
+  "aaca58d743": "Gewichte und Abstände werden zwischen den manuellen Endpunkten gemessen, nicht zwischen den Knotenmitten.",
+  "ee8eb9df64": "Wo die Linie beginnt, relativ zur Mitte des Quellknotens, z. B. `20px -15px`.",
+  "b753486773": "Wo die Linie endet, relativ zur Mitte des Zielknotens.",
+  "eaed961d31": "Für jeden Segmentpunkt: wie weit er entlang der Linie vom Anfang zum Ende liegt (0 bis 1), durch Leerzeichen getrennt.",
+  "15730fa4a3": "Für jeden Segmentpunkt: wie weit er neben dieser Linie liegt (px), durch Leerzeichen getrennt.",
+  "2f143a47c9": "Der Eckenradius (px), mit `round-segments`.",
+  "f62479fa08": "Ecken sind Bögen mit `segment-radii`.",
+  "b994044fe8": "Verschiebt das Label von dort, wo Cytoscape es hinsetzt, siehe `labelPosition`.",
+  "14777466fd": "Jede Eigenschaft, die {@link segmentStyleFor} setzen kann, um sie wieder zu entfernen.",
+  "1f99dbbe74": "Wie Routen gezeichnet werden; die gleichnamigen Optionen von `cy.libavoid()`.",
+  "244f0cceb0": "0 = spitze Ecken, > 0 = abgerundete Ecken mit diesem Radius (px).",
+  "45ba122699": [
+    "`'middle'`: wo Cytoscape Labels von Segment-Kanten hinsetzt, bei Routen mit ungerader",
+    "Zahl von Knicken eine Ecke. `'longest-segment'`: die Mitte des längsten Segments, ein",
+    "waagrechtes, wenn es mindestens halb so lang ist; ersetzt `text-margin-x` / `-y`."
+  ],
+  "d48ce638eb": "Gilt für die Optionen, die {@link segmentStyleFor} nicht bekommt.",
+  "c96103a635": "Gewichte sind Anteile der Kantenlänge und behalten daher mehr Stellen als die Routenkoordinaten.",
+  "e856379772": [
+    "Eine Zahl als Text für einen Style-Wert.",
+    "",
+    "@param value eine beliebige Zahl",
+    "@returns die Zahl, gerundet auf 1/{@link STYLE_PRECISION}, als Text"
+  ],
+  "f658e64042": [
+    "Der `segments`-Style, mit dem Cytoscape eine Kante entlang `route` zeichnet: Die",
+    "Endpunkte werden zu `source-endpoint` / `target-endpoint` relativ zu den Knotenmitten,",
+    "die Punkte dazwischen zu Segment-Gewichten und -Abständen (siehe Anfang dieser Datei).",
+    "Setzt nur, wo die Linie verläuft (und mit den Optionen ihre Ecken und die",
+    "Label-Position); Farbe, Breite und Pfeile bleiben die des Stylesheets.",
+    "",
+    "@param route        Routenpunkte inkl. beider Endpunkte, in Modellkoordinaten",
+    "@param sourceCentre Position des Quellknotens",
+    "@param targetCentre Position des Zielknotens",
+    "@param options      Eckenradius und Label-Position; fehlende nutzen {@link DEFAULT_STYLE_OPTIONS}",
+    "@returns Style-Bypass, oder null, wenn die Route weniger als zwei Punkte hat oder Anfang und Ende zusammenfallen"
+  ],
+  "d24c93d032": "Cytoscape braucht mindestens einen Segmentpunkt; eine gerade Route bekommt einen in der Mitte",
+  "4db6eaafdd": [
+    "Von dort, wo Cytoscape das Label einer Segment-Kante hinsetzt, zur Mitte des längsten",
+    "Segments der Route (ein waagrechtes, wenn es mindestens halb so lang ist). Cytoscape",
+    "nimmt den mittleren Segmentpunkt, bei gerader Anzahl die Mitte zwischen den beiden",
+    "mittleren (bei abgerundeten Ecken einen Punkt auf dem Bogen in der Nähe, was hier",
+    "ignoriert wird).",
+    "",
+    "@param points        die ganze Route, inkl. beider Endpunkte",
+    "@param segmentPoints die Punkte zwischen den Endpunkten, wie Cytoscape sie setzt",
+    "@returns der Versatz für `text-margin-x` / `-y`; (0, 0), wenn nichts zu verschieben ist"
+  ]
+}

@@ -13,8 +13,7 @@ Changes and how to update from 0.1.0: [CHANGELOG.md](CHANGELOG.md)
   between nodes, they are spread apart by their widths, and edges that do not
   fit are sent through the nearest wider gap (see "Route quality")
 - edge labels on the longest segment instead of a corner, optional rounded corners
-- live re-routing on add / remove / move / data changes, also while dragging,
-  optionally in a Web Worker
+- live re-routing on add / remove / move / data changes, also while dragging
 
 Routes are applied as Cytoscape `segments` / `round-segments` style bypasses,
 so all usual edge styling (colour, arrows, opacity, …) keeps working.
@@ -22,18 +21,17 @@ so all usual edge styling (colour, arrows, opacity, …) keeps working.
 ## Usage
 
 The plugin is plain TypeScript in [src/](src/), compiled by your project's own
-toolchain:
+toolchain. [src-de/](src-de/) is the same code with German comments; copy
+either folder.
 
 | File / folder | Main exports | |
 |---|---|---|
 | `index.ts` | `register` (default) | public API: `cytoscape.use()` registration and what an app needs |
-| `routing.worker.ts` | – | entry of the optional Web Worker |
 | `shared/` | `Point`, `Side`, `GraphModel` | the base used by all folders: geometry, the plain graph model routing works on, plugin messages and option checks |
 | `cytoscape-adapter/` | `LibavoidRouting` | the only folder that knows Cytoscape: `cy.libavoid()`, options, live re-routing, converting routes to edge styles |
 | `routing/` | `EdgeRouter`, `RoutingBackend` | routing logic, independent of Cytoscape; `LocalRouter` routes in this thread |
 | `postprocess/` | `measureRoutes` | spreads apart overlapping edges, finds detours around crowded areas, centres the widest edge on crowded node sides, measures route quality, all on one `RouteGeometry` |
-| `libavoid/` | `loadLibavoid` | libavoid connector: loads the WebAssembly module, wraps its API and memory handling; stand-in typings for libavoid-js |
-| `worker/` | `WorkerRouter` | routing in a Web Worker: messages and the plugin's side |
+| `libavoid/` | `loadLibavoid` | libavoid connector: loads the WebAssembly module, wraps its API and memory handling |
 
 Copy that folder into your code base, then:
 
@@ -88,13 +86,12 @@ libavoid needs `libavoid.wasm` (~480 kB) at runtime.
 | `edgeSides` | – | allowed sides per edge end, e.g. `e => ({ source: 'right', target: 'left' })`; default: libavoid picks any side |
 | `live` | `true` | re-route automatically on graph changes |
 | `rerouteOnDrag` | `true` | when live: re-route while dragging (`false` = on release only) |
-| `dragRouteInterval` | `'auto'` | pause between re-routes while dragging (ms); `'auto'` = as long as the last run kept the main thread busy (no pause with a `worker`), `0` = every frame |
+| `dragRouteInterval` | `'auto'` | pause between re-routes while dragging (ms); `'auto'` = as long as the last run kept the main thread busy, `0` = every frame |
 | `dragRouteDelay` | `0` | while dragging, re-route only once the nodes have rested this long (ms); `0` = off |
 | `hideEdgesOnDrag` | `false` | hide the edges of dragged nodes until they are routed for the new position |
 | `routingParameters` | `{}` | raw libavoid `RoutingParameter`s, passed through unchanged, e.g. `{ crossingPenalty: 200 }` |
 | `routingOptions` | `{}` | raw libavoid `RoutingOption`s (on / off), passed through unchanged |
 | `wasmUrl` / `libavoid` | – | see above |
-| `worker` | – | a `Worker` running `routing.worker.ts`, see below |
 
 Every edge attaches to one of four pins in the centre of the node sides; libavoid
 picks the side and spreads the edge ends apart along it. Where more than two
@@ -148,8 +145,7 @@ material-flow graphs of the Angular bench):
 - Detours need a second libavoid run, so a full run takes about twice as long;
   separating overlaps adds ~15 %.
   While a node is dragged, runs are drafts without detours; the release routes
-  once more in full. With `worker` all of it stays off the main thread, which
-  is the way to go for large graphs. `detourCrowdedAreas: false` skips it.
+  once more in full. `detourCrowdedAreas: false` skips the detours.
 - While dragging, `dragRouteInterval: 'auto'` spaces re-routes out so routing
   takes at most about half of the time; edges follow ~5 times per second and
   the final position is routed on release.
@@ -179,24 +175,6 @@ The options are documented on the `LibavoidOptions` type and, for routing, on
 `PluginRoutingOptions` and `RawLibavoidOptions` (together `RoutingOptions`),
 so they show up in the editor.
 
-### Routing in a Web Worker
-
-On large graphs a run takes 100 ms to 1 s (see Performance), which blocks the
-page. With a worker, the main thread only builds the model and applies the
-styles:
-
-```ts
-const worker = new Worker(new URL('./cytoscape-libavoid/routing.worker', import.meta.url), { type: 'module' });
-const routing = cy.libavoid({ worker, wasmUrl: 'libavoid.wasm' });
-```
-
-`src/routing.worker.ts` is the worker entry; Angular, Vite and webpack 5 bundle
-it from the `new URL(...)` pattern above. Only one request is in flight at a
-time; changes made meanwhile are sent as soon as it is answered. In the Angular
-bench (128 nodes) a drag runs at 175 fps with a worker vs. 87
-fps without, adding and removing nodes costs 48 ms instead of 650 ms of script
-time. The demo runs with a worker via `?worker=1`.
-
 ### Using the classes directly
 
 `EdgeRouter` routes a plain graph model, without Cytoscape, e.g. in Node.js or
@@ -217,14 +195,8 @@ const routes = router.route({
 routes.get('ab'); // [{ x, y }, …] from source to target
 ```
 
-`WorkerRouter` does the same in a Web Worker and returns a promise:
-
-```ts
-const router = new WorkerRouter(worker, wasmUrl); // a Worker running routing.worker.ts
-const { routes, routingMs } = await router.route(model, DEFAULT_ROUTING_OPTIONS);
-```
-
-Both implement `RoutingBackend`, the interface the plugin routes through.
+The plugin routes through `RoutingBackend`, implemented by `LocalRouter`
+(`routing/local-router.ts`), which waits for libavoid and runs `EdgeRouter`.
 `measureRoutes(routes, model)` measures overlaps, crossings and length. Other
 building blocks, e.g. `EdgeStyler` or `separateOverlaps`, are not part of the
 public API; import them from their files if you need them.
@@ -235,18 +207,31 @@ public API; import them from their files if you need them.
 npm install
 npm run typecheck   # tsc over everything, plus src/ with every strictness flag (tsconfig.strict.json)
 npm test            # node:test, incl. a headless Cytoscape integration test
+npm run test:unit   # unit specs per module (test/unit/**/*.spec.ts, Jasmine) in headless Chrome via Karma
 npm run test:e2e    # drags nodes of the demo in Chrome (playwright-core, uses the installed Chrome)
 npm run lint        # oxlint (.oxlintrc.json), plus the style rules of src/ incl. typedef and member order (scripts/style-check.ts)
 npm run format      # dprint: 4 spaces, double quotes, 128 columns, braces on their own line (dprint.json); format:check only checks
 npm run deps:check  # layering rules of src/ (.dependency-cruiser.cjs)
 npm run deps        # import graph of src/ as Mermaid -> docs/dependencies.md
+npm run de          # builds src-de/ from src/ and the German comments in i18n/de/; de:check only checks
 npm run perf        # routing core benchmark
 npm run quality     # overlaps, crossings, bends, length on the bench graphs
 npm run demo        # bundle demo/main.ts and serve it at http://localhost:8080/demo/
 ```
 
 Node runs the TypeScript directly (type stripping); `scripts/ts-resolve.ts`
-maps the plugin's extensionless imports to `.ts` files. The Angular app in
+maps the plugin's extensionless imports to `.ts` files.
+
+`src-de/` is generated: never edit it. After changing a comment in `src/`, run
+`npm run de`; it lists the comments without a German translation. Add them to
+`i18n/de/<file>.json` (an object from the listed id to the German text, an array
+of lines for several lines) and run it again. `npm run de -- --todo todo.json`
+writes the missing ones to a file to start from. `src/README.md` is translated
+as a whole in `i18n/de/README.md`; the hash in its first line says which
+version of the English file it matches. The code is copied unchanged, so only
+comments can differ; CI fails if `src-de/` is out of date.
+
+The Angular app in
 [bench/angular/](bench/angular/README.md) benchmarks a copy of `src/`
 together with other Cytoscape plugins.
 

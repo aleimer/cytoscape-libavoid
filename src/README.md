@@ -11,11 +11,12 @@ npm install cytoscape libavoid-js
 npm install -D @types/cytoscape   # only for cytoscape < 3.31, newer versions ship their own types
 ```
 
-Requirements: `moduleResolution: "bundler"` (or `"node"`) and `skipLibCheck: true`
-(the default in Angular / Vite templates; libavoid-js ships broken `.d.ts` files).
-The sources compile with every strictness flag on (incl. `exactOptionalPropertyTypes`
-and `noUncheckedIndexedAccess`), need no library newer than ES2020 and
-TypeScript 5.0 or newer.
+Requirements: `moduleResolution: "bundler"` (or `"node"`) and TypeScript 5.0 or
+newer. libavoid-js's typings use `Symbol.dispose`, so with TypeScript 5.0 or 5.1
+also set `skipLibCheck: true` (the default in Angular / Vite templates); from 5.2
+on they type-check as they are. The sources compile with every strictness flag on
+(incl. `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess`) and need no
+library newer than ES2020.
 
 ## 2. Serve libavoid.wasm
 
@@ -54,18 +55,3 @@ routing.destroy(); // restore the edges' own styles
 documented on the `LibavoidOptions` type in `cytoscape-adapter/options.ts`, the
 routing ones on `PluginRoutingOptions` and `RawLibavoidOptions` in
 `routing/options.ts`; the defaults are in `DEFAULT_OPTIONS`.
-
-## 4. Optional: route in a Web Worker
-
-For large graphs (a few hundred nodes, where one run takes 100 ms or more) let
-a worker do the routing, so the page stays responsive. `routing.worker.ts` is
-the worker entry; Angular, Vite and webpack 5 bundle it from this pattern:
-
-```ts
-const worker = new Worker(new URL('./cytoscape-libavoid/routing.worker', import.meta.url), { type: 'module' });
-const routing = cy.libavoid({ worker, wasmUrl: 'libavoid.wasm' });
-await routing.ready;
-await routing.refresh(); // routes now and resolves to the routes
-```
-
-The plugin does not terminate the worker; several instances may share one.

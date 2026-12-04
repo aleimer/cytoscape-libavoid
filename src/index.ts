@@ -4,9 +4,8 @@
  *
  *   cytoscape-adapter/   the only folder that knows Cytoscape: LibavoidRouting,
  *                        options, edge styles, scheduling
- *   worker/              routing in a Web Worker (entry: routing.worker.ts)
  *   routing/             EdgeRouter: graph model -> routes; LocalRouter and the
- *                        RoutingBackend interface it shares with WorkerRouter
+ *                        RoutingBackend interface it implements
  *   postprocess/         separating overlapping edges, detours, route quality
  *   libavoid/            loading libavoid-js and wrapping its API
  *   shared/              geometry, the plain graph model, messages and option
@@ -35,9 +34,6 @@ export type { PluginRoutingOptions, RawLibavoidOptions, RoutingOptions } from ".
 export type { RouteResult, RoutingBackend } from "./routing/routing-backend";
 export type { Point, Side } from "./shared/geometry";
 export type { GraphEdge, GraphModel, GraphNode } from "./shared/graph";
-// routing in a Web Worker
-export type { RoutingWorker } from "./worker/messages";
-export { WorkerRouter } from "./worker/worker-router";
 
 declare module "cytoscape"
 {

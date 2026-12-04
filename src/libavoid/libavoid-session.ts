@@ -5,39 +5,31 @@
 
 import { pluginError } from "../shared/errors";
 import type { Point, Side } from "../shared/geometry";
-import type {
-    Avoid,
-    AvoidPoint,
-    CheckpointVector,
-    ConnEnd,
-    ConnRef,
-    Deletable,
-    EnumValue,
-    PolyLine,
-    Rectangle,
-    Router,
-    ShapeConnectionPin,
-    ShapeRef,
-} from "./api";
-
-/** libavoid's ConnDirFlags: the direction in which a connector may leave a pin on each side. */
-const DIRECTION_OF_SIDE: Record<Side, number> = { top: 1, bottom: 2, left: 4, right: 8 };
+import type { Avoid, ConnEndLike, ConnRef, Router, RoutingOptionValue, RoutingParameterValue, ShapeRef } from "./api";
 
 /**
- * One libavoid routing run. It owns everything it allocates in WebAssembly
+ * A member of a libavoid enum by name, or undefined for a name it does not have;
+ * own properties only, so names like "toString" are not found.
+ *
+ * @param members the enum, e.g. `avoid.RoutingParameter`
+ * @param name    the member's name, from options
+ * @returns the member's value
+ */
+function enumMember<T>(members: object, name: string): T | undefined
+{
+    return Object.prototype.hasOwnProperty.call(members, name) ? (members as Readonly<Record<string, T>>)[name] : undefined;
+}
+
+/**
+ * One libavoid routing run. The router owns everything added to it in WebAssembly
  * memory, so always end it with {@link LibavoidSession.dispose}, e.g. in a `finally` block.
  */
 export class LibavoidSession
 {
-    /** The loaded libavoid instance the objects are created with. */
+    /** The loaded libavoid instance the router is created with. */
     private readonly avoid: Avoid;
     /** The router of this run; owns the shapes, pins and connectors. */
     private readonly router: Router;
-    /**
-     * Helper objects to free in {@link LibavoidSession.dispose}; shapes, pins and connectors
-     * are freed by the router itself.
-     */
-    private readonly allocations: Deletable[] = [];
 
     /**
      * Creates a libavoid router for orthogonal routes: horizontal and vertical segments only.
@@ -47,7 +39,7 @@ export class LibavoidSession
     constructor(avoid: Avoid)
     {
         this.avoid = avoid;
-        this.router = new avoid.Router(avoid.RouterFlag.OrthogonalRouting.value);
+        this.router = new avoid.Router(avoid.RouterFlag.OrthogonalRouting);
     }
 
     /**
@@ -59,8 +51,8 @@ export class LibavoidSession
      */
     setParameter(name: string, value: number): void
     {
-        const parameter: EnumValue | undefined = this.avoid.RoutingParameter[name];
-        if (!parameter)
+        const parameter: RoutingParameterValue | undefined = enumMember(this.avoid.RoutingParameter, name);
+        if (parameter === undefined)
         {
             throw pluginError(`unknown routing parameter "${name}"`);
         }
@@ -76,8 +68,8 @@ export class LibavoidSession
      */
     setOption(name: string, value: boolean): void
     {
-        const option: EnumValue | undefined = this.avoid.RoutingOption[name];
-        if (!option)
+        const option: RoutingOptionValue | undefined = enumMember(this.avoid.RoutingOption, name);
+        if (option === undefined)
         {
             throw pluginError(`unknown routing option "${name}"`);
         }
@@ -94,9 +86,7 @@ export class LibavoidSession
      */
     addShape(centre: Point, width: number, height: number): ShapeRef
     {
-        const avoidCentre: AvoidPoint = this.track(new this.avoid.Point(centre.x, centre.y));
-        const rectangle: Rectangle = this.track(new this.avoid.Rectangle(avoidCentre, width, height));
-        return new this.avoid.ShapeRef(this.router, rectangle);
+        return this.router.addShape({ x: centre.x - width / 2, y: centre.y - height / 2, width, height });
     }
 
     /**
@@ -110,21 +100,20 @@ export class LibavoidSession
      */
     addPin(shape: ShapeRef, classId: number, side: Side): void
     {
-        // x / y as fractions of the shape size, (0, 0) = top left corner
-        const x: number = side === "left" ? 0 : side === "right" ? 1 : 0.5;
-        const y: number = side === "top" ? 0 : side === "bottom" ? 1 : 0.5;
-        const proportional: boolean = true;
-        const insideOffset: number = 0; // exactly on the border
-        const pin: ShapeConnectionPin = new this.avoid.ShapeConnectionPin(
-            shape,
+        const { ConnDirUp, ConnDirDown, ConnDirLeft, ConnDirRight }: Avoid["ConnDirFlag"] = this.avoid.ConnDirFlag;
+        const direction: Record<Side, number> = {
+            top: ConnDirUp,
+            bottom: ConnDirDown,
+            left: ConnDirLeft,
+            right: ConnDirRight,
+        };
+        shape.addPin({
             classId,
-            x,
-            y,
-            proportional,
-            insideOffset,
-            DIRECTION_OF_SIDE[side],
-        );
-        pin.setExclusive(false); // libavoid's default is one connector per pin
+            // fractions of the shape size, (0, 0) = top left corner; exactly on the border
+            x: side === "left" ? 0 : side === "right" ? 1 : 0.5,
+            y: side === "top" ? 0 : side === "bottom" ? 1 : 0.5,
+            directions: direction[side],
+        }).setExclusive(false); // libavoid's default for pins with a direction is one connector per pin
     }
 
     /**
@@ -134,9 +123,9 @@ export class LibavoidSession
      * @param pinClass the class of the pins it may use, see {@link LibavoidSession.addPin}
      * @returns the end, for {@link LibavoidSession.connectEnds}
      */
-    shapeEnd(shape: ShapeRef, pinClass: number): ConnEnd
+    shapeEnd(shape: ShapeRef, pinClass: number): ConnEndLike
     {
-        return this.track(new this.avoid.ConnEnd(shape, pinClass));
+        return { shape, pin: pinClass };
     }
 
     /**
@@ -145,9 +134,9 @@ export class LibavoidSession
      * @param point where the connector starts or ends
      * @returns the end, for {@link LibavoidSession.connectEnds}
      */
-    pointEnd(point: Point): ConnEnd
+    pointEnd(point: Point): ConnEndLike
     {
-        return this.track(new this.avoid.ConnEnd(this.track(new this.avoid.Point(point.x, point.y))));
+        return { x: point.x, y: point.y };
     }
 
     /**
@@ -157,9 +146,9 @@ export class LibavoidSession
      * @param target the end the route ends at
      * @returns the connector, owned by the router
      */
-    connectEnds(source: ConnEnd, target: ConnEnd): ConnRef
+    connectEnds(source: ConnEndLike, target: ConnEndLike): ConnRef
     {
-        return new this.avoid.ConnRef(this.router, source, target);
+        return this.router.addConnector(source, target);
     }
 
     /**
@@ -170,12 +159,7 @@ export class LibavoidSession
      */
     setCheckpoints(connector: ConnRef, points: readonly Point[]): void
     {
-        const checkpoints: CheckpointVector = this.track(new this.avoid.CheckpointVector());
-        for (const { x, y } of points)
-        {
-            checkpoints.push_back(this.track(new this.avoid.Checkpoint(this.track(new this.avoid.Point(x, y)))));
-        }
-        connector.setRoutingCheckpoints(checkpoints);
+        connector.setRoutingCheckpoints(points.map(({ x, y }: Point) => ({ x, y })));
     }
 
     /** Routes all connectors; afterwards {@link LibavoidSession.pointsOf} returns their routes. */
@@ -192,44 +176,12 @@ export class LibavoidSession
      */
     pointsOf(connector: ConnRef): Point[]
     {
-        const route: PolyLine = connector.displayRoute();
-        try
-        {
-            const points: Point[] = [];
-            for (let i: number = 0; i < route.size(); i++)
-            {
-                const point: AvoidPoint = route.at(i);
-                points.push({ x: point.x, y: point.y });
-                point.delete();
-            }
-            return points;
-        }
-        finally
-        {
-            route.delete();
-        }
+        return connector.displayRoute().map(({ x, y }: Point) => ({ x, y }));
     }
 
-    /** Frees everything the session allocated; it cannot be used afterwards. */
+    /** Frees the router and everything added to it; the session cannot be used afterwards. */
     dispose(): void
     {
-        for (const allocation of this.allocations)
-        {
-            allocation.delete();
-        }
-        this.allocations.length = 0;
-        this.router.delete(); // also frees shapes, pins and connectors
-    }
-
-    /**
-     * Remembers an allocation to free in {@link LibavoidSession.dispose}.
-     *
-     * @param allocation a new libavoid object the router does not own
-     * @returns `allocation`, so it can be tracked where it is created
-     */
-    private track<T extends Deletable>(allocation: T): T
-    {
-        this.allocations.push(allocation);
-        return allocation;
+        this.router.delete();
     }
 }

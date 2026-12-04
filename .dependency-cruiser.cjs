@@ -1,5 +1,5 @@
 // Layering of src/, checked by `npm run deps:check` (see scripts/deps.ts).
-// Dependencies point one way: cytoscape-adapter -> worker -> routing ->
+// Dependencies point one way: cytoscape-adapter -> routing ->
 // postprocess -> libavoid -> shared; only the adapter knows Cytoscape.
 
 /** A rule that `from` must not import `to`; both are path patterns. */
@@ -32,24 +32,18 @@ module.exports = {
             "libavoid-below-routing",
             "the libavoid wrapper only needs the shared base",
             "^src/libavoid/",
-            "^src/(cytoscape-adapter|routing|postprocess|worker)/",
+            "^src/(cytoscape-adapter|routing|postprocess)/",
         ),
         forbid(
             "postprocess-below-routing",
             "post-processing is used by routing, not the other way",
             "^src/postprocess/",
-            "^src/(cytoscape-adapter|routing|worker|libavoid)/",
+            "^src/(cytoscape-adapter|routing|libavoid)/",
         ),
         forbid(
             "routing-without-adapter",
-            "routing runs in Node and in the worker",
+            "routing runs in Node, without Cytoscape",
             "^src/routing/",
-            "^src/(cytoscape-adapter|worker)/",
-        ),
-        forbid(
-            "worker-without-adapter",
-            "the worker side knows nothing about Cytoscape",
-            "^src/worker/",
             "^src/cytoscape-adapter/",
         ),
         {

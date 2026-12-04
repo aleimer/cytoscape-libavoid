@@ -15,8 +15,8 @@ export interface Snapshot
     modelKey: string;
     /**
      * Cytoscape's position of every node in the model. The routes are anchored
-     * relative to these, so routes that arrive late (from a worker) still start and
-     * end at their nodes.
+     * relative to these, so routes that arrive late (e.g. after libavoid loaded) still
+     * start and end at their nodes.
      */
     nodePositions: Map<string, Point>;
     /** Taken while a node is dragged: routing it may skip slow steps (a draft). */

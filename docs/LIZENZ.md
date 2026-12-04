@@ -1,6 +1,6 @@
 # cytoscape-libavoid – Lizenzrechtliche Hinweise
 
-Stand: 04.11.2026 · gilt für cytoscape-libavoid 1.0.1 (TypeScript-Quellen in `src/`) mit libavoid-js 0.5.0-beta.5
+Stand: 04.12.2026 · gilt für cytoscape-libavoid 1.0.1 (TypeScript-Quellen in `src/`) mit libavoid-js 0.5.0
 
 > **Keine Rechtsberatung.** Dieses Dokument fasst die Lizenzlage aus
 > technischer Sicht zusammen und zeigt, was im Projekt zu beachten ist. Vor
@@ -37,7 +37,7 @@ Stand: 04.11.2026 · gilt für cytoscape-libavoid 1.0.1 (TypeScript-Quellen in `
 | Komponente | Lizenz | Rechteinhaber | Wo |
 |---|---|---|---|
 | **cytoscape-libavoid** (eigener Code) | MIT | Alexander Leimer | `src/`, wird in die Anwendung kompiliert |
-| **libavoid-js** 0.5.0-beta.5 (JS-Bindings, Build) | LGPL-2.1-or-later | Vladyslav Hnatiuk und Mitwirkende | npm-Abhängigkeit, wird vom Bundler der Anwendung mitgebündelt; `libavoid.wasm` als eigene Datei |
+| **libavoid-js** 0.5.0 (JS-Bindings, Build) | LGPL-2.1-or-later | Vladyslav Hnatiuk und Mitwirkende | npm-Abhängigkeit, wird vom Bundler der Anwendung mitgebündelt; `libavoid.wasm` als eigene Datei |
 | **libavoid** (C++, aus Adaptagrams) | LGPL-2.1-or-later, zusätzlich kommerziell lizenzierbar | Monash University | kompiliert in `libavoid.wasm` |
 | **Emscripten-Laufzeit** (Teil des libavoid-js-Codes) | MIT / NCSA | Emscripten-Autoren | im JS-Code von libavoid-js |
 | **Cytoscape.js** | MIT | The Cytoscape Consortium | npm-Abhängigkeit der Anwendung; im Repo nur im Demo-Build (`demo/build/`) |
@@ -59,11 +59,10 @@ Belege:
 
 **Besonderheit:** libavoid-js baut nicht auf dem Original-Repository
 `mjwybrow/adaptagrams` auf, sondern auf dem Fork `Aksem/adaptagrams`, Tag
-`v1.0.4`, und patcht beim Build zusätzlich eine Datei
-(`cola/libavoid/hyperedgeimprover.h`). Die ausgelieferte `libavoid.wasm` ist
-also eine **veränderte Fassung** von libavoid. Für die LGPL ändert das nichts
-an den Pflichten, wohl aber daran, welcher Quellcode genau bereitzustellen
-ist (siehe 5.3).
+`v1.0.9`. Seit libavoid-js 0.5.0 übersetzt der Build diesen Stand ohne
+eigenen Patch (bis 0.4.x wurde `cola/libavoid/hyperedgeimprover.h` beim Build
+verändert). Die ausgelieferte `libavoid.wasm` entspricht damit dem Fork-Tag;
+welcher Quellcode genau bereitzustellen ist, steht in 5.3.
 
 ---
 
@@ -128,7 +127,7 @@ nicht.
 |---|---|
 | Lizenztext beilegen | `licenses/LGPL-2.1.txt` (Original aus libavoid-js) |
 | Hinweis auf verwendete Bibliotheken | `THIRD-PARTY-NOTICES.md` mit Komponenten, Versionen, Rechteinhabern, Lizenzen und Quellen |
-| Hinweis im Bundle | `libavoid.ts` beginnt mit einem `/*! … */`-Kommentar, der libavoid-js und libavoid mit Lizenz nennt. Das `!` sorgt dafür, dass esbuild und gängige Minifier den Kommentar in das Bundle übernehmen (geprüft am Demo-Build). Angular entfernt Lizenzkommentare aus dem Bundle und schreibt stattdessen `3rdpartylicenses.txt`, das libavoid-js mit vollem LGPL-Text enthält (geprüft am Bench-Build). |
+| Hinweis im Bundle | Das Plugin schreibt seit dem 04.12.2026 keinen eigenen Lizenzkommentar (`/*! … */`) mehr ins Bundle, und libavoid-js bringt keinen mit: Im esbuild-Bundle der Demo steht libavoid-js nicht mehr (geprüft am Demo-Build). Den Hinweis liefert die Anwendung, siehe 5.4 und 6.3. Angular schreibt `3rdpartylicenses.txt`, das libavoid-js mit vollem LGPL-Text enthält (geprüft am Bench-Build). |
 | Cytoscape (MIT) in der Demo | Der Lizenzkopf von Cytoscape bleibt im Demo-Bundle erhalten, zusätzlich liegt `licenses/cytoscape-MIT.txt` bei. |
 | Austauschbarkeit (§ 6 a) | Plugin-Quellcode liegt bei, libavoid-js ist eine normale npm-Abhängigkeit. Mit einem eigenen libavoid-js lässt sich die Anwendung neu bauen. `libavoid.wasm` wird als eigene Datei geladen. |
 
@@ -144,28 +143,25 @@ behalten.
 ### 5.3 Offen: Quellcode der Bibliothek bereitstellen
 
 Für eine Weitergabe muss der **genaue** Quellcode zur ausgelieferten
-`libavoid.wasm` und dem libavoid-js-Code zugänglich sein. Problem:
+`libavoid.wasm` und dem libavoid-js-Code zugänglich sein. Der Quellstand ist
+seit libavoid-js 0.5.0 eindeutig belegt:
 
-- libavoid-js **0.5.0-beta.5** hat auf GitHub **keinen Git-Tag**. Die neuesten
-  Tags sind `v0.4.x`. Welcher Commit der npm-Version entspricht, ist nicht
-  belegt.
-- libavoid stammt aus dem Fork `Aksem/adaptagrams`, Tag `v1.0.4`, plus Patch
-  aus `tools/generate.py`.
+- libavoid-js **0.5.0** hat auf GitHub den Git-Tag `v0.5.0` (Commit
+  `463f313458eecc7da6ba6cb703049832573edda8`; derselbe Commit steht als
+  `gitHead` im npm-Paket).
+- libavoid stammt aus dem Fork `Aksem/adaptagrams`, Tag `v1.0.9`, ohne Patch;
+  `tools/generate.py` von libavoid-js prüft beim Build, dass genau dieser Tag
+  ausgecheckt ist.
 
 Ein bloßer Link auf die GitHub-Startseiten reicht dafür nicht sicher aus.
-Empfohlenes Vorgehen:
+Offen bleibt, den Quellcode bereitzustellen:
 
-1. Den Commit von libavoid-js ermitteln, der 0.5.0-beta.5 entspricht (Autor
-   fragen oder Commit-Historie um das npm-Veröffentlichungsdatum prüfen).
-2. Ein Quellarchiv erstellen mit
-   - libavoid-js in diesem Stand (inklusive `tools/`, Bindings, Build-Skripten),
-   - `Aksem/adaptagrams` Tag `v1.0.4`,
+1. Ein Quellarchiv erstellen mit
+   - libavoid-js, Tag `v0.5.0` (inklusive `tools/`, Bindings, Build-Skripten),
+   - `Aksem/adaptagrams` Tag `v1.0.9`,
    - einer kurzen Anleitung, wie daraus `libavoid.wasm` gebaut wird.
-3. Das Archiv mitliefern oder neben der Anwendung zum Download anbieten
+2. Das Archiv mitliefern oder neben der Anwendung zum Download anbieten
    (§ 6 d) und in `THIRD-PARTY-NOTICES.md` darauf verweisen.
-
-Alternativ: libavoid-js selbst aus einem fest benannten Commit bauen. Dann
-ist der Quellstand eindeutig.
 
 ### 5.4 Empfohlen: Hinweis in der Anwendung
 
@@ -202,10 +198,11 @@ kommt über `npm install libavoid-js` direkt vom Original. Die Pflichten aus
 ### 6.3 Pflichten des Anwendungsbetreibers
 
 Wer das Plugin in eine Anwendung einbaut, bündelt libavoid-js selbst mit und
-trägt die Pflichten aus Abschnitt 3. Im eigenen Produktions-Build prüfen, dass
-der `/*! … */`-Hinweis erhalten bleibt (bei esbuild Standard, bei Terser
-o. Ä. ggf. `comments: /^!/` setzen). Angular liefert stattdessen
-`3rdpartylicenses.txt` mit aus; diese Datei muss mit veröffentlicht werden.
+trägt die Pflichten aus Abschnitt 3. Das Plugin legt keinen Lizenzhinweis ins
+Bundle; die Anwendung zeigt die Lizenzen selbst an, z. B. mit dem Inhalt von
+`THIRD-PARTY-NOTICES.md` auf einer Seite „Open-Source-Lizenzen“ (siehe 5.4).
+Angular liefert zusätzlich `3rdpartylicenses.txt` mit aus; diese Datei muss mit
+veröffentlicht werden.
 
 ---
 
@@ -247,5 +244,5 @@ Zu beachten:
 - GNU LGPL 2.1, Volltext: `licenses/LGPL-2.1.txt` · https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 - libavoid-js: https://github.com/Aksem/libavoid-js (`package.json`, `LICENSE`, `tools/generate.py`)
 - Adaptagrams (libavoid): https://github.com/mjwybrow/adaptagrams (README, Dateiköpfe)
-- Adaptagrams-Fork für libavoid-js: https://github.com/Aksem/adaptagrams (Tag `v1.0.4`)
+- Adaptagrams-Fork für libavoid-js: https://github.com/Aksem/adaptagrams (Tag `v1.0.9`)
 - Cytoscape.js: https://github.com/cytoscape/cytoscape.js (`LICENSE`, MIT)

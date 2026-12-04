@@ -8,6 +8,26 @@ import type { Core, EventObject, NodeSingular } from "cytoscape";
 /** The grabbed nodes, kept up to date from `grab`, `free` and `remove` events. */
 export class DragTracker
 {
+    /**
+     * Listener for `grab`.
+     *
+     * @param event its target is the grabbed node
+     */
+    readonly onGrab: (event: EventObject) => void = (event: EventObject): void =>
+    {
+        this.grabbed.add(event.target as NodeSingular);
+    };
+
+    /**
+     * Listener for `free` and `remove`.
+     *
+     * @param event its target is the released or removed node
+     */
+    readonly onRelease: (event: EventObject) => void = (event: EventObject): void =>
+    {
+        this.grabbed.delete(event.target as NodeSingular);
+    };
+
     /** The nodes grabbed now, as far as the events tell. */
     private readonly grabbed: Set<NodeSingular> = new Set<NodeSingular>();
 
@@ -38,24 +58,4 @@ export class DragTracker
             this.grabbed.add(node);
         }
     }
-
-    /**
-     * Listener for `grab`.
-     *
-     * @param event its target is the grabbed node
-     */
-    readonly onGrab: (event: EventObject) => void = (event: EventObject): void =>
-    {
-        this.grabbed.add(event.target as NodeSingular);
-    };
-
-    /**
-     * Listener for `free` and `remove`.
-     *
-     * @param event its target is the released or removed node
-     */
-    readonly onRelease: (event: EventObject) => void = (event: EventObject): void =>
-    {
-        this.grabbed.delete(event.target as NodeSingular);
-    };
 }
