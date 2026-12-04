@@ -1,6 +1,6 @@
 /**
  * Eine dünne Schicht über dem Teil der libavoid-API, der für orthogonales Routing nötig ist:
- * Shapes, Pins, Connectoren und Checkpoints, in Modellkoordinaten.
+ * Shapes, Pins, Connectors und Checkpoints, in Modellkoordinaten.
  */
 
 import { pluginError } from "../shared/errors";
@@ -8,7 +8,7 @@ import type { Point, Side } from "../shared/geometry";
 import type { Avoid, ConnEndLike, ConnRef, Router, RoutingOptionValue, RoutingParameterValue, ShapeRef } from "./api";
 
 /**
- * Ein Element eines libavoid-Enums nach Name, oder undefined für einen Namen, den es nicht
+ * Ein Element eines libavoid-Enums anhand seines Namens oder undefined für einen Namen, den es nicht
  * hat; nur eigene Eigenschaften, damit Namen wie "toString" nicht gefunden werden.
  *
  * @param members das Enum, z. B. `avoid.RoutingParameter`
@@ -22,13 +22,13 @@ function enumMember<T>(members: object, name: string): T | undefined
 
 /**
  * Ein libavoid-Routing-Lauf. Dem Router gehört alles, was ihm im WebAssembly-Speicher
- * hinzugefügt wird, daher immer mit {@link LibavoidSession.dispose} beenden, z. B. in einem `finally`-Block.
+ * hinzugefügt wird; den Lauf daher immer mit {@link LibavoidSession.dispose} beenden, z. B. in einem `finally`-Block.
  */
 export class LibavoidSession
 {
     /** Die geladene libavoid-Instanz, mit der der Router erzeugt wird. */
     private readonly avoid: Avoid;
-    /** Der Router dieses Laufs; ihm gehören die Shapes, Pins und Connectoren. */
+    /** Der Router dieses Laufs; ihm gehören die Shapes, Pins und Connectors. */
     private readonly router: Router;
 
     /**
@@ -43,11 +43,11 @@ export class LibavoidSession
     }
 
     /**
-     * Setzt einen der RoutingParameter von libavoid nach Name.
+     * Setzt einen der RoutingParameter von libavoid anhand des Namens.
      *
      * @param name  ein RoutingParameter-Name von libavoid
      * @param value der neue Wert
-     * @throws {Error} für einen Namen, den libavoid nicht kennt
+     * @throws {Error} bei einem Namen, den libavoid nicht kennt
      */
     setParameter(name: string, value: number): void
     {
@@ -60,11 +60,11 @@ export class LibavoidSession
     }
 
     /**
-     * Schaltet eine der RoutingOptions von libavoid nach Name ein oder aus.
+     * Schaltet eine der RoutingOptions von libavoid anhand des Namens ein oder aus.
      *
      * @param name  ein RoutingOption-Name von libavoid
      * @param value ein oder aus
-     * @throws {Error} für einen Namen, den libavoid nicht kennt
+     * @throws {Error} bei einem Namen, den libavoid nicht kennt
      */
     setOption(name: string, value: boolean): void
     {
@@ -90,13 +90,13 @@ export class LibavoidSession
     }
 
     /**
-     * Fügt einen Pin in der Mitte einer Seite eines Shapes hinzu. Connectoren hängen an einer
+     * Fügt einen Pin in der Mitte einer Seite eines Shapes hinzu. Connectors hängen an einer
      * Pin-Klasse; alle Pins eines Shapes mit derselben Klasse sind austauschbar, und beliebig
-     * viele Connectoren dürfen sich einen Pin teilen.
+     * viele Connectors dürfen sich einen Pin teilen.
      *
      * @param shape   das Shape, siehe {@link LibavoidSession.addShape}
-     * @param classId die Pin-Klasse, auf die sich Connectoren beziehen, siehe {@link LibavoidSession.shapeEnd}
-     * @param side    die Seite, auf der der Pin sitzt; Connectoren verlassen ihn nach außen
+     * @param classId die Pin-Klasse, auf die sich Connectors beziehen, siehe {@link LibavoidSession.shapeEnd}
+     * @param side    die Seite, auf der der Pin sitzt; Connectors verlassen ihn nach außen
      */
     addPin(shape: ShapeRef, classId: number, side: Side): void
     {
@@ -162,7 +162,7 @@ export class LibavoidSession
         connector.setRoutingCheckpoints(points.map(({ x, y }: Point) => ({ x, y })));
     }
 
-    /** Routet alle Connectoren; danach gibt {@link LibavoidSession.pointsOf} ihre Routen zurück. */
+    /** Routet alle Connectors; danach gibt {@link LibavoidSession.pointsOf} ihre Routen zurück. */
     route(): void
     {
         this.router.processTransaction();

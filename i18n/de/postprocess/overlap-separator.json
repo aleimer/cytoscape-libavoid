@@ -38,7 +38,7 @@
     "@param bundle überlappende Segmente, siehe {@link RouteGeometry.overlappingBundles}; wird direkt sortiert",
     "@returns true, wenn das Bündel verschoben wurde"
   ],
-  "af9e4ccc35": "ein Gewinn kürzer als sich berührende Ecken zählt nicht",
+  "af9e4ccc35": "ein Gewinn, der kürzer ist als sich berührende Ecken, zählt nicht",
   "e7c89391db": [
     "Verschiebt die beweglichen Segmente eines Bündels; feste bleiben.",
     "",

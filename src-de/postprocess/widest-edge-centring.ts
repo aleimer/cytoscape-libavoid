@@ -5,8 +5,8 @@
  * geradeaus läuft; dieser Schritt ordnet den Fächer um, sodass die breiteste Kante in der
  * Mitte der Seite ansetzt und die übrigen ihre Reihenfolge um sie herum behalten. Wo das
  * Kreuzungen hinzufügen würde, z. B. eine dünne Kante, die über eine breite geschoben wird,
- * die zu ihr hin abbiegt, kommt die breiteste trotzdem in die Mitte, mit mehr der übrigen
- * auf einer Seite von ihr, falls das keine hinzufügt; sonst behält die Seite den Fächer
+ * die zu ihr hin abbiegt, kommt die breiteste trotzdem in die Mitte, wobei mehr der übrigen
+ * auf einer Seite von ihr liegen, falls das keine hinzufügt; sonst behält die Seite den Fächer
  * von libavoid. Dasselbe gilt für Überlappungen, z. B. eine dünne Kante zwischen zwei
  * Knoten, die um die breiteste Kante der Seite des einen Knotens gepackt wird und dabei in
  * eine breitere am anderen hineinreicht.
@@ -51,7 +51,7 @@ interface SideEnd
  * beginnen oder enden, sodass die breiteste in der Mitte der Seite ansetzt. Seiten bleiben,
  * wie sie sind, wo die Enden nicht aufgefächert sind, wo kein Fächer passt, auch nicht
  * gestaucht oder verschoben, oder wo jeder Platz für die breiteste Kreuzungen oder
- * Überlappung hinzufügt. Danach Überlappungen trennen, siehe Anfang der Datei.
+ * Überlappungen hinzufügt. Danach Überlappungen trennen, siehe Anfang der Datei.
  *
  * @param geometry die Routen; werden direkt geändert
  * @param spacing  Abstand zwischen benachbarten Strichen (px)
@@ -106,8 +106,8 @@ function sideOf(segment: Segment, { node, pointIndex }: SegmentEnd): Side
 
 /**
  * Verschiebt die Enden einer Seite so, dass die breiteste in der Mitte liegt, so wenig
- * wie nötig gestaucht, auf dem Platz des Fächers nächst seiner Mitte, der weder
- * Kreuzungen noch Überlappung hinzufügt. Wenn keiner das tut, bleibt die Seite, wie sie war.
+ * wie nötig gestaucht, auf dem Platz des Fächers, der seiner Mitte am nächsten liegt und weder
+ * Kreuzungen noch Überlappungen hinzufügt. Gibt es keinen solchen, bleibt die Seite, wie sie war.
  *
  * @param geometry die Routen; werden direkt geändert
  * @param ends     die Enden auf einer Knotenseite, mindestens {@link MIN_ENDS}
@@ -195,7 +195,7 @@ function centreWidest(geometry: RouteGeometry, ends: SideEnd[], spacing: number)
  * @param slot     der Index in `order`, der auf `centre` kommt
  * @param centre   die Mitte der Seite auf der Achse der Segmente
  * @param spacing  Abstand zwischen benachbarten Strichen (px)
- * @returns eine Position für jedes Segment von `order`, oder undefined, wenn der Fächer nirgends passt
+ * @returns eine Position für jedes Segment von `order` oder undefined, wenn der Fächer nirgends passt
  */
 function shiftedFan(
     geometry: RouteGeometry,
@@ -326,7 +326,7 @@ function crossingsOf(geometry: RouteGeometry, segments: ReadonlySet<Segment>): n
  *
  * @param order   die Segmente in ihrer Reihenfolge entlang der Seite
  * @param spacing Abstand zwischen benachbarten Strichen (px)
- * @returns einen Abstand weniger, als es Segmente gibt
+ * @returns ein Abstand weniger, als es Segmente gibt
  */
 function pitchesOf(order: readonly Segment[], spacing: number): number[]
 {

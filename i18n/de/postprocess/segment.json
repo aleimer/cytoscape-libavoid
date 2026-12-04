@@ -1,8 +1,8 @@
 {
   "947d4dd134": "Ein gerades Stück einer orthogonalen Route, die Einheit, die die Nachbearbeitung verschiebt.",
   "67838ac254": "Abstand zwischen einem verschobenen Strich und einem Knotenrand (px).",
-  "0c160f5f1d": "Wie weit ein Routenende neben dem Knotenrand liegen darf und noch als darauf zählt (px).",
-  "5d1204c6e9": "Überlappungen kürzer als das (px) zählen nicht: Das sind nur sich berührende Ecken.",
+  "0c160f5f1d": "Wie weit ein Routenende neben dem Knotenrand liegen darf und noch als auf ihm liegend zählt (px).",
+  "5d1204c6e9": "Kürzere Überlappungen (px) zählen nicht: Das sind nur sich berührende Ecken.",
   "3b65625d2a": "Ein Routenende: der Knoten, an dem es hängt, und wo der Endpunkt in der Route liegt.",
   "7b7e2e10f9": "Der Knoten, an dem die Route beginnt oder endet.",
   "3c2926d423": "Index des Endpunkts in {@link Segment.route}: 0 oder der letzte Index.",
@@ -55,7 +55,7 @@
     "Knotenseite, auf der sein Endpunkt liegt, mit dem ganzen Strich innerhalb der Seite.",
     "",
     "@param end eines der {@link Segment.ends}",
-    "@returns `[low, high]`, oder undefined, wenn der Endpunkt nicht auf einer Seite quer zum",
+    "@returns `[low, high]` oder undefined, wenn der Endpunkt nicht auf einer Seite quer zum",
     "  Segment liegt oder die Seite für den Strich zu kurz ist"
   ]
 }

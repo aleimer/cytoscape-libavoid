@@ -34,8 +34,8 @@ export interface PluginRoutingOptions
      */
     separateOverlaps: boolean;
     /**
-     * Wo zwischen zwei Knoten mehr Kanten durchlaufen, als dort Platz haben, die über eine
-     * lange Strecke durchlaufenden außen herum routen, durch die nächste breitere Lücke
+     * Wo zwischen zwei Knoten mehr Kanten durchlaufen, als dort Platz haben, die Kanten, die
+     * über eine lange Strecke durchlaufen, außen herum routen, durch die nächste breitere Lücke
      * zwischen Knoten (ein zweiter libavoid-Lauf, der nur behalten wird, wenn er weniger überlappt).
      * @default true
      */

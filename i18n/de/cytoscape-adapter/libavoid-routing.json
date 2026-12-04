@@ -1,7 +1,7 @@
 {
   "280691fecf": "Wo `cy.libavoid()` die Instanz ablegt, in `cy.scratch()`.",
   "c49a1c87c3": "Wird nach jedem Lauf auf `cy` ausgelöst, mit einer {@link RoutedEventInfo}.",
-  "387a8e6c6e": "Wird auf `cy` ausgelöst, wenn ein Lauf fehlschlägt, auf den niemand wartet, mit dem Fehler.",
+  "387a8e6c6e": "Wird mit dem Fehler auf `cy` ausgelöst, wenn ein Lauf fehlschlägt, auf den niemand wartet.",
   "778ac4e692": "Routet die Kanten einer Cytoscape-Instanz; erzeugt von `cy.libavoid(options)`.",
   "9174801805": "Der Graph, dessen Kanten geroutet werden.",
   "56612cb0d5": "Erfüllt sich, sobald libavoid geladen und der erste Routing-Lauf fertig ist.",
@@ -15,7 +15,7 @@
     "destroyed: keine Läufe mehr; Antworten, die noch unterwegs sind, werden verworfen."
   ],
   "fc4af37de5": "Siehe {@link LibavoidRouting.routes}.",
-  "667d941fb9": "Der laufende Lauf; immer nur einer. Erfüllt sich (wird nie abgelehnt), sobald er fertig ist.",
+  "667d941fb9": "Der aktuelle Lauf; es gibt immer nur einen. Erfüllt sich (wird nie abgelehnt), sobald er fertig ist.",
   "c92fb736ff": "Während eines Laufs hat sich etwas geändert: danach erneut routen.",
   "598f03923e": [
     "Der letzte Lauf: sein Modell serialisiert, um Läufe zu überspringen, wenn sich nichts",
@@ -30,7 +30,7 @@
     "Die Route einer Kante.",
     "",
     "@param edge das Kantenelement oder seine ID",
-    "@returns ihre Routenpunkte aus dem letzten Lauf, oder undefined, wenn sie nicht geroutet wird"
+    "@returns ihre Routenpunkte aus dem letzten Lauf oder undefined, wenn sie nicht geroutet wird"
   ],
   "c3ddb296a8": [
     "Das einfache Graphmodell, das das Routing jetzt bekommt, z. B. um zu sehen, warum eine Kante nicht geroutet wird.",
@@ -38,7 +38,7 @@
     "@returns das Modell, bei jedem Aufruf neu aus dem Graphen gelesen"
   ],
   "116a2a3d89": [
-    "Routet jetzt alle Kanten, nach dem laufenden Lauf.",
+    "Routet alle Kanten neu, sobald der aktuelle Lauf fertig ist.",
     "",
     "@returns die neuen Routen; wird abgelehnt, wenn das Routing fehlschlägt"
   ],
@@ -53,7 +53,7 @@
   "85c46c9636": "der erste Lauf übernimmt die Optionen",
   "6fc2907c8f": "die Optionen sind nicht Teil des Modells, also den nächsten Lauf erzwingen",
   "ef1b9053c1": "nie im Konstruktor routen",
-  "7f9992476f": "destroy() lehnt den laufenden Lauf ab",
+  "7f9992476f": "destroy() lehnt den aktuellen Lauf ab",
   "b73097f2cd": [
     "Beendet das Routing endgültig: keine Läufe, Listener oder Antworten mehr.",
     "",
@@ -62,10 +62,10 @@
   "dc1089e4df": "Listener für `destroy`: `cy.destroy()` beendet auch das Routing, damit kein ausstehendes Neu-Routen den zerstörten Graphen anfasst.",
   "137feb49af": [
     "Der Lauf, den der Scheduler anfordert. Wartet beim Ziehen ohne `rerouteOnDrag`",
-    "und auf den laufenden Lauf, und wird übersprungen, wenn sich die Eingabe nicht geändert hat."
+    "sowie auf den aktuellen Lauf und wird übersprungen, wenn sich die Eingabe nicht geändert hat."
   ],
   "b3922714a8": "hier geprüft, nicht pro Event: ein Ziehen löst auch Style-Events aus (Compound-Eltern); 'free' routet neu",
-  "44ec9c668f": "der Snapshot wird genommen, sobald der laufende Lauf fertig ist",
+  "44ec9c668f": "der Snapshot wird genommen, sobald der aktuelle Lauf fertig ist",
   "53c792e7f1": "z. B. ein Knoten, der dorthin zurückgezogen wurde, wo er geroutet wurde",
   "af66c39ba3": [
     "Die aktuelle Routing-Eingabe.",
@@ -96,7 +96,7 @@
     "@returns die aktuellen Optionen, bei einem Entwurf mit `detourCrowdedAreas` aus"
   ],
   "3d6886959a": [
-    "Für Läufe, auf die niemand wartet: ein `avoiderror`-Event und die Konsole. Still, sobald beendet.",
+    "Für Läufe, auf die niemand wartet: ein `avoiderror`-Event und die Konsole. Schweigt, sobald die Instanz beendet ist.",
     "",
     "@param error warum der Lauf fehlgeschlagen ist"
   ],

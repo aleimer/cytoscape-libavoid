@@ -8,9 +8,9 @@ import type { GraphEdge, GraphModel, GraphNode } from "../shared/graph";
 
 /** Abstand zwischen einem verschobenen Strich und einem Knotenrand (px). */
 export const NODE_MARGIN: number = 2;
-/** Wie weit ein Routenende neben dem Knotenrand liegen darf und noch als darauf zählt (px). */
+/** Wie weit ein Routenende neben dem Knotenrand liegen darf und noch als auf ihm liegend zählt (px). */
 const BORDER_TOLERANCE: number = 0.5;
-/** Überlappungen kürzer als das (px) zählen nicht: Das sind nur sich berührende Ecken. */
+/** Kürzere Überlappungen (px) zählen nicht: Das sind nur sich berührende Ecken. */
 export const MIN_SHARED_LENGTH: number = 1;
 
 /** Ein Routenende: der Knoten, an dem es hängt, und wo der Endpunkt in der Route liegt. */
@@ -180,7 +180,7 @@ export class Segment
      * Knotenseite, auf der sein Endpunkt liegt, mit dem ganzen Strich innerhalb der Seite.
      *
      * @param end eines der {@link Segment.ends}
-     * @returns `[low, high]`, oder undefined, wenn der Endpunkt nicht auf einer Seite quer zum
+     * @returns `[low, high]` oder undefined, wenn der Endpunkt nicht auf einer Seite quer zum
      *   Segment liegt oder die Seite für den Strich zu kurz ist
      */
     sideInterval({ node, pointIndex }: SegmentEnd): [number, number] | undefined

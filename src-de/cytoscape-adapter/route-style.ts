@@ -92,7 +92,7 @@ const formatNumber: (value: number) => string = (value: number): string =>
  * @param sourceCentre Position des Quellknotens
  * @param targetCentre Position des Zielknotens
  * @param options      Eckenradius und Label-Position; fehlende nutzen {@link DEFAULT_STYLE_OPTIONS}
- * @returns Style-Bypass, oder null, wenn die Route weniger als zwei Punkte hat oder Anfang und Ende zusammenfallen
+ * @returns Style-Bypass oder null, wenn die Route weniger als zwei Punkte hat oder Anfang und Ende zusammenfallen
  */
 export function segmentStyleFor(
     route: readonly Point[] | null | undefined,

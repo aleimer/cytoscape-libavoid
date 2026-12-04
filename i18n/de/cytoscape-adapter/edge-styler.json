@@ -6,7 +6,7 @@
     "was eine andere auf einer Kante hinterlassen hat, z. B. dass das Entfernen einer Route",
     "auch das Ausblenden rückgängig machen muss."
   ],
-  "31b80fed9d": "Ein Routen-Style samt seiner serialisierten Form, um Styles billig zu vergleichen.",
+  "31b80fed9d": "Ein Routen-Style samt seiner serialisierten Form, um Styles schnell zu vergleichen.",
   "cecf8ac42e": "Der Style-Bypass, siehe {@link segmentStyleFor}.",
   "9927b2a83f": "`style` als JSON; gleiche Schlüssel bedeuten gleiche Styles.",
   "f150e5a089": "Wie eine Kante aussehen soll; eine Kante ohne beides bleibt dem Stylesheet überlassen.",
@@ -15,7 +15,7 @@
   "aff688efad": "Was {@link EdgeStyler.render} auf eine Kante geschrieben hat.",
   "e81392d1c2": "Das beschriebene Element: Eine Kante, die entfernt und mit derselben ID neu hinzugefügt wird, ist ein neues Element ohne den Style.",
   "338ee3526d": "Der Routen-Style, der jetzt auf der Kante liegt.",
-  "56fd61ebc4": "Gesetzt, solange sie ausgeblendet ist: die eigenen Bypasses der Anwendung für {@link HIDING_PROPERTIES}, die beim Wiedereinblenden zurückgegeben werden.",
+  "56fd61ebc4": "Gesetzt, solange sie ausgeblendet ist: die eigenen Bypässe der Anwendung für {@link HIDING_PROPERTIES}, die beim Wiedereinblenden wiederhergestellt werden.",
   "17d595bf18": "Das gewünschte Aussehen einer Kante, die das Plugin in Ruhe lässt.",
   "30ffe72999": "Zeichnet Routen als Style-Bypass auf Cytoscape-Kanten, blendet Kanten aus, solange ihre Route veraltet ist, und macht beides rückgängig.",
   "81c5e2dc3a": "Der Graph, dessen Kanten gestylt werden.",
@@ -26,7 +26,7 @@
   "54ca9955b2": "entfernt, seit die Routen berechnet wurden",
   "6a47f25c2b": [
     "Blendet Kanten aus, bis {@link EdgeStyler.setRoutes} oder {@link EdgeStyler.unhideUpToDate}",
-    "ihre Route aktuell findet.",
+    "feststellt, dass ihre Route aktuell ist.",
     "",
     "@param edges die auszublendenden Kanten; nur solche mit Routen-Style werden ausgeblendet"
   ],
@@ -83,13 +83,13 @@
     "Macht eine Kante unsichtbar.",
     "",
     "@param edge die auszublendende Kante",
-    "@returns die eigenen Bypasses der Anwendung für die Ausblend-Eigenschaften, für {@link unhideEdge}"
+    "@returns die eigenen Bypässe der Anwendung für die Ausblend-Eigenschaften, für {@link unhideEdge}"
   ],
   "602ae47561": [
     "Macht eine ausgeblendete Kante wieder sichtbar.",
     "",
     "@param edge        die einzublendende Kante",
-    "@param appBypasses was {@link hideEdge} für sie zurückgegeben hat; Eigenschaften ohne Wert gehen ans Stylesheet zurück"
+    "@param appBypässe was {@link hideEdge} für sie zurückgegeben hat; Eigenschaften ohne Wert gehen ans Stylesheet zurück"
   ],
   "e743072011": [
     "Der Bypass der Kante für eine Style-Eigenschaft, den die Anwendung gesetzt hat. Cytoscape",
@@ -98,7 +98,7 @@
     "",
     "@param edge     die Kante",
     "@param property ein Style-Eigenschaftsname",
-    "@returns der Bypass-Wert als Text, oder undefined, wenn die Eigenschaft aus dem Stylesheet kommt"
+    "@returns der Bypass-Wert als Text oder undefined, wenn die Eigenschaft aus dem Stylesheet kommt"
   ],
   "acc8c28da5": [
     "Ob sich ein Knoten bewegt hat, seit die Routen berechnet wurden.",

@@ -36,7 +36,7 @@ function nextFrame(callback: () => void): void
 /** Fasst viele Aufrufe von {@link RouteScheduler.schedule} zu einem Aufruf von `run` zusammen. */
 export class RouteScheduler
 {
-    /** Bei jedem schedule gefragt, siehe {@link ScheduleTiming}. */
+    /** Bei jedem schedule()-Aufruf abgefragt, siehe {@link ScheduleTiming}. */
     private readonly timing: ScheduleTiming;
     /** Was ein geplanter Lauf aufruft. */
     private readonly run: () => void;
@@ -48,7 +48,7 @@ export class RouteScheduler
     private stopped: boolean = false;
 
     /**
-     * @param timing bei jedem schedule gefragt, damit geänderte Optionen sofort gelten
+     * @param timing bei jedem schedule()-Aufruf abgefragt, damit geänderte Optionen sofort gelten
      * @param run    wird für jeden geplanten Lauf aufgerufen
      */
     constructor(timing: ScheduleTiming, run: () => void)

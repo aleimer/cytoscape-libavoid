@@ -67,7 +67,7 @@ export class EdgeRouter
 
     /**
      * Routet einmal mit libavoid, sucht Kanten, die nicht in dichte Lücken passen, und schiebt
-     * überlappende Segmente auseinander. Wenn manche Kanten einen Umweg brauchen, routet es ein
+     * überlappende Segmente auseinander. Wenn manche Kanten einen Umweg brauchen, routet er ein
      * zweites Mal durch Checkpoints in breiteren Lücken und behält das bessere Ergebnis (siehe
      * {@link isBetter}). Zum Schluss kommt die breiteste Kante auf einer Knotenseite mit mehr
      * als zwei Kanten in deren Mitte, und die Überlappungen, die das verursacht, werden wieder
@@ -268,7 +268,7 @@ export class EdgeRouter
     ): Map<string, ConnRef>
     {
         const nodes: Map<string, GraphNode> = nodesById(model);
-        // das Connector-Ende an `node`: eine Pin-Klasse seines Shapes, oder die Seitenmitte, die zu `other` zeigt
+        // das Connector-Ende an `node`: eine Pin-Klasse seines Shapes oder die Seitenmitte, die zu `other` zeigt
         const end: (node: GraphNode, sides: Side[] | undefined, other: GraphNode) => ConnEndLike = (
             node: GraphNode,
             sides: Side[] | undefined,

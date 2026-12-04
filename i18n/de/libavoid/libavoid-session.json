@@ -1,10 +1,10 @@
 {
   "c40f98a19e": [
     "Eine dünne Schicht über dem Teil der libavoid-API, der für orthogonales Routing nötig ist:",
-    "Shapes, Pins, Connectoren und Checkpoints, in Modellkoordinaten."
+    "Shapes, Pins, Connectors und Checkpoints, in Modellkoordinaten."
   ],
   "626d0acddb": [
-    "Ein Element eines libavoid-Enums nach Name, oder undefined für einen Namen, den es nicht",
+    "Ein Element eines libavoid-Enums anhand seines Namens oder undefined für einen Namen, den es nicht",
     "hat; nur eigene Eigenschaften, damit Namen wie \"toString\" nicht gefunden werden.",
     "",
     "@param members das Enum, z. B. `avoid.RoutingParameter`",
@@ -13,28 +13,28 @@
   ],
   "6c065cdf11": [
     "Ein libavoid-Routing-Lauf. Dem Router gehört alles, was ihm im WebAssembly-Speicher",
-    "hinzugefügt wird, daher immer mit {@link LibavoidSession.dispose} beenden, z. B. in einem `finally`-Block."
+    "hinzugefügt wird; den Lauf daher immer mit {@link LibavoidSession.dispose} beenden, z. B. in einem `finally`-Block."
   ],
   "a4d7949150": "Die geladene libavoid-Instanz, mit der der Router erzeugt wird.",
-  "dafd277b7c": "Der Router dieses Laufs; ihm gehören die Shapes, Pins und Connectoren.",
+  "dafd277b7c": "Der Router dieses Laufs; ihm gehören die Shapes, Pins und Connectors.",
   "88ddb7a490": [
     "Erzeugt einen libavoid-Router für orthogonale Routen: nur waagrechte und senkrechte Segmente.",
     "",
     "@param avoid initialisierte libavoid-Instanz"
   ],
   "06cdf09839": [
-    "Setzt einen der RoutingParameter von libavoid nach Name.",
+    "Setzt einen der RoutingParameter von libavoid anhand des Namens.",
     "",
     "@param name  ein RoutingParameter-Name von libavoid",
     "@param value der neue Wert",
-    "@throws {Error} für einen Namen, den libavoid nicht kennt"
+    "@throws {Error} bei einem Namen, den libavoid nicht kennt"
   ],
   "e2b0160c9a": [
-    "Schaltet eine der RoutingOptions von libavoid nach Name ein oder aus.",
+    "Schaltet eine der RoutingOptions von libavoid anhand des Namens ein oder aus.",
     "",
     "@param name  ein RoutingOption-Name von libavoid",
     "@param value ein oder aus",
-    "@throws {Error} für einen Namen, den libavoid nicht kennt"
+    "@throws {Error} bei einem Namen, den libavoid nicht kennt"
   ],
   "d1567c5e3e": [
     "Fügt ein rechteckiges Hindernis hinzu.",
@@ -45,13 +45,13 @@
     "@returns das Shape, das dem Router gehört"
   ],
   "124f01cc00": [
-    "Fügt einen Pin in der Mitte einer Seite eines Shapes hinzu. Connectoren hängen an einer",
+    "Fügt einen Pin in der Mitte einer Seite eines Shapes hinzu. Connectors hängen an einer",
     "Pin-Klasse; alle Pins eines Shapes mit derselben Klasse sind austauschbar, und beliebig",
-    "viele Connectoren dürfen sich einen Pin teilen.",
+    "viele Connectors dürfen sich einen Pin teilen.",
     "",
     "@param shape   das Shape, siehe {@link LibavoidSession.addShape}",
-    "@param classId die Pin-Klasse, auf die sich Connectoren beziehen, siehe {@link LibavoidSession.shapeEnd}",
-    "@param side    die Seite, auf der der Pin sitzt; Connectoren verlassen ihn nach außen"
+    "@param classId die Pin-Klasse, auf die sich Connectors beziehen, siehe {@link LibavoidSession.shapeEnd}",
+    "@param side    die Seite, auf der der Pin sitzt; Connectors verlassen ihn nach außen"
   ],
   "82e620daf2": "Anteile der Shape-Größe, (0, 0) = linke obere Ecke; genau auf dem Rand",
   "33461e0764": "libavoids Vorgabe für Pins mit Richtung ist ein Connector pro Pin",
@@ -81,7 +81,7 @@
     "@param connector der Connector, siehe {@link LibavoidSession.connectEnds}",
     "@param points    die Checkpoints"
   ],
-  "4e83e66380": "Routet alle Connectoren; danach gibt {@link LibavoidSession.pointsOf} ihre Routen zurück.",
+  "4e83e66380": "Routet alle Connectors; danach gibt {@link LibavoidSession.pointsOf} ihre Routen zurück.",
   "789379b8de": [
     "Die gerouteten Punkte eines Connectors.",
     "",

@@ -15,13 +15,13 @@
     "@param callback wird einmal aufgerufen"
   ],
   "0e75389eb6": "Fasst viele Aufrufe von {@link RouteScheduler.schedule} zu einem Aufruf von `run` zusammen.",
-  "9e3bc89394": "Bei jedem schedule gefragt, siehe {@link ScheduleTiming}.",
+  "9e3bc89394": "Bei jedem schedule()-Aufruf abgefragt, siehe {@link ScheduleTiming}.",
   "1da968cab2": "Was ein geplanter Lauf aufruft.",
   "9e6bfa55a5": "Ein Lauf wartet auf seinen Frame (oder seine Pause); weitere schedule()-Aufrufe schließen sich ihm an.",
   "7d4815eb5d": "Wartet beim Ziehen darauf, dass die Änderungen ruhen; jedes schedule() startet ihn neu.",
   "a55e28eed1": "Gesetzt von {@link RouteScheduler.stop}; es läuft nichts mehr.",
   "c6c7916792": [
-    "@param timing bei jedem schedule gefragt, damit geänderte Optionen sofort gelten",
+    "@param timing bei jedem schedule()-Aufruf abgefragt, damit geänderte Optionen sofort gelten",
     "@param run    wird für jeden geplanten Lauf aufgerufen"
   ],
   "04d47b6620": [

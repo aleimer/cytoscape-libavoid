@@ -79,7 +79,7 @@
   ],
   "af173c9e62": [
     "Wo ein Segment entlang seiner Achse liegen darf, ohne in einen Knoten einzudringen, ohne",
-    "seine Nachbarsegmente umzukehren und ohne über die dahinter hinauszugehen. End-Segmente",
+    "seine Nachbarsegmente umzukehren und ohne über die Segmente dahinter hinauszugehen. End-Segmente",
     "bleiben außerdem auf der Seite ihres Knotens. Feste Segmente bleiben, wo sie sind; eines,",
     "das schon näher an einem Knoten liegt als {@link NODE_MARGIN}, darf sich nur von ihm entfernen.",
     "",
@@ -89,5 +89,5 @@
   "271fd2bb12": "die Nachbarn behalten ihre Richtung: route[startIndex - 1] und route[startIndex + 2] bleiben auf ihrer Seite",
   "f87b889091": "ein End-Segment",
   "a405d2c241": "inkl. der Knoten an seinen Endpunkten, wo die Nachbarsegmente an ihnen entlanglaufen",
-  "7d022364d7": "schon näher als der Rand: es darf sich nur vom Knoten entfernen"
+  "7d022364d7": "schon näher als der Mindestabstand: es darf sich nur vom Knoten entfernen"
 }

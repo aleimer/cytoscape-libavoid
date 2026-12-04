@@ -203,7 +203,7 @@ export class RouteGeometry
 
     /**
      * Wo ein Segment entlang seiner Achse liegen darf, ohne in einen Knoten einzudringen, ohne
-     * seine Nachbarsegmente umzukehren und ohne über die dahinter hinauszugehen. End-Segmente
+     * seine Nachbarsegmente umzukehren und ohne über die Segmente dahinter hinauszugehen. End-Segmente
      * bleiben außerdem auf der Seite ihres Knotens. Feste Segmente bleiben, wo sie sind; eines,
      * das schon näher an einem Knoten liegt als {@link NODE_MARGIN}, darf sich nur von ihm entfernen.
      *
@@ -270,7 +270,7 @@ export class RouteGeometry
             {
                 high = Math.min(high, nodeLow);
             }
-            // schon näher als der Rand: es darf sich nur vom Knoten entfernen
+            // schon näher als der Mindestabstand: es darf sich nur vom Knoten entfernen
             else if (node[positionAxis] > position)
             {
                 high = Math.min(high, position);

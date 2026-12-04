@@ -4,12 +4,12 @@ import type { Point } from "../shared/geometry";
 
 /** libavoid gibt Gleitkomma-Rauschen wie 12.000000001 zurück; Koordinaten werden auf 1/1000 px gerundet. */
 const COORDINATE_PRECISION: number = 1000;
-/** Ein Punkt so nah an der Linie durch seine Nachbarn liegt auf ihr. */
+/** Ein Punkt, der so nah an der Linie durch seine Nachbarn liegt, liegt auf ihr. */
 const COLLINEAR_TOLERANCE: number = 1e-6;
 
 /**
  * Rundet eine Koordinate auf 1/{@link COORDINATE_PRECISION} px. Auch SegmentIndex rundet damit
- * die Positionen, auf die er Segmente verschiebt, sodass verschobene und unverschobene Punkte gleich verglichen werden.
+ * die Positionen, auf die er Segmente verschiebt, sodass verschobene und nicht verschobene Punkte als gleich gelten.
  *
  * @param value eine x- oder y-Koordinate
  * @returns die gerundete Koordinate

@@ -32,7 +32,7 @@ export class SegmentIndex
 
     /**
      * Segmente auf einer Achse, die zwischen zwei Koordinaten liegen. Es werden ganze Fächer
-     * zurückgegeben, daher liegen manche bis zu ein Fach außerhalb: Aufrufer prüfen genau.
+     * zurückgegeben, daher liegen manche bis zu einem Fach außerhalb: Aufrufer prüfen genau.
      *
      * @param axis die {@link Segment.positionAxis} der gesuchten Segmente
      * @param low  die kleinste Position

@@ -43,7 +43,7 @@ export const isSide: (value: unknown) => value is Side = (value: unknown): value
 export type Axis = "x" | "y";
 
 /**
- * Die senkrechte Achse, z. B. die, entlang der sich ein Segment erstreckt, wenn es sich entlang `axis` bewegt.
+ * Die rechtwinklig dazu liegende Achse, z. B. die, entlang der sich ein Segment erstreckt, wenn es sich entlang `axis` bewegt.
  *
  * @param axis x oder y
  * @returns y für x und x für y

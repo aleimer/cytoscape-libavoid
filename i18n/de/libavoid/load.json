@@ -8,7 +8,7 @@
     "nutzen sie wieder. Ein fehlgeschlagenes Laden wird beim nächsten Aufruf neu versucht.",
     "",
     "@param wasmUrl wo die Anwendung libavoid.wasm ausliefert; in Node.js nicht nötig. Nur der",
-    "  erste Aufruf verwendet sie; eine andere URL später wird mit einer Warnung in der Konsole ignoriert.",
+    "  erste Aufruf verwendet sie; eine abweichende URL bei einem späteren Aufruf wird mit einer Warnung in der Konsole ignoriert.",
     "@returns die initialisierte Instanz"
   ],
   "7fe466f620": "das Modul ist in libavoid-js ein Singleton und lässt sich nicht von einer zweiten URL laden",

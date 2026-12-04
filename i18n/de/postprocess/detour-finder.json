@@ -1,6 +1,6 @@
 {
   "474aae09be": "Findet Umwege für Kanten, die nicht in eine dichte Lücke passen, siehe route-geometry.ts.",
-  "a23e50f170": "Die Lücke eines Umwegs ist mindestens so viele Male so breit wie die dichte...",
+  "a23e50f170": "Die Lücke eines Umwegs ist mindestens um diesen Faktor breiter als die dichte...",
   "2664840bda": "...und hat Platz für mindestens so viele Striche des Segments.",
   "03c05d8a2f": "Die unbegrenzten Bereiche außerhalb der äußersten Knoten zählen als so viele Striche breit.",
   "a3886ab0c6": "Was {@link findDetours} über die Routen hinaus wissen muss.",
@@ -18,8 +18,8 @@
   "0d450582f1": "Wie breit die dichte Lücke ist (px).",
   "1b9794756c": [
     "Findet Lücken zwischen Knoten, die mehr parallele Kanten nutzen, als hineinpassen. In",
-    "einer solchen Lücke bleiben die kurzen, lokalen Segmente; für jedes der übrigen wählt",
-    "es einen Punkt in der nächsten Lücke, die über die ganze Länge des Segments frei von",
+    "einer solchen Lücke bleiben die kurzen, lokalen Segmente; für jedes der übrigen wird",
+    "ein Punkt in der nächsten Lücke gewählt, die über die ganze Länge des Segments frei von",
     "Knoten und deutlich breiter ist. Erneutes Routen mit diesen Punkten als Checkpoints",
     "verlegt die Kanten dorthin.",
     "",
@@ -64,7 +64,7 @@
     "",
     "@param segment     das Segment, das einen Umweg bekommt",
     "@param crowdedRoom die Breite seiner dichten Lücke (px)",
-    "@returns die Lücke, eine unbegrenzte Seite endlich gemacht, oder undefined, wenn keine breit genug ist"
+    "@returns die Lücke (eine unbegrenzte Seite endlich gemacht) oder undefined, wenn keine breit genug ist"
   ],
   "e410b6604a": "eine endliche ferne Seite für die unbegrenzten äußeren Bereiche",
   "bdc80c5ce5": "die dichte Lücke selbst",

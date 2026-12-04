@@ -1,6 +1,6 @@
 # cytoscape-libavoid (TypeScript-Quellen)
 
-Das Plugin als einfaches TypeScript, übersetzt von der Toolchain Ihres eigenen Projekts.
+Das Plugin als einfaches TypeScript, kompiliert von der Toolchain Ihres eigenen Projekts.
 
 ## 1. Kopieren und installieren
 
@@ -22,7 +22,7 @@ und `noUncheckedIndexedAccess`) und brauchen keine Bibliothek neuer als ES2020.
 
 Die WebAssembly-Datei wird zur Laufzeit geladen und muss von Ihrer Anwendung
 ausgeliefert werden. Kopieren Sie `node_modules/libavoid-js/dist/libavoid.wasm`
-zu Ihren statischen Dateien.
+in den Ordner Ihrer statischen Dateien.
 
 Angular (`angular.json` → `architect.build.options.assets`):
 

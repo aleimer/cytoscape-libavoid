@@ -6,7 +6,7 @@ import type { GraphNode } from "../shared/graph";
 import type { RouteGeometry } from "./route-geometry";
 import type { Segment } from "./segment";
 
-/** Die Lücke eines Umwegs ist mindestens so viele Male so breit wie die dichte... */
+/** Die Lücke eines Umwegs ist mindestens um diesen Faktor breiter als die dichte... */
 const MIN_WIDENING: number = 2;
 /** ...und hat Platz für mindestens so viele Striche des Segments. */
 const MIN_GAP_STROKES: number = 4;
@@ -47,8 +47,8 @@ interface Evicted
 
 /**
  * Findet Lücken zwischen Knoten, die mehr parallele Kanten nutzen, als hineinpassen. In
- * einer solchen Lücke bleiben die kurzen, lokalen Segmente; für jedes der übrigen wählt
- * es einen Punkt in der nächsten Lücke, die über die ganze Länge des Segments frei von
+ * einer solchen Lücke bleiben die kurzen, lokalen Segmente; für jedes der übrigen wird
+ * ein Punkt in der nächsten Lücke gewählt, die über die ganze Länge des Segments frei von
  * Knoten und deutlich breiter ist. Erneutes Routen mit diesen Punkten als Checkpoints
  * verlegt die Kanten dorthin.
  *
@@ -186,7 +186,7 @@ class DetourFinder
      *
      * @param segment     das Segment, das einen Umweg bekommt
      * @param crowdedRoom die Breite seiner dichten Lücke (px)
-     * @returns die Lücke, eine unbegrenzte Seite endlich gemacht, oder undefined, wenn keine breit genug ist
+     * @returns die Lücke (eine unbegrenzte Seite endlich gemacht) oder undefined, wenn keine breit genug ist
      */
     private nearestWideGap(segment: Segment, crowdedRoom: number): Gap | undefined
     {

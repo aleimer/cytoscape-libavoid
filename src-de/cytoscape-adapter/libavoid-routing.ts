@@ -23,7 +23,7 @@ import type { Snapshot } from "./snapshot";
 export const SCRATCH_KEY: string = "_libavoid";
 /** Wird nach jedem Lauf auf `cy` ausgelöst, mit einer {@link RoutedEventInfo}. */
 const ROUTED_EVENT: string = "avoidrouted";
-/** Wird auf `cy` ausgelöst, wenn ein Lauf fehlschlägt, auf den niemand wartet, mit dem Fehler. */
+/** Wird mit dem Fehler auf `cy` ausgelöst, wenn ein Lauf fehlschlägt, auf den niemand wartet. */
 const ERROR_EVENT: string = "avoiderror";
 
 /** Routet die Kanten einer Cytoscape-Instanz; erzeugt von `cy.libavoid(options)`. */
@@ -52,7 +52,7 @@ export class LibavoidRouting
     private state: "starting" | "running" | "destroyed" = "starting";
     /** Siehe {@link LibavoidRouting.routes}. */
     private currentRoutes: Map<string, Point[]> = new Map<string, Point[]>();
-    /** Der laufende Lauf; immer nur einer. Erfüllt sich (wird nie abgelehnt), sobald er fertig ist. */
+    /** Der aktuelle Lauf; es gibt immer nur einen. Erfüllt sich (wird nie abgelehnt), sobald er fertig ist. */
     private inFlight: Promise<void> | undefined;
     /** Während eines Laufs hat sich etwas geändert: danach erneut routen. */
     private rerun: boolean = false;
@@ -74,7 +74,7 @@ export class LibavoidRouting
     private readonly onGraphDestroyed: () => void = (): void => this.stop(false);
 
     /**
-     * Für Läufe, auf die niemand wartet: ein `avoiderror`-Event und die Konsole. Still, sobald beendet.
+     * Für Läufe, auf die niemand wartet: ein `avoiderror`-Event und die Konsole. Schweigt, sobald die Instanz beendet ist.
      *
      * @param error warum der Lauf fehlgeschlagen ist
      */
@@ -130,7 +130,7 @@ export class LibavoidRouting
      * Die Route einer Kante.
      *
      * @param edge das Kantenelement oder seine ID
-     * @returns ihre Routenpunkte aus dem letzten Lauf, oder undefined, wenn sie nicht geroutet wird
+     * @returns ihre Routenpunkte aus dem letzten Lauf oder undefined, wenn sie nicht geroutet wird
      */
     getRoute(edge: EdgeSingular | string): Point[] | undefined
     {
@@ -148,7 +148,7 @@ export class LibavoidRouting
     }
 
     /**
-     * Routet jetzt alle Kanten, nach dem laufenden Lauf.
+     * Routet alle Kanten neu, sobald der aktuelle Lauf fertig ist.
      *
      * @returns die neuen Routen; wird abgelehnt, wenn das Routing fehlschlägt
      */
@@ -242,7 +242,7 @@ export class LibavoidRouting
         {
             if (this.state !== "destroyed")
             {
-                throw error; // destroy() lehnt den laufenden Lauf ab
+                throw error; // destroy() lehnt den aktuellen Lauf ab
             }
         }
         if (this.state === "destroyed")
@@ -292,7 +292,7 @@ export class LibavoidRouting
 
     /**
      * Der Lauf, den der Scheduler anfordert. Wartet beim Ziehen ohne `rerouteOnDrag`
-     * und auf den laufenden Lauf, und wird übersprungen, wenn sich die Eingabe nicht geändert hat.
+     * sowie auf den aktuellen Lauf und wird übersprungen, wenn sich die Eingabe nicht geändert hat.
      */
     private runScheduledRoute(): void
     {
@@ -303,7 +303,7 @@ export class LibavoidRouting
         }
         if (this.inFlight)
         {
-            this.rerun = true; // der Snapshot wird genommen, sobald der laufende Lauf fertig ist
+            this.rerun = true; // der Snapshot wird genommen, sobald der aktuelle Lauf fertig ist
             return;
         }
         const snapshot: Snapshot = this.snapshot();

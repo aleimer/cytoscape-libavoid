@@ -47,7 +47,7 @@
     "@param sourceCentre Position des Quellknotens",
     "@param targetCentre Position des Zielknotens",
     "@param options      Eckenradius und Label-Position; fehlende nutzen {@link DEFAULT_STYLE_OPTIONS}",
-    "@returns Style-Bypass, oder null, wenn die Route weniger als zwei Punkte hat oder Anfang und Ende zusammenfallen"
+    "@returns Style-Bypass oder null, wenn die Route weniger als zwei Punkte hat oder Anfang und Ende zusammenfallen"
   ],
   "d24c93d032": "Cytoscape braucht mindestens einen Segmentpunkt; eine gerade Route bekommt einen in der Mitte",
   "4db6eaafdd": [

@@ -11,7 +11,7 @@ import type { Point } from "../shared/geometry";
 import { SEGMENT_STYLE_PROPERTIES, segmentStyleFor } from "./route-style";
 import type { EdgeSegmentStyle, EdgeStyleOptions } from "./route-style";
 
-/** Ein Routen-Style samt seiner serialisierten Form, um Styles billig zu vergleichen. */
+/** Ein Routen-Style samt seiner serialisierten Form, um Styles schnell zu vergleichen. */
 interface RouteLook
 {
     /** Der Style-Bypass, siehe {@link segmentStyleFor}. */
@@ -36,7 +36,7 @@ interface WrittenLook
     element: unknown;
     /** Der Routen-Style, der jetzt auf der Kante liegt. */
     route: RouteLook | undefined;
-    /** Gesetzt, solange sie ausgeblendet ist: die eigenen Bypasses der Anwendung für {@link HIDING_PROPERTIES}, die beim Wiedereinblenden zurückgegeben werden. */
+    /** Gesetzt, solange sie ausgeblendet ist: die eigenen Bypässe der Anwendung für {@link HIDING_PROPERTIES}, die beim Wiedereinblenden wiederhergestellt werden. */
     hiddenOver: Partial<Record<HidingProperty, string>> | undefined;
 }
 
@@ -109,7 +109,7 @@ export class EdgeStyler
 
     /**
      * Blendet Kanten aus, bis {@link EdgeStyler.setRoutes} oder {@link EdgeStyler.unhideUpToDate}
-     * ihre Route aktuell findet.
+     * feststellt, dass ihre Route aktuell ist.
      *
      * @param edges die auszublendenden Kanten; nur solche mit Routen-Style werden ausgeblendet
      */
@@ -304,7 +304,7 @@ type HidingProperty = "line-opacity" | "text-opacity";
  * Macht eine Kante unsichtbar.
  *
  * @param edge die auszublendende Kante
- * @returns die eigenen Bypasses der Anwendung für die Ausblend-Eigenschaften, für {@link unhideEdge}
+ * @returns die eigenen Bypässe der Anwendung für die Ausblend-Eigenschaften, für {@link unhideEdge}
  */
 function hideEdge(edge: SingularElementArgument): Partial<Record<HidingProperty, string>>
 {
@@ -325,7 +325,7 @@ function hideEdge(edge: SingularElementArgument): Partial<Record<HidingProperty,
  * Macht eine ausgeblendete Kante wieder sichtbar.
  *
  * @param edge        die einzublendende Kante
- * @param appBypasses was {@link hideEdge} für sie zurückgegeben hat; Eigenschaften ohne Wert gehen ans Stylesheet zurück
+ * @param appBypässe was {@link hideEdge} für sie zurückgegeben hat; Eigenschaften ohne Wert gehen ans Stylesheet zurück
  */
 function unhideEdge(edge: SingularElementArgument, appBypasses: Partial<Record<HidingProperty, string>>): void
 {
@@ -350,7 +350,7 @@ function unhideEdge(edge: SingularElementArgument, appBypasses: Partial<Record<H
  *
  * @param edge     die Kante
  * @param property ein Style-Eigenschaftsname
- * @returns der Bypass-Wert als Text, oder undefined, wenn die Eigenschaft aus dem Stylesheet kommt
+ * @returns der Bypass-Wert als Text oder undefined, wenn die Eigenschaft aus dem Stylesheet kommt
  */
 function bypassOf(edge: SingularElementArgument, property: string): string | undefined
 {

@@ -18,7 +18,7 @@ let url: string | undefined = undefined;
  * nutzen sie wieder. Ein fehlgeschlagenes Laden wird beim nächsten Aufruf neu versucht.
  *
  * @param wasmUrl wo die Anwendung libavoid.wasm ausliefert; in Node.js nicht nötig. Nur der
- *   erste Aufruf verwendet sie; eine andere URL später wird mit einer Warnung in der Konsole ignoriert.
+ *   erste Aufruf verwendet sie; eine abweichende URL bei einem späteren Aufruf wird mit einer Warnung in der Konsole ignoriert.
  * @returns die initialisierte Instanz
  */
 export function loadLibavoid(wasmUrl?: string | undefined): Promise<Avoid>

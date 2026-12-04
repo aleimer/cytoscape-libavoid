@@ -11,7 +11,7 @@
   "c3e54c722e": "@param segments alle zu indexierenden Segmente; sie werden nur über {@link SegmentIndex.move} verschoben",
   "ca314be3f2": [
     "Segmente auf einer Achse, die zwischen zwei Koordinaten liegen. Es werden ganze Fächer",
-    "zurückgegeben, daher liegen manche bis zu ein Fach außerhalb: Aufrufer prüfen genau.",
+    "zurückgegeben, daher liegen manche bis zu einem Fach außerhalb: Aufrufer prüfen genau.",
     "",
     "@param axis die {@link Segment.positionAxis} der gesuchten Segmente",
     "@param low  die kleinste Position",

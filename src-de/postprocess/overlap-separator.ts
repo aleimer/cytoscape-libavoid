@@ -111,7 +111,7 @@ class OverlapSeparator
         const before: number = this.geometry.overlapLengthOf(affected);
         const previous: number[] = bundle.map((segment: Segment) => segment.position);
         this.moveBundle(bundle, positions);
-        // ein Gewinn kürzer als sich berührende Ecken zählt nicht
+        // ein Gewinn, der kürzer ist als sich berührende Ecken, zählt nicht
         if (this.geometry.overlapLengthOf(affected) < before - MIN_SHARED_LENGTH)
         {
             return true;

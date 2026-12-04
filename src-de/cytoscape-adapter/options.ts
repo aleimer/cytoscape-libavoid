@@ -10,7 +10,7 @@ import type { EdgeStyleOptions } from "./route-style";
 
 /**
  * Die Optionen, nachdem die Vorgaben angewendet sind. `cy.libavoid()` und `setOptions()`
- * nehmen jeden Teil davon; nur die mit `?` markierten Felder haben keine Vorgabe. Die
+ * nehmen beliebige Teile davon; nur die mit `?` markierten Felder haben keine Vorgabe. Die
  * Routing-Felder sind bei {@link RoutingOptions} beschrieben.
  */
 export interface LibavoidOptions extends RoutingOptions
@@ -68,7 +68,7 @@ export interface LibavoidOptions extends RoutingOptions
     dragRouteInterval: number | "auto";
     /**
      * Mit `rerouteOnDrag`: erst neu routen, wenn die gezogenen Knoten so lange geruht haben (ms),
-     * statt während sie sich bewegen. 0 = aus. Beim Loslassen wird immer sofort geroutet.
+     * statt schon während der Bewegung. 0 = aus. Beim Loslassen wird immer sofort geroutet.
      * @default 0
      */
     dragRouteDelay: number;
@@ -76,7 +76,7 @@ export interface LibavoidOptions extends RoutingOptions
      * Die Kanten gezogener Knoten ausblenden (`line-opacity` und `text-opacity` 0), ab dem
      * Moment, in dem sie sich bewegen, bis eine Route für ihre neue Position angewendet ist,
      * statt veraltete Routen zu zeigen. Am besten kombiniert mit `dragRouteDelay` oder
-     * `rerouteOnDrag: false`. Bypasses dieser beiden Eigenschaften, die die Anwendung gesetzt
+     * `rerouteOnDrag: false`. Bypässe dieser beiden Eigenschaften, die die Anwendung gesetzt
      * hat, kommen beim Einblenden zurück; solche, die während des Ausblendens gesetzt werden,
      * gehen verloren.
      * @default false
