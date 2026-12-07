@@ -1,0 +1,12 @@
+{
+  "3517276141": "in der Lücke zwischen a und dem linken Knoten",
+  "78fa491701": "a und b, 40 x 40, an gegenüberliegenden Ecken.",
+  "19ef001d7b": "Zwei Knoten mit einer 20 px breiten Lücke dazwischen bei x = 140..160, y = 70..130.",
+  "9ed62b7954": "Drei 6 px breite Kanten von a nach b, zwischen diesen Knoten.",
+  "1459475bab": "Von der rechten Seite von a bei y zur linken Seite von b, abwärts bei x = 150. Größeres y = kürzer.",
+  "87cbc04494": "Alle drei Kanten abwärts durch x = 150.",
+  "a4c2a4ea31": "Der Abstand von libavoid zu den Knoten und der Kantenabstand des Plugins, höchstens 10 Umwege.",
+  "248290e2c6": "die Lücke fasst einen 6 px breiten Strich: die kürzeste Kante bleibt",
+  "ff1eec848b": "die Mitte des senkrechten Segments",
+  "243bdf74e5": "aufgereiht, nicht übereinander"
+}

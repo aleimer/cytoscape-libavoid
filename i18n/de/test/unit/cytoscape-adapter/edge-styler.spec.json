@@ -1,0 +1,5 @@
+{
+  "8a61ea69b1": "Eine L-förmige Route von a (0, 0) nach b (200, 100), die a an seiner rechten Seite verlässt.",
+  "cb6ab7fec1": "Die Positionen der Knoten, für die die Routen berechnet wurden.",
+  "00f24d9e21": "Führt diese Kanten entlang {@link L_ROUTE}. Die anderen verlieren ihre Route."
+}

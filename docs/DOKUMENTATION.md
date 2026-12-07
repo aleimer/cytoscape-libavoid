@@ -88,7 +88,7 @@ cytoscape-libavoid/
 ├── scripts/serve.ts                 Mini-Webserver für die Demo
 ├── scripts/deps.ts                  Importgraph und Schichtprüfung (npm run deps, deps:check)
 ├── scripts/style-check.ts           Stilregeln für src/ (Teil von npm run lint)
-├── test/                            Tests (node:test): routing, separation, route-style, plugin, scheduling, memory + test-helpers.spec.ts; unit/ Jasmine-Specs je Modul (Karma); e2e/ im Browser
+├── test/                            Tests (node:test): routing, separation, route-style, plugin, scheduling, memory + test-helpers.spec.ts, fake-libavoid.spec.ts (libavoid-Ersatz für die Specs); unit/ Jasmine-Specs je Modul (Karma); e2e/ im Browser
 ├── .github/workflows/               ci.yml (Typprüfung, TypeScript 5.0, Format, Lint, Schichten, Tests, e2e), pages.yml (Demo)
 ├── tsconfig.json                    Typprüfung (npm run typecheck) mit üblichen App-Einstellungen
 ├── tsconfig.strict.json             src/ mit allen Strenge-Optionen

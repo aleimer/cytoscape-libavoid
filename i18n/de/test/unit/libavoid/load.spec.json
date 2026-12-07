@@ -1,0 +1,7 @@
+{
+  "73df0063bd": [
+    "Der Loader von libavoid-js wird ersetzt, daher wird keine libavoid.wasm gebraucht. loadLibavoid()",
+    "behält seinen Zustand für die ganze Seite, daher geht eine Spec ihn der Reihe nach durch."
+  ],
+  "6bdc3b75c8": "das fehlgeschlagene Laden wird nicht gespeichert: der nächste Aufruf lädt erneut, mit seiner eigenen URL"
+}

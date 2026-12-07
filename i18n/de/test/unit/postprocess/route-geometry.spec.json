@@ -1,0 +1,9 @@
+{
+  "da121e3d67": "a und b, 40 x 40, an gegenüberliegenden Ecken, mit zwei 6 px breiten Kanten von a nach b.",
+  "f2f88fb002": "Von der rechten Seite von a bei y zur linken Seite von b bei 190 + y, abwärts bei x.",
+  "5ecd737e09": "Das senkrechte mittlere Segment der Route einer Kante.",
+  "704d904288": "15..195 überlappt, einmal für jedes der beiden Segmente gezählt. Die waagerechten liegen 10 px auseinander",
+  "39a7bec5d0": "a reicht bis x = 20 und b ab x = 280, dazu der halbe Strich und 2 px Rand",
+  "c46d5fe4b9": "die rechte Seite von a reicht von y = -15 bis 25",
+  "5e3c2ce742": "die Nachbarn liegen an beiden Enden bei x = 150: jede Verschiebung würde einen umkehren"
+}

@@ -1,0 +1,5 @@
+{
+  "1590ecc562": "Kompiliert nur, wenn A und B dieselbe Vereinigung von Namen sind.",
+  "2f1d3a6627": "Von der Typprüfung (`npm run typecheck`) geprüft: die Namen sind die der Enums von libavoid-js.",
+  "7fbe7f712a": "Siehe {@link PARAMETERS_MATCH}."
+}

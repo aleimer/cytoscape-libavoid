@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+### Tests
+
+- Every module in `src/` now has a unit spec (except `routing-backend.ts`, which
+  only declares an interface). New: `RouteScheduler`, `EdgeStyler`,
+  `LibavoidRouting`, `RouteGeometry`, `separateOverlaps`, `findDetours`,
+  `centreWidestEdges`, `LibavoidSession`, `loadLibavoid`, the libavoid names in
+  `api.ts`, `EdgeRouter` and the exports and `cy.libavoid()` of `index.ts`.
+  That is 151 specs, up from 81.
+- The specs still run without libavoid.wasm. `test/fake-libavoid.spec.ts` stands
+  in for libavoid: it records what the plugin sets and routes each connector as
+  an L between its pins. `loadLibavoid` is tested with libavoid-js's loader
+  stubbed.
+- Newly covered: the raw `routingParameters` / `routingOptions` reach libavoid
+  and override the plugin's own values, a failed load is retried, `refresh()`
+  waits for the run in flight, and the routing names in `api.ts` match
+  libavoid-js's enums (checked by the type check).
+
 ## 2.0.0 (2026-12-07)
 
 Needs libavoid-js 0.5.0, the first stable 0.5 release; it replaces

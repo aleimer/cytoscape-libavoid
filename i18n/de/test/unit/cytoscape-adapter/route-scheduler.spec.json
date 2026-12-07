@@ -1,0 +1,7 @@
+{
+  "b0c9346353": "Wie lange ein nachgebildeter Animation Frame dauert (ms).",
+  "dc02d2788f": "Animation Frames auf der Mock-Uhr, damit die Specs bestimmen, wann ein Frame kommt",
+  "e0c02e7e2a": "startet die Ruhezeit neu",
+  "2646d056fa": "losgelassen: keine Pause mehr",
+  "20d6e1062e": "startet den Ruhe-Timer, bevor der Frame kommt"
+}
