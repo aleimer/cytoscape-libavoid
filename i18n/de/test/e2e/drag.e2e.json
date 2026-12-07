@@ -1,0 +1,13 @@
+{
+  "3ee1540a81": "Zieht einen Knoten der Demo in einem echten Browser, mit den echten Maus-Events und",
+  "d8f47f2194": "ihrer echten Reihenfolge, die die Headless-Tests nur nachstellen. Aufruf mit",
+  "384c09cdee": "`npm run test:e2e` (baut zuerst die Demo). Verwendet das installierte Chrome.",
+  "585bf169c9": "CHROME_PATH wählt einen anderen Chromium-basierten Browser.",
+  "485490d042": "Wird von main.ts der Demo gesetzt.",
+  "708b48a6d6": "Zählt `avoidrouted`-Events, siehe countRoutes().",
+  "0074e64e68": "Zählt die `avoidrouted`-Events wieder ab 0.",
+  "404d3d5cb5": "Gibt nichts zurück: Playwright würde das zurückgegebene Routing-Objekt serialisieren, was die Seite sekundenlang blockiert.",
+  "e8431f1df8": "Wo ein Knoten auf der Seite liegt.",
+  "2017f87669": "die line-opacity aus dem Stylesheet",
+  "d6638bc70d": "ruht, noch gehalten"
+}

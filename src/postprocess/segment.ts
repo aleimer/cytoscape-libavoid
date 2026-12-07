@@ -27,7 +27,7 @@ export class Segment
 {
     /** Id of the edge whose route this segment is part of. */
     readonly edgeId: string;
-    /** The whole route; moving the segment changes it in place. */
+    /** The whole route. Moving the segment changes it in place. */
     readonly route: Point[];
     /** Where the segment starts in {@link Segment.route}. */
     readonly startIndex: number;
@@ -82,7 +82,7 @@ export class Segment
     }
 
     /**
-     * Splits all routes into their orthogonal segments; diagonal ones are skipped.
+     * Splits all routes into their orthogonal segments. Diagonal ones are skipped.
      * The routes are used as they are, not copied, so moving a segment changes them.
      *
      * @param routes edge id -> route points
@@ -140,7 +140,7 @@ export class Segment
      * that their strokes touch. Overlaps up to {@link MIN_SHARED_LENGTH} do not count.
      *
      * @param other the segment to compare with
-     * @returns the shared length (px); 0 for perpendicular segments and segments of the same edge
+     * @returns the shared length (px), 0 for perpendicular segments and segments of the same edge
      */
     overlapLength(other: Segment): number
     {
@@ -162,7 +162,7 @@ export class Segment
      * Whether this segment and a perpendicular one of another edge cross in an X.
      *
      * @param other the segment to compare with
-     * @returns true if they cross; false if they only touch at an end, are parallel or belong to the same edge
+     * @returns true if they cross, false if they only touch at an end, are parallel or belong to the same edge
      */
     crosses(other: Segment): boolean
     {

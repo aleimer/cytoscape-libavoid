@@ -8,7 +8,7 @@
   "3c2926d423": "Index des Endpunkts in {@link Segment.route}: 0 oder der letzte Index.",
   "7c19cbb4dc": "Ein orthogonales Segment einer Route, zwischen `route[startIndex]` und `route[startIndex + 1]`.",
   "e26f51b864": "ID der Kante, zu deren Route dieses Segment gehört.",
-  "f5c4f9ce5e": "Die ganze Route; das Verschieben des Segments ändert sie direkt.",
+  "ef4eef57e1": "Die ganze Route. Das Verschieben des Segments ändert sie direkt.",
   "1ba7242011": "Wo das Segment in {@link Segment.route} beginnt.",
   "2850bebd1c": [
     "Die Achse, auf der {@link Segment.position} liegt, und entlang der sich das Segment bewegt:",
@@ -27,8 +27,8 @@
   "2f7af6e5df": "Wo das Segment auf der {@link Segment.positionAxis} liegt: das x eines senkrechten Segments.",
   "b6d91ee8d5": "Von wo bis wo das Segment entlang seiner Länge reicht, auf der anderen Achse: der y-Bereich eines senkrechten Segments.",
   "75494db55c": "Wie lang das Segment ist (px).",
-  "733ecc6b11": [
-    "Zerlegt alle Routen in ihre orthogonalen Segmente; diagonale werden übersprungen.",
+  "a8e8cc11af": [
+    "Zerlegt alle Routen in ihre orthogonalen Segmente. Diagonale werden übersprungen.",
     "Die Routen werden direkt verwendet, nicht kopiert, sodass das Verschieben eines Segments sie ändert.",
     "",
     "@param routes Kanten-ID -> Routenpunkte",
@@ -37,18 +37,18 @@
   ],
   "5299590510": "nicht orthogonal",
   "552f139b53": "unbekannte Kante oder unbekannter Knoten: das Segment bleibt, wo es ist",
-  "d301810b34": [
+  "18c5ed0c21": [
     "Länge, auf der dieses Segment und ein paralleles einer anderen Kante so nah beieinander",
     "liegen, dass sich ihre Striche berühren. Überlappungen bis {@link MIN_SHARED_LENGTH} zählen nicht.",
     "",
     "@param other das Segment, mit dem verglichen wird",
-    "@returns die gemeinsame Länge (px); 0 für senkrecht zueinander liegende Segmente und Segmente derselben Kante"
+    "@returns die gemeinsame Länge (px), 0 für senkrecht zueinander liegende Segmente und Segmente derselben Kante"
   ],
-  "524d4f00e9": [
+  "12db5b0155": [
     "Ob sich dieses Segment und ein senkrechtes einer anderen Kante in einem X kreuzen.",
     "",
     "@param other das Segment, mit dem verglichen wird",
-    "@returns true, wenn sie sich kreuzen; false, wenn sie sich nur an einem Ende berühren, parallel sind oder zur selben Kante gehören"
+    "@returns true, wenn sie sich kreuzen, false, wenn sie sich nur an einem Ende berühren, parallel sind oder zur selben Kante gehören"
   ],
   "ba29a857e9": [
     "Wo ein End-Segment entlang der {@link Segment.positionAxis} liegen darf: auf der",

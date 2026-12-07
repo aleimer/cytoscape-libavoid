@@ -1,17 +1,15 @@
 /** Schiebt parallele Segmente auseinander, die übereinanderliegen, siehe route-geometry.ts. */
 
 import { itemAt } from "../shared/errors";
-import type { Point } from "../shared/geometry";
-import type { GraphModel } from "../shared/graph";
 import { RouteGeometry } from "./route-geometry";
 import { MIN_SHARED_LENGTH } from "./segment";
 import type { Segment } from "./segment";
 
-/** Höchstens so viele Runden über alle Bündel; das Verschieben eines Bündels kann neue Überlappungen erzeugen. */
+/** Höchstens so viele Runden über alle Bündel: das Verschieben eines Bündels kann neue Überlappungen erzeugen. */
 const MAX_PASSES: number = 4;
 /**
  * Ein Bündel, das nicht passt, wird in Schritten von 1/SQUEEZE_STEPS seiner idealen Breite
- * gestaucht, bis hinunter zu {@link MIN_SQUEEZE_STEPS} davon; darunter bleibt es, wie es ist.
+ * gestaucht, bis hinunter zu {@link MIN_SQUEEZE_STEPS} davon. Darunter bleibt es, wie es ist.
  */
 const SQUEEZE_STEPS: number = 10;
 /** Die stärkste Stauchung eines Bündels, in Schritten von 1/{@link SQUEEZE_STEPS}. */
@@ -19,33 +17,14 @@ const MIN_SQUEEZE_STEPS: number = 2;
 
 /**
  * Schiebt parallele Segmente verschiedener Kanten auseinander, deren Striche sich überlappen.
- * Nur orthogonale Routen; andere Segmente bleiben, wie sie sind.
+ * Nur orthogonale Routen. Andere Segmente bleiben, wie sie sind.
  *
- * @param geometry die Routen; werden direkt geändert
+ * @param geometry die Routen, werden direkt geändert
  * @param spacing  Abstand zwischen benachbarten Strichen (px)
  */
 export function separateOverlaps(geometry: RouteGeometry, spacing: number): void
 {
     new OverlapSeparator(geometry, spacing).separate();
-}
-
-/**
- * {@link separateOverlaps} für einfache Routen.
- *
- * @param routes  Kanten-ID -> Routenpunkte; unverändert
- * @param model   der Graph, zu dem die Routen gehören, für Kantenbreiten und Knoten
- * @param spacing Abstand zwischen benachbarten Strichen (px)
- * @returns getrennte Kopien der Routen
- */
-export function separatedRoutes(
-    routes: ReadonlyMap<string, readonly Point[]>,
-    model: GraphModel,
-    spacing: number,
-): Map<string, Point[]>
-{
-    const geometry: RouteGeometry = new RouteGeometry(routes, model);
-    separateOverlaps(geometry, spacing);
-    return geometry.routes;
 }
 
 /** Die Arbeit hinter {@link separateOverlaps}. */
@@ -96,7 +75,7 @@ class OverlapSeparator
     /**
      * Schiebt ein Bündel auseinander, wenn das die Überlappungen um es herum verringert, sonst zurück.
      *
-     * @param bundle überlappende Segmente, siehe {@link RouteGeometry.overlappingBundles}; wird direkt sortiert
+     * @param bundle überlappende Segmente, siehe {@link RouteGeometry.overlappingBundles}. Wird direkt sortiert
      * @returns true, wenn das Bündel verschoben wurde
      */
     private separateBundle(bundle: Segment[]): boolean
@@ -121,7 +100,7 @@ class OverlapSeparator
     }
 
     /**
-     * Verschiebt die beweglichen Segmente eines Bündels; feste bleiben.
+     * Verschiebt die beweglichen Segmente eines Bündels, feste bleiben.
      *
      * @param bundle    die Segmente
      * @param positions eine neue Position für jedes, in derselben Reihenfolge
@@ -139,10 +118,10 @@ class OverlapSeparator
 
     /**
      * Neue Positionen für ein Bündel, nach Breite und Abstand um seine aktuelle Mitte verteilt
-     * und innerhalb des freien Intervalls jedes Segments gehalten. Rechnet nur; nichts bewegt sich.
+     * und innerhalb des freien Intervalls jedes Segments gehalten. Rechnet nur, nichts bewegt sich.
      *
      * @param bundle die Segmente, in ihrer Reihenfolge quer zur Achse
-     * @returns eine Position für jedes, so wenig wie möglich gestaucht; undefined, wenn selbst
+     * @returns eine Position für jedes, so wenig wie möglich gestaucht, oder undefined, wenn selbst
      *   die am stärksten gestauchte Verteilung nicht passt
      */
     private spreadPositions(bundle: Segment[]): number[] | undefined
@@ -180,12 +159,12 @@ class OverlapSeparator
 
 /**
  * Reihenfolge der Segmente eines Bündels quer zur Achse. Segmente behalten die Reihenfolge
- * von libavoid; Segmente auf derselben Linie werden danach geordnet, wohin ihre Nachbarn
+ * von libavoid. Segmente auf derselben Linie werden danach geordnet, wohin ihre Nachbarn
  * führen, sodass ein Segment, dessen Nachbarn zu kleineren Koordinaten führen, zuerst kommt.
  *
  * @param a ein Segment des Bündels
  * @param b ein anderes
- * @returns negativ, wenn `a` zuerst kommt, positiv, wenn `b`; bei Gleichstand entscheidet die Kanten-ID
+ * @returns negativ, wenn `a` zuerst kommt, positiv, wenn `b`. Bei Gleichstand entscheidet die Kanten-ID
  */
 function compareInBundle(a: Segment, b: Segment): number
 {

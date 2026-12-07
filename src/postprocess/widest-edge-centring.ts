@@ -2,11 +2,11 @@
  * Puts the widest edge in the centre of a node side that more than two edges
  * attach to, whether they start or end there. libavoid fans the edges out along
  * the side in the order of their directions, so the middle goes to whichever
- * edge runs straight ahead; this step reorders the fan so the widest edge
+ * edge runs straight ahead. This step reorders the fan so the widest edge
  * attaches at the side's centre, the others keep their order around it. Where
  * that would add crossings, e.g. a thin edge pushed across a wide edge turning
  * towards it, the widest still goes to the centre with more of the others on
- * one side of it, if that adds none; otherwise the side keeps libavoid's fan.
+ * one side of it, if that adds none. Otherwise the side keeps libavoid's fan.
  * The same goes for overlaps, e.g. a thin edge between two nodes packed around
  * the widest edge of one node's side reaching into a wider one at the other.
  *
@@ -29,7 +29,7 @@ import type { Segment, SegmentEnd } from "./segment";
 const MIN_ENDS: number = 3;
 /**
  * A fan that does not fit on the side is squeezed in steps of 1/SQUEEZE_STEPS
- * of its pitches, down to {@link MIN_SQUEEZE_STEPS} of them; below that the full fan is
+ * of its pitches, down to {@link MIN_SQUEEZE_STEPS} of them. Below that the full fan is
  * shifted off the centre as little as needed to fit, see {@link shiftedFan}.
  */
 const SQUEEZE_STEPS: number = 10;
@@ -52,7 +52,7 @@ interface SideEnd
  * shifted, or where every slot for the widest adds crossings or overlap. Separate
  * overlaps afterwards, see the top of the file.
  *
- * @param geometry the routes; changed in place
+ * @param geometry the routes, changed in place
  * @param spacing  gap kept between neighbouring strokes (px)
  */
 export function centreWidestEdges(geometry: RouteGeometry, spacing: number): void
@@ -70,7 +70,7 @@ export function centreWidestEdges(geometry: RouteGeometry, spacing: number): voi
  * The end segments of all routes, grouped by the node side they end on.
  *
  * @param geometry the routes
- * @returns `"nodeId side"` -> the ends on that side; ends not on a side across their segment are left out
+ * @returns `"nodeId side"` -> the ends on that side. Ends not on a side across their segment are left out
  */
 function endsBySide(geometry: RouteGeometry): Map<string, SideEnd[]>
 {
@@ -108,7 +108,7 @@ function sideOf(segment: Segment, { node, pointIndex }: SegmentEnd): Side
  * as needed to fit, in the slot of the fan nearest its middle that adds neither
  * crossings nor overlap. If no slot does, the side stays as it was.
  *
- * @param geometry the routes; changed in place
+ * @param geometry the routes, changed in place
  * @param ends     the ends on one node side, at least {@link MIN_ENDS}
  * @param spacing  gap kept between neighbouring strokes (px)
  */
@@ -136,7 +136,7 @@ function centreWidest(geometry: RouteGeometry, ends: SideEnd[], spacing: number)
         0,
     );
 
-    // the others keep their order; the widest goes to the middle slot, on the side it came from
+    // the others keep their order. The widest goes to the middle slot, on the side it came from
     const originalSlot: number = fan.indexOf(widest);
     const middleSlot: number = originalSlot < (fan.length - 1) / 2 ?
         Math.floor((fan.length - 1) / 2) :
@@ -224,11 +224,11 @@ function shiftedFan(
 /**
  * The packed fan, but segments already further out than their packed position
  * stay there, and so do the ones beyond them. A segment between two nodes is on
- * a side of each; packed around this side's widest edge it may reach into a
+ * a side of each. Packed around this side's widest edge it may reach into a
  * wider one at the other node, where it is already packed.
  *
  * @param order  the segments in their new order across the side
- * @param slot   the index of the widest in `order`; it keeps its packed position
+ * @param slot   the index of the widest in `order`. It keeps its packed position
  * @param packed the packed position of each, see {@link fittingFan} and {@link shiftedFan}
  * @returns a position for each segment of `order`, never closer to the centre than packed
  */
@@ -274,7 +274,7 @@ function fits(geometry: RouteGeometry, order: readonly Segment[], positions: rea
  * @param centre   the centre of the side on the segments' axis
  * @param spacing  gap kept between neighbouring strokes (px)
  * @returns a position for each segment of `order`: the full fan if it fits, otherwise
- *   squeezed as little as possible; undefined if even the most squeezed one does not fit
+ *   squeezed as little as possible, or undefined if even the most squeezed one does not fit
  */
 function fittingFan(
     geometry: RouteGeometry,
@@ -301,7 +301,7 @@ function fittingFan(
  *
  * @param geometry the routes
  * @param segments the segments to count for
- * @returns the number of crossings; a crossing between two of `segments` counts twice
+ * @returns the number of crossings. A crossing between two of `segments` counts twice
  */
 function crossingsOf(geometry: RouteGeometry, segments: ReadonlySet<Segment>): number
 {

@@ -1,6 +1,6 @@
 # cytoscape-libavoid – Entwicklerdokumentation
 
-Version 1.0.1 · für Cytoscape.js ≥ 3.2 · libavoid-js 0.5.0
+Version 2.0.0 · für Cytoscape.js ≥ 3.2 · libavoid-js 0.5.0
 
 `cytoscape-libavoid` ist eine Cytoscape.js-Erweiterung, die Kanten mit
 [libavoid](https://www.adaptagrams.org/documentation/libavoid.html) routet,
@@ -88,7 +88,7 @@ cytoscape-libavoid/
 ├── scripts/serve.ts                 Mini-Webserver für die Demo
 ├── scripts/deps.ts                  Importgraph und Schichtprüfung (npm run deps, deps:check)
 ├── scripts/style-check.ts           Stilregeln für src/ (Teil von npm run lint)
-├── test/                            Tests (node:test): routing, separation, route-style, plugin, scheduling, memory + helpers.ts; unit/ Jasmine-Specs je Modul (Karma); e2e/ im Browser
+├── test/                            Tests (node:test): routing, separation, route-style, plugin, scheduling, memory + test-helpers.spec.ts; unit/ Jasmine-Specs je Modul (Karma); e2e/ im Browser
 ├── .github/workflows/               ci.yml (Typprüfung, TypeScript 5.0, Format, Lint, Schichten, Tests, e2e), pages.yml (Demo)
 ├── tsconfig.json                    Typprüfung (npm run typecheck) mit üblichen App-Einstellungen
 ├── tsconfig.strict.json             src/ mit allen Strenge-Optionen
@@ -269,7 +269,7 @@ Mögliche `routingOptions` (libavoid):
 | `rerouteOnDrag` | `boolean` | `true` | Nur bei `live`: auch während des Ziehens routen. Bei `false` erst beim Loslassen. |
 | `dragRouteInterval` | `number` (ms) `\| 'auto'` | `'auto'` | Nur bei `rerouteOnDrag`: Mindestpause zwischen zwei Läufen während des Ziehens. `auto` = so lange, wie der letzte Lauf den Haupt-Thread belegt hat; das Routing belegt dann höchstens etwa die Hälfte der Zeit und das Ziehen bleibt flüssig. `0` = in jedem Frame routen. Beim Loslassen wird immer die Endposition geroutet. |
 | `dragRouteDelay` | `number` (ms) | `0` | Nur bei `rerouteOnDrag`: erst routen, wenn die gezogenen Knoten so lange ruhen, statt während der Bewegung. `0` = aus. Beim Loslassen wird sofort geroutet. |
-| `hideEdgesOnDrag` | `boolean` | `false` | Kanten gezogener Knoten ab der ersten Bewegung ausblenden (`line-opacity` und `text-opacity` 0), bis eine Route für die neue Position anliegt, statt veraltete Routen zu zeigen. Passt zu `dragRouteDelay` oder `rerouteOnDrag: false`. Eigene Bypässe dieser beiden Eigenschaften kommen beim Einblenden zurück; welche, die während des Ausblendens gesetzt werden, gehen verloren. |
+| `hideEdgesOnDrag` | `boolean` | `false` | Kanten gezogener Knoten ab der ersten Bewegung ausblenden (`line-opacity` und `text-opacity` 0), bis eine Route für die neue Position anliegt, statt veraltete Routen zu zeigen. Passt zu `dragRouteDelay` oder `rerouteOnDrag: false`. Eigene Bypässe dieser beiden Eigenschaften kommen beim Einblenden zurück; welche, die während des Ausblendens gesetzt werden, gehen verloren. Schlägt der Lauf fehl, werden die ausgeblendeten Kanten wieder eingeblendet, mit dem Aussehen aus dem Stylesheet statt der veralteten Route. |
 
 ### Laden
 
@@ -306,9 +306,8 @@ Pro Cytoscape-Instanz gibt es höchstens eine Routing-Instanz.
 
 ### 8.3 Klasse `LibavoidRouting`
 
-Wird normalerweise über `cy.libavoid()` erzeugt. Direkt geht es mit
-`new LibavoidRouting(cy, options)`, dann aber ohne Verwaltung über
-`cy.libavoid()`.
+Wird über `cy.libavoid()` erzeugt; `index.ts` exportiert nur den Typ. So gibt
+es pro Graph höchstens eine Instanz, die die Kanten stylt.
 
 #### Eigenschaften
 
@@ -372,15 +371,16 @@ gelöscht und die Kanten zeigen wieder ihren Stylesheet-Stil. Danach gibt
 
 ```ts
 import cytoscapeLibavoid, {
-  LibavoidRouting, DEFAULT_OPTIONS,
+  DEFAULT_OPTIONS,
   loadLibavoid, EdgeRouter, DEFAULT_ROUTING_OPTIONS, measureRoutes,
 } from './cytoscape-libavoid';
+import type { LibavoidRouting } from './cytoscape-libavoid';
 ```
 
 | Export | Datei | Beschreibung |
 |---|---|---|
 | `default` | `index.ts` | Registrierungsfunktion für `cytoscape.use()` |
-| `LibavoidRouting` | `cytoscape-adapter/libavoid-routing.ts` | Klasse hinter `cy.libavoid()`, siehe 8.3 |
+| `LibavoidRouting` (nur Typ) | `cytoscape-adapter/libavoid-routing.ts` | Klasse hinter `cy.libavoid()`, siehe 8.3 |
 | `DEFAULT_OPTIONS` | `cytoscape-adapter/options.ts` | Standardoptionen (eingefroren) |
 | `loadLibavoid(wasmUrl?)` → `Promise<Avoid>` | `libavoid/load.ts` | Lädt libavoid einmalig und gibt die Instanz zurück. Weitere Aufrufe liefern dasselbe Promise (mit einer anderen URL und einer Warnung). Nach einem Fehler wird beim nächsten Aufruf neu versucht. |
 | `EdgeRouter` | `routing/edge-router.ts` | Routet ein Datenmodell ohne Cytoscape, siehe 8.5 |
@@ -390,10 +390,10 @@ import cytoscapeLibavoid, {
 Dazu die Typen `LibavoidOptions`, `EdgeSides`, `RoutedEventInfo`,
 `RoutingOptions` (= `PluginRoutingOptions` & `RawLibavoidOptions`),
 `GraphModel`, `GraphNode`, `GraphEdge`, `Point`, `Side`,
-`RouteQuality` sowie `RoutingBackend` und `RouteResult`, die Schnittstelle,
-über die das Plugin routet (umgesetzt von `LocalRouter`).
+`RouteQuality`, `Avoid` sowie `RoutingOptionName` und `RoutingParameterName`,
+die erlaubten Schlüssel von `routingOptions` und `routingParameters`.
 Weitere Bausteine (z. B. `EdgeStyler`, `segmentStyleFor`, `separateOverlaps`,
-`LibavoidSession`) gehören nicht zur öffentlichen API; wer sie braucht,
+`LibavoidSession`, `RoutingBackend`) gehören nicht zur öffentlichen API; wer sie braucht,
 importiert sie aus ihrer Datei.
 
 Alle Optionen sind an den Typen `LibavoidOptions`, `PluginRoutingOptions` und
@@ -848,20 +848,24 @@ Formatiert wird mit dprint (`npm run format`, Prüfung: `npm run format:check`,
 Einstellungen in `dprint.json`). Code-Stil:
 
 - 4 Leerzeichen Einrückung, doppelte Anführungszeichen (einfache nur, wo sie
-  Escapes sparen), höchstens 128 Zeichen pro Zeile (dprint; Kommentare bricht
-  dprint nicht um, die bleiben von Hand unter 128).
+  Escapes sparen), höchstens 128 Zeichen pro Zeile (dprint; Kommentare und
+  Strings bricht dprint nicht um, das prüft `npm run lint` in `src/`, `src-de/`,
+  `test/`, `test-de/`, `scripts/` und `demo/`).
 - Geschweifte Klammern um jeden `if`-/`else`-/`for`-/`while`-Rumpf, auch
   einzeilige; die öffnende Klammer steht in der nächsten Zeile (dprint).
 - Keine leeren Blöcke, `catch`es oder Funktionen (oxlint `no-empty`,
   `no-empty-function`): Fehler werden behandelt oder gemeldet.
 - Nur `===` / `!==` (`eqeqeq`), kein `any` (`no-explicit-any`, stattdessen
   `unknown`).
-- In `src/` zusätzlich (oxlint): jede Funktion hat einen Rückgabetyp
-  (`explicit-function-return-type`), jedes `let` einen Startwert
-  (`init-declarations`), und es gibt kein `!` (`no-non-null-assertion`).
-  Stattdessen `itemAt(liste, index)` und `defined(wert, "was")` aus
+- Kein `!` (`no-non-null-assertion`), auch nicht in Tests und Skripten.
+  Stattdessen in `src/` `itemAt(liste, index)` und `defined(wert, "was")` aus
   `shared/errors.ts`: Sie prüfen, was der Code als vorhanden voraussetzt, und
-  werfen sonst einen Plugin-Fehler.
+  werfen sonst einen Plugin-Fehler. In Tests `at(liste, index)`,
+  `get(map, schlüssel)` und `must(wert)` aus `test/test-helpers.spec.ts`, die den Test mit
+  einer klaren Meldung scheitern lassen.
+- In `src/` zusätzlich (oxlint): jede Funktion hat einen Rückgabetyp
+  (`explicit-function-return-type`) und jedes `let` einen Startwert
+  (`init-declarations`).
 - In `src/` (`npm run style:check`): jede Variable, Destrukturierung, jeder
   Parameter und jedes Property hat eine Typangabe (wie
   `@typescript-eslint/typedef` mit allen Optionen), und Klassenglieder stehen in

@@ -1,4 +1,4 @@
-// Layering of src/, checked by `npm run deps:check` (see scripts/deps.ts).
+// Layering of src/, checked by `npm run deps:check` (see deps.ts).
 // Dependencies point one way: cytoscape-adapter -> routing ->
 // postprocess -> libavoid -> shared; only the adapter knows Cytoscape.
 

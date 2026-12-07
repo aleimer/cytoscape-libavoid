@@ -8,11 +8,11 @@ import type { Rect, Side } from "./geometry";
 /** A rectangle that edges route around (an obstacle) and that its own edges start or end at. */
 export interface GraphNode extends Rect
 {
-    /** Unique among the nodes; edges refer to it. */
+    /** Unique among the nodes. Edges refer to it. */
     id: string;
     /**
      * false: only an endpoint, e.g. a compound node around other nodes. Its edges end
-     * in the centre of the side facing their other end; other edges may cross it.
+     * in the centre of the side facing their other end. Other edges may cross it.
      * @default true
      */
     obstacle?: boolean | undefined;
@@ -21,7 +21,7 @@ export interface GraphNode extends Rect
 /** A connection to route between two nodes, given by their ids. */
 export interface GraphEdge
 {
-    /** Unique among the edges; the routes are keyed by it. */
+    /** Unique among the edges. The routes are keyed by it. */
     id: string;
     /** {@link GraphNode.id} of the node the edge starts at. */
     source: string;
@@ -40,7 +40,7 @@ export interface GraphModel
 {
     /** The obstacles and endpoint-only nodes. */
     nodes: GraphNode[];
-    /** The edges to route; see {@link routableEdges} for the ones that are. */
+    /** The edges to route. See {@link routableEdges} for the ones that are. */
     edges: GraphEdge[];
 }
 

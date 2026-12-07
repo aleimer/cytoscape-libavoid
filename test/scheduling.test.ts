@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { DragTracker } from "../src/cytoscape-adapter/drag-tracker";
 import { RouteScheduler } from "../src/cytoscape-adapter/route-scheduler";
 import type { ScheduleTiming } from "../src/cytoscape-adapter/route-scheduler";
-import { createCy, obstacleElements, setGrabbed, wait } from "./helpers";
+import { createCy, obstacleElements, setGrabbed, wait } from "./test-helpers.spec";
 
 function scheduler(timing: Partial<ScheduleTiming> = {}): { scheduler: RouteScheduler; runs: () => number; }
 {

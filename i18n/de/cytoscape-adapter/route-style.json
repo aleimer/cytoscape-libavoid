@@ -21,36 +21,29 @@
   "f62479fa08": "Ecken sind Bögen mit `segment-radii`.",
   "b994044fe8": "Verschiebt das Label von dort, wo Cytoscape es hinsetzt, siehe `labelPosition`.",
   "14777466fd": "Jede Eigenschaft, die {@link segmentStyleFor} setzen kann, um sie wieder zu entfernen.",
-  "1f99dbbe74": "Wie Routen gezeichnet werden; die gleichnamigen Optionen von `cy.libavoid()`.",
+  "6d1b4542bc": "Wie Routen gezeichnet werden: die gleichnamigen Optionen von `cy.libavoid()`.",
   "244f0cceb0": "0 = spitze Ecken, > 0 = abgerundete Ecken mit diesem Radius (px).",
-  "45ba122699": [
+  "ad178eb9f3": [
     "`'middle'`: wo Cytoscape Labels von Segment-Kanten hinsetzt, bei Routen mit ungerader",
     "Zahl von Knicken eine Ecke. `'longest-segment'`: die Mitte des längsten Segments, ein",
-    "waagrechtes, wenn es mindestens halb so lang ist; ersetzt `text-margin-x` / `-y`."
+    "waagrechtes, wenn es mindestens halb so lang ist. Ersetzt `text-margin-x` / `-y`."
   ],
   "d48ce638eb": "Gilt für die Optionen, die {@link segmentStyleFor} nicht bekommt.",
-  "c96103a635": "Gewichte sind Anteile der Kantenlänge und behalten daher mehr Stellen als die Routenkoordinaten.",
-  "e856379772": [
-    "Eine Zahl als Text für einen Style-Wert.",
-    "",
-    "@param value eine beliebige Zahl",
-    "@returns die Zahl, gerundet auf 1/{@link STYLE_PRECISION}, als Text"
-  ],
-  "f658e64042": [
+  "7e46d47b1d": [
     "Der `segments`-Style, mit dem Cytoscape eine Kante entlang `route` zeichnet: Die",
     "Endpunkte werden zu `source-endpoint` / `target-endpoint` relativ zu den Knotenmitten,",
     "die Punkte dazwischen zu Segment-Gewichten und -Abständen (siehe Anfang dieser Datei).",
     "Setzt nur, wo die Linie verläuft (und mit den Optionen ihre Ecken und die",
-    "Label-Position); Farbe, Breite und Pfeile bleiben die des Stylesheets.",
+    "Label-Position). Farbe, Breite und Pfeile bleiben die des Stylesheets.",
     "",
     "@param route        Routenpunkte inkl. beider Endpunkte, in Modellkoordinaten",
     "@param sourceCentre Position des Quellknotens",
     "@param targetCentre Position des Zielknotens",
-    "@param options      Eckenradius und Label-Position; fehlende nutzen {@link DEFAULT_STYLE_OPTIONS}",
+    "@param options      Eckenradius und Label-Position, fehlende nutzen {@link DEFAULT_STYLE_OPTIONS}",
     "@returns Style-Bypass oder null, wenn die Route weniger als zwei Punkte hat oder Anfang und Ende zusammenfallen"
   ],
-  "d24c93d032": "Cytoscape braucht mindestens einen Segmentpunkt; eine gerade Route bekommt einen in der Mitte",
-  "4db6eaafdd": [
+  "f137f8bb6b": "Cytoscape braucht mindestens einen Segmentpunkt, also bekommt eine gerade Route einen in der Mitte",
+  "fc2d106d2c": [
     "Von dort, wo Cytoscape das Label einer Segment-Kante hinsetzt, zur Mitte des längsten",
     "Segments der Route (ein waagrechtes, wenn es mindestens halb so lang ist). Cytoscape",
     "nimmt den mittleren Segmentpunkt, bei gerader Anzahl die Mitte zwischen den beiden",
@@ -59,6 +52,19 @@
     "",
     "@param points        die ganze Route, inkl. beider Endpunkte",
     "@param segmentPoints die Punkte zwischen den Endpunkten, wie Cytoscape sie setzt",
-    "@returns der Versatz für `text-margin-x` / `-y`; (0, 0), wenn nichts zu verschieben ist"
+    "@returns der Versatz für `text-margin-x` / `-y`, (0, 0), wenn nichts zu verschieben ist"
+  ],
+  "611e808bac": "Style-Werte in px werden auf 1/STYLE_PRECISION px gerundet.",
+  "696b1c2b24": [
+    "Eine Zahl als Text für einen Style-Wert.",
+    "",
+    "@param value     eine beliebige Zahl",
+    "@param precision die Zahl wird auf 1/precision gerundet",
+    "@returns die gerundete Zahl als Text"
+  ],
+  "dc269a2f3e": [
+    "ein Gewicht ist ein Bruchteil der Länge. Auf 1/p gerundet, verschiebt es den Punkt also um bis",
+    "zu Länge/(2p) px: eine Zehnerpotenz >= Länge * STYLE_PRECISION hält das innerhalb der",
+    "Rundung der px-Werte, auch bei langen Kanten"
   ]
 }

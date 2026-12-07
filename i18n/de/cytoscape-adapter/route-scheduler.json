@@ -1,25 +1,19 @@
 {
-  "4044403695": [
+  "1f34d888cb": [
     "Wann neu geroutet wird: höchstens ein Lauf pro Animation-Frame, und beim Ziehen eines",
     "Knotens nach einer Ruhezeit (`dragRouteDelay`) und einer Pause (`dragRouteInterval`).",
-    "Weiß nichts über Cytoscape oder das Routing; sein Besitzer liefert beides."
+    "Weiß nichts über Cytoscape oder das Routing. Sein Besitzer liefert beides."
   ],
   "d96c90cc37": "Was der Scheduler seinen Besitzer jedes Mal fragt, damit geänderte Optionen sofort gelten.",
   "8fa794a540": "@returns true, solange ein Knoten gezogen wird",
-  "2e3c29eaf7": "@returns beim Ziehen: wie lange die Änderungen vor einem Lauf ruhen müssen (ms); 0 = keine Ruhezeit",
-  "2a91ab3297": "@returns beim Ziehen: wie lange bis zum nächsten Lauf gewartet wird (ms); <= 0 = keine Pause",
-  "b1e9d5d167": [
-    "Ruft im nächsten Animation-Frame zurück: requestAnimationFrame im Browser,",
-    "ein Timer in Node.js (Tests).",
-    "",
-    "@param callback wird einmal aufgerufen"
-  ],
+  "c36b9f3913": "@returns beim Ziehen: wie lange die Änderungen vor einem Lauf ruhen müssen (ms), 0 = keine Ruhezeit",
+  "e7471fce9c": "@returns beim Ziehen: wie lange bis zum nächsten Lauf gewartet wird (ms), <= 0 = keine Pause",
   "0e75389eb6": "Fasst viele Aufrufe von {@link RouteScheduler.schedule} zu einem Aufruf von `run` zusammen.",
   "9e3bc89394": "Bei jedem schedule()-Aufruf abgefragt, siehe {@link ScheduleTiming}.",
   "1da968cab2": "Was ein geplanter Lauf aufruft.",
-  "9e6bfa55a5": "Ein Lauf wartet auf seinen Frame (oder seine Pause); weitere schedule()-Aufrufe schließen sich ihm an.",
-  "7d4815eb5d": "Wartet beim Ziehen darauf, dass die Änderungen ruhen; jedes schedule() startet ihn neu.",
-  "a55e28eed1": "Gesetzt von {@link RouteScheduler.stop}; es läuft nichts mehr.",
+  "761e46d504": "Ein Lauf wartet auf seinen Frame (oder seine Pause). Weitere schedule()-Aufrufe schließen sich ihm an.",
+  "7c880167f2": "Wartet beim Ziehen darauf, dass die Änderungen ruhen, jedes schedule() startet ihn neu.",
+  "d192b78926": "Gesetzt von {@link RouteScheduler.stop}. Es läuft nichts mehr.",
   "c6c7916792": [
     "@param timing bei jedem schedule()-Aufruf abgefragt, damit geänderte Optionen sofort gelten",
     "@param run    wird für jeden geplanten Lauf aufgerufen"
@@ -28,10 +22,16 @@
     "Fordert einen Lauf an. Ohne Ziehen kommt er im nächsten Frame. Beim Ziehen wartet er,",
     "bis `restDelay()` lang kein schedule()-Aufruf kam, dann noch `pause()`."
   ],
-  "f2e757dc78": "Verwirft, was geplant ist; spätere Aufrufe von {@link RouteScheduler.schedule} tun nichts.",
-  "c467c623a2": [
-    "Läuft im nächsten Frame, nach der Zieh-Pause, falls es eine gibt; schließt sich einem",
+  "f987e66abb": "Verwirft, was geplant ist. Spätere Aufrufe von {@link RouteScheduler.schedule} tun nichts.",
+  "bbfaa73190": [
+    "Läuft im nächsten Frame, nach der Zieh-Pause, falls es eine gibt. Schließt sich einem",
     "schon wartenden Lauf an, statt einen zweiten hinzuzufügen."
   ],
-  "5b064da474": "ein inzwischen begonnenes Ziehen wartet die Ruhezeit ab, z. B. nach den Style-Events eines mousedown"
+  "5b064da474": "ein inzwischen begonnenes Ziehen wartet die Ruhezeit ab, z. B. nach den Style-Events eines mousedown",
+  "40ccbb34c0": [
+    "Ruft im nächsten Animation-Frame zurück: requestAnimationFrame, wo es das gibt,",
+    "sonst ein Timer.",
+    "",
+    "@param callback wird einmal aufgerufen"
+  ]
 }

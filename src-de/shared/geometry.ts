@@ -25,7 +25,7 @@ export interface Rect
     height: number;
 }
 
-/** Eine Seite eines Rechtecks; `top` ist die mit dem kleineren y. */
+/** Eine Seite eines Rechtecks. `top` ist die mit dem kleineren y. */
 export type Side = "top" | "right" | "bottom" | "left";
 
 /** Alle vier Seiten, im Uhrzeigersinn ab oben. */
@@ -65,7 +65,7 @@ export const halfSize: (rect: Rect, axis: Axis) => number = (rect: Rect, axis: A
  *
  * @param rect   das Rechteck
  * @param axis   die Achse, auf der gemessen wird
- * @param margin wird auf beiden Seiten ergänzt; negative Werte verkleinern die Ausdehnung
+ * @param margin wird auf beiden Seiten ergänzt, negative Werte verkleinern die Ausdehnung
  * @returns die kleinste und die größte Koordinate auf `axis`
  */
 export function extentOf(rect: Rect, axis: Axis, margin: number = 0): [low: number, high: number]
@@ -81,7 +81,7 @@ export function extentOf(rect: Rect, axis: Axis, margin: number = 0): [low: numb
  *
  * @param rect    das Rechteck
  * @param towards der Punkt, dem die Seite zugewandt sein soll
- * @param allowed die Seiten, aus denen gewählt wird; bei Gleichstand gewinnt die zuerst genannte
+ * @param allowed die Seiten, aus denen gewählt wird. Bei Gleichstand gewinnt die zuerst genannte
  * @returns eine von `allowed`
  */
 export function sideFacing(rect: Rect, towards: Point, allowed: readonly Side[] = SIDES): Side

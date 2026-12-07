@@ -1,4 +1,4 @@
-// Bundles demo/main.ts (which imports src) into demo/build/ and copies
+// Bundles main.ts (which imports src) into demo/build/ and copies
 // libavoid.wasm next to it.
 import { build } from "esbuild";
 import { copyFile } from "node:fs/promises";

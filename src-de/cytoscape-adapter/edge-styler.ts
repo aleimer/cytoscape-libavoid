@@ -16,11 +16,11 @@ interface RouteLook
 {
     /** Der Style-Bypass, siehe {@link segmentStyleFor}. */
     style: EdgeSegmentStyle;
-    /** `style` als JSON; gleiche Schlüssel bedeuten gleiche Styles. */
+    /** `style` als JSON. Gleiche Schlüssel bedeuten gleiche Styles. */
     key: string;
 }
 
-/** Wie eine Kante aussehen soll; eine Kante ohne beides bleibt dem Stylesheet überlassen. */
+/** Wie eine Kante aussehen soll. Eine Kante ohne beides bleibt dem Stylesheet überlassen. */
 interface WantedLook
 {
     /** Der Segments-Style, der ihre Route zeichnet. */
@@ -32,18 +32,27 @@ interface WantedLook
 /** Was {@link EdgeStyler.render} auf eine Kante geschrieben hat. */
 interface WrittenLook
 {
-    /** Das beschriebene Element: Eine Kante, die entfernt und mit derselben ID neu hinzugefügt wird, ist ein neues Element ohne den Style. */
+    /**
+     * Das beschriebene Element: Eine Kante, die entfernt und mit derselben ID neu hinzugefügt wird, ist ein neues Element ohne
+     * den Style.
+     */
     element: unknown;
     /** Der Routen-Style, der jetzt auf der Kante liegt. */
     route: RouteLook | undefined;
-    /** Gesetzt, solange sie ausgeblendet ist: die eigenen Bypässe der Anwendung für {@link HIDING_PROPERTIES}, die beim Wiedereinblenden wiederhergestellt werden. */
+    /**
+     * Gesetzt, solange sie ausgeblendet ist: die eigenen Bypässe der Anwendung für {@link HIDING_PROPERTIES}, die beim
+     * Wiedereinblenden wiederhergestellt werden.
+     */
     hiddenOver: Partial<Record<HidingProperty, string>> | undefined;
 }
 
 /** Das gewünschte Aussehen einer Kante, die das Plugin in Ruhe lässt. */
 const NOTHING_WANTED: Readonly<WantedLook> = Object.freeze({ route: undefined, hidden: false });
 
-/** Zeichnet Routen als Style-Bypass auf Cytoscape-Kanten, blendet Kanten aus, solange ihre Route veraltet ist, und macht beides rückgängig. */
+/**
+ * Zeichnet Routen als Style-Bypass auf Cytoscape-Kanten, blendet Kanten aus, solange ihre Route veraltet ist, und macht beides
+ * rückgängig.
+ */
 export class EdgeStyler
 {
     /** Der Graph, dessen Kanten gestylt werden. */
@@ -66,7 +75,7 @@ export class EdgeStyler
      * geroutet werden, ihr eigenes Aussehen zurück und blendet die ausgeblendeten Kanten ein,
      * deren Route jetzt aktuell ist.
      *
-     * @param routes        Kanten-ID -> Routenpunkte; Kanten, die fehlen, verlieren ihren Routen-Style
+     * @param routes        Kanten-ID -> Routenpunkte. Kanten, die fehlen, verlieren ihren Routen-Style
      * @param options       Eckenradius und Label-Position, siehe {@link segmentStyleFor}
      * @param nodePositions Positionen der Knoten, als die Routen berechnet wurden. Die
      *   Kantenenden werden relativ zu ihnen verankert, sodass Routen, die verspätet ankommen
@@ -98,10 +107,11 @@ export class EdgeStyler
             const sourceCentre: Point = nodePositions.get(source.id()) ?? source.position();
             const targetCentre: Point = nodePositions.get(target.id()) ?? target.position();
             const style: EdgeSegmentStyle | null = segmentStyleFor(points, sourceCentre, targetCentre, options);
-            if (style)
-            {
-                this.want(edgeId, { route: { style, key: JSON.stringify(style) } });
-            }
+            /**
+             * kein Style (z. B. eine Route aus einem Punkt zwischen überlappenden Knoten): die bisherige
+             * Route entfernen, sonst bliebe sie relativ zu den verschobenen Knoten gezeichnet
+             */
+            this.want(edgeId, { route: style ? { style, key: JSON.stringify(style) } : undefined });
         }
         this.markUpToDateVisible(nodePositions);
         this.render();
@@ -111,7 +121,7 @@ export class EdgeStyler
      * Blendet Kanten aus, bis {@link EdgeStyler.setRoutes} oder {@link EdgeStyler.unhideUpToDate}
      * feststellt, dass ihre Route aktuell ist.
      *
-     * @param edges die auszublendenden Kanten; nur solche mit Routen-Style werden ausgeblendet
+     * @param edges die auszublendenden Kanten. Nur solche mit Routen-Style werden ausgeblendet
      */
     hide(edges: EdgeCollection): void
     {
@@ -137,6 +147,31 @@ export class EdgeStyler
         this.render();
     }
 
+    /**
+     * Gibt den ausgeblendeten Kanten ihr eigenes Aussehen aus dem Stylesheet zurück, z. B. nach
+     * einem fehlgeschlagenen Lauf: Sie blieben sonst unsichtbar, und ihre Routen sind veraltet,
+     * da sich ihre Knoten bewegt haben. Die übrigen Kanten behalten ihre Routen.
+     *
+     * @returns die IDs der zurückgesetzten Kanten
+     */
+    resetHidden(): string[]
+    {
+        const hidden: string[] = [];
+        for (const [edgeId, wanted] of this.wanted)
+        {
+            if (wanted.hidden)
+            {
+                hidden.push(edgeId);
+            }
+        }
+        for (const edgeId of hidden)
+        {
+            this.want(edgeId, NOTHING_WANTED); // erst nach der Schleife: want() ändert this.wanted
+        }
+        this.render();
+        return hidden;
+    }
+
     /** Gibt jeder bisher gestylten Kante ihr eigenes Aussehen aus dem Stylesheet zurück. */
     reset(): void
     {
@@ -148,10 +183,10 @@ export class EdgeStyler
     }
 
     /**
-     * Ändert das gewünschte Aussehen einer Kante; das nächste {@link EdgeStyler.render} schreibt es.
+     * Ändert das gewünschte Aussehen einer Kante. Das nächste {@link EdgeStyler.render} schreibt es.
      *
      * @param edgeId die Kante
-     * @param change die zu ändernden Felder; die übrigen behalten ihren gewünschten Wert
+     * @param change die zu ändernden Felder, die übrigen behalten ihren gewünschten Wert
      */
     private want(edgeId: string, change: Partial<WantedLook>): void
     {
@@ -160,7 +195,8 @@ export class EdgeStyler
     }
 
     /**
-     * Markiert die ausgeblendeten Kanten als sichtbar, deren Knoten dort sind, wo geroutet wurde, oder die nicht mehr existieren.
+     * Markiert die ausgeblendeten Kanten als sichtbar, deren Knoten dort sind, wo geroutet wurde, oder die nicht mehr
+     * existieren.
      *
      * @param nodePositions die Knotenpositionen, für die die aktuellen Routen berechnet wurden
      */
@@ -202,7 +238,7 @@ export class EdgeStyler
     }
 
     /**
-     * Schreibt den Unterschied für eine Kante und aktualisiert ihre Einträge; eine Kante, die
+     * Schreibt den Unterschied für eine Kante und aktualisiert ihre Einträge. Eine Kante, die
      * nicht mehr existiert oder nichts mehr braucht, wird vergessen.
      *
      * @param edgeId eine geänderte Kante
@@ -213,7 +249,7 @@ export class EdgeStyler
         const edge: CollectionReturnValue = this.cy.getElementById(edgeId);
         if (!edge.isEdge())
         {
-            // weg: nichts zu schreiben; eine neue Kante mit dieser ID beginnt beim Stylesheet
+            // weg: nichts zu schreiben. Eine neue Kante mit dieser ID beginnt beim Stylesheet
             this.written.delete(edgeId);
             this.forgetIfNothingWanted(edgeId, wanted);
             return;
@@ -270,7 +306,7 @@ export class EdgeStyler
  *
  * @param edge die Kante, auf die geschrieben wird
  * @param from der Routen-Style, der jetzt auf ihr liegt, falls vorhanden
- * @param to   der zu schreibende Routen-Style; undefined = die eigene Linie des Stylesheets
+ * @param to   der zu schreibende Routen-Style, undefined = die eigene Linie des Stylesheets
  */
 function writeRoute(edge: SingularElementArgument, from: RouteLook | undefined, to: RouteLook | undefined): void
 {
@@ -325,7 +361,7 @@ function hideEdge(edge: SingularElementArgument): Partial<Record<HidingProperty,
  * Macht eine ausgeblendete Kante wieder sichtbar.
  *
  * @param edge        die einzublendende Kante
- * @param appBypässe was {@link hideEdge} für sie zurückgegeben hat; Eigenschaften ohne Wert gehen ans Stylesheet zurück
+ * @param appBypasses was {@link hideEdge} für sie zurückgegeben hat. Eigenschaften ohne Wert gehen ans Stylesheet zurück
  */
 function unhideEdge(edge: SingularElementArgument, appBypasses: Partial<Record<HidingProperty, string>>): void
 {
@@ -345,7 +381,7 @@ function unhideEdge(edge: SingularElementArgument, appBypasses: Partial<Record<H
 
 /**
  * Der Bypass der Kante für eine Style-Eigenschaft, den die Anwendung gesetzt hat. Cytoscape
- * markiert Eigenschaften mit Bypass im geparsten Style, den pstyle() zurückgibt; beides steht
+ * markiert Eigenschaften mit Bypass im geparsten Style, den pstyle() zurückgibt. Beides steht
  * nicht in seinen Typings.
  *
  * @param edge     die Kante
@@ -365,7 +401,7 @@ function bypassOf(edge: SingularElementArgument, property: string): string | und
  *
  * @param node            der Knoten
  * @param routedPositions Knoten-ID -> Position beim Berechnen der Routen
- * @returns true, wenn er jetzt woanders ist; ein Knoten ohne geroutete Position zählt als bewegt
+ * @returns true, wenn er jetzt woanders ist. Ein Knoten ohne geroutete Position zählt als bewegt
  */
 function hasMoved(node: NodeSingular, routedPositions: ReadonlyMap<string, Point>): boolean
 {

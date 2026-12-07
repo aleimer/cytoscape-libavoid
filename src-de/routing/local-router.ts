@@ -13,7 +13,7 @@ export class LocalRouter implements RoutingBackend
 {
     /** libavoid, sobald geladen. */
     private readonly avoid: Promise<Avoid>;
-    /** Gesetzt von {@link LocalRouter.dispose}; spätere Anfragen werden abgelehnt. */
+    /** Gesetzt von {@link LocalRouter.dispose}. Spätere Anfragen werden abgelehnt. */
     private disposed: boolean = false;
 
     /** @param avoid libavoid oder das Promise darauf, siehe `loadLibavoid()` */
@@ -26,8 +26,8 @@ export class LocalRouter implements RoutingBackend
      * Routet mit {@link EdgeRouter}, sobald libavoid geladen ist.
      *
      * @param model   der zu routende Graph
-     * @param options die Routing-Optionen; andere Felder werden ignoriert
-     * @returns die Routen und wie lange das Routing gedauert hat; wird abgelehnt, wenn das
+     * @param options die Routing-Optionen, andere Felder werden ignoriert
+     * @returns die Routen und wie lange das Routing gedauert hat. Wird abgelehnt, wenn das
      *   Routing fehlschlägt oder nach {@link LocalRouter.dispose}
      */
     async route(model: GraphModel, options: RoutingOptions): Promise<RouteResult>

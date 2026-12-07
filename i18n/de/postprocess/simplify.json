@@ -1,6 +1,6 @@
 {
   "c52a2267cc": "Bereinigt die Punkte, die libavoid zurückgibt.",
-  "885dc3d4e8": "libavoid gibt Gleitkomma-Rauschen wie 12.000000001 zurück; Koordinaten werden auf 1/1000 px gerundet.",
+  "54711770d5": "libavoid gibt Gleitkomma-Rauschen wie 12.000000001 zurück, daher werden Koordinaten auf 1/1000 px gerundet.",
   "83172d34f8": "Ein Punkt, der so nah an der Linie durch seine Nachbarn liegt, liegt auf ihr.",
   "446cd3c815": [
     "Rundet eine Koordinate auf 1/{@link COORDINATE_PRECISION} px. Auch SegmentIndex rundet damit",

@@ -1,17 +1,15 @@
 /** Spreads apart parallel segments that lie on top of each other, see route-geometry.ts. */
 
 import { itemAt } from "../shared/errors";
-import type { Point } from "../shared/geometry";
-import type { GraphModel } from "../shared/graph";
 import { RouteGeometry } from "./route-geometry";
 import { MIN_SHARED_LENGTH } from "./segment";
 import type { Segment } from "./segment";
 
-/** At most this many rounds over all bundles; moving one bundle can create new overlaps. */
+/** At most this many rounds over all bundles: moving one bundle can create new overlaps. */
 const MAX_PASSES: number = 4;
 /**
  * A bundle that does not fit is squeezed in steps of 1/SQUEEZE_STEPS of its ideal
- * width, down to {@link MIN_SQUEEZE_STEPS} of them; below that it stays as it is.
+ * width, down to {@link MIN_SQUEEZE_STEPS} of them. Below that it stays as it is.
  */
 const SQUEEZE_STEPS: number = 10;
 /** The most squeezed a bundle gets, in steps of 1/{@link SQUEEZE_STEPS}. */
@@ -19,33 +17,14 @@ const MIN_SQUEEZE_STEPS: number = 2;
 
 /**
  * Spreads apart parallel segments of different edges whose strokes overlap.
- * Orthogonal routes only; other segments are left as they are.
+ * Orthogonal routes only. Other segments are left as they are.
  *
- * @param geometry the routes; changed in place
+ * @param geometry the routes, changed in place
  * @param spacing  gap kept between neighbouring strokes (px)
  */
 export function separateOverlaps(geometry: RouteGeometry, spacing: number): void
 {
     new OverlapSeparator(geometry, spacing).separate();
-}
-
-/**
- * {@link separateOverlaps} for plain routes.
- *
- * @param routes  edge id -> route points; not changed
- * @param model   the graph the routes belong to, for edge widths and nodes
- * @param spacing gap kept between neighbouring strokes (px)
- * @returns separated copies of the routes
- */
-export function separatedRoutes(
-    routes: ReadonlyMap<string, readonly Point[]>,
-    model: GraphModel,
-    spacing: number,
-): Map<string, Point[]>
-{
-    const geometry: RouteGeometry = new RouteGeometry(routes, model);
-    separateOverlaps(geometry, spacing);
-    return geometry.routes;
 }
 
 /** The work behind {@link separateOverlaps}. */
@@ -96,7 +75,7 @@ class OverlapSeparator
     /**
      * Moves a bundle apart if that reduces the overlaps around it, and back if not.
      *
-     * @param bundle overlapping segments, see {@link RouteGeometry.overlappingBundles}; sorted in place
+     * @param bundle overlapping segments, see {@link RouteGeometry.overlappingBundles}. Sorted in place
      * @returns true if the bundle moved
      */
     private separateBundle(bundle: Segment[]): boolean
@@ -121,7 +100,7 @@ class OverlapSeparator
     }
 
     /**
-     * Moves the movable segments of a bundle; fixed ones stay.
+     * Moves the movable segments of a bundle, fixed ones stay.
      *
      * @param bundle    the segments
      * @param positions a new position for each, in the same order
@@ -139,10 +118,10 @@ class OverlapSeparator
 
     /**
      * New positions for a bundle, spread by width and spacing around its current
-     * centre and kept inside every segment's free interval. Calculates only; nothing moves.
+     * centre and kept inside every segment's free interval. Calculates only, nothing moves.
      *
      * @param bundle the segments, in their order across the axis
-     * @returns a position for each, squeezed as little as possible; undefined if even
+     * @returns a position for each, squeezed as little as possible, or undefined if even
      *   the most squeezed spread does not fit
      */
     private spreadPositions(bundle: Segment[]): number[] | undefined
@@ -179,13 +158,13 @@ class OverlapSeparator
 }
 
 /**
- * Order of the segments of a bundle across the axis. Segments keep libavoid's order;
- * segments on the same line are ordered by where their neighbours go, so a segment
+ * Order of the segments of a bundle across the axis. Segments keep libavoid's order.
+ * Segments on the same line are ordered by where their neighbours go, so a segment
  * whose neighbours lead towards lower coordinates comes first.
  *
  * @param a a segment of the bundle
  * @param b another one
- * @returns negative if `a` comes first, positive if `b` does; ties are broken by edge id
+ * @returns negative if `a` comes first, positive if `b` does. Ties are broken by edge id
  */
 function compareInBundle(a: Segment, b: Segment): number
 {

@@ -8,6 +8,26 @@ import type { Core, EventObject, NodeSingular } from "cytoscape";
 /** Die gegriffenen Knoten, aktuell gehalten über die Events `grab`, `free` und `remove`. */
 export class DragTracker
 {
+    /** Die jetzt gegriffenen Knoten, soweit die Events es melden. */
+    private readonly grabbed: Set<NodeSingular> = new Set<NodeSingular>();
+
+    /**
+     * True, solange ein Knoten gegriffen ist. Prüft die gemerkten Knoten erneut, damit ein verpasstes `free` nicht hängen
+     * bleibt.
+     */
+    get dragging(): boolean
+    {
+        for (const node of this.grabbed)
+        {
+            if (!node.removed() && node.grabbed())
+            {
+                return true;
+            }
+            this.grabbed.delete(node);
+        }
+        return false;
+    }
+
     /**
      * Listener für `grab`.
      *
@@ -27,23 +47,6 @@ export class DragTracker
     {
         this.grabbed.delete(event.target as NodeSingular);
     };
-
-    /** Die jetzt gegriffenen Knoten, soweit die Events es melden. */
-    private readonly grabbed: Set<NodeSingular> = new Set<NodeSingular>();
-
-    /** True, solange ein Knoten gegriffen ist. Prüft die gemerkten Knoten erneut, damit ein verpasstes `free` nicht hängen bleibt. */
-    get dragging(): boolean
-    {
-        for (const node of this.grabbed)
-        {
-            if (!node.removed() && node.grabbed())
-            {
-                return true;
-            }
-            this.grabbed.delete(node);
-        }
-        return false;
-    }
 
     /**
      * Beginnt mit den jetzt gegriffenen Knoten, z. B. wenn das Zuhören während eines Ziehens beginnt.

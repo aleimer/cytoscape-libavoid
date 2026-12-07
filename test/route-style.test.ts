@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EdgeStyler } from "../src/cytoscape-adapter/edge-styler";
 import { labelOffset, segmentStyleFor } from "../src/cytoscape-adapter/route-style";
-import { createCy, obstacleElements, pointsDrawnBy } from "./helpers";
+import { at, createCy, obstacleElements, pointsDrawnBy } from "./test-helpers.spec";
 
 test("route -> cytoscape segment style round trip is exact", () =>
 {
@@ -48,6 +48,44 @@ test("degenerate routes produce no style", () =>
         { x: 5, y: 5 },
     ];
     assert.equal(segmentStyleFor(zeroLength, { x: 0, y: 0 }, { x: 0, y: 0 }), null);
+});
+
+test("long edges are drawn as exactly as short ones", () =>
+{
+    // segment weights are fractions of the length: rounded too coarsely they move the points on long edges
+    for (const length of [300, 6000, 60000])
+    {
+        const target = { x: length, y: length / 3 };
+        const points = [{ x: 0, y: 0 }, { x: length / 2 + 0.3, y: 0 }, { x: length / 2 + 0.3, y: target.y }, target];
+        const style = segmentStyleFor(points, { x: 0, y: 0 }, target);
+        assert.ok(style);
+        pointsDrawnBy(style, { x: 0, y: 0 }, target).forEach((p, i) =>
+        {
+            const error = Math.hypot(p.x - at(points, i).x, p.y - at(points, i).y);
+            assert.ok(error < 0.001, `length ${length}, point ${i}: ${error.toFixed(4)} px off`);
+        });
+    }
+});
+
+test("EdgeStyler drops the previous route when the new one has no style", () =>
+{
+    const cy = createCy(obstacleElements());
+    const styler = new EdgeStyler(cy);
+    const edge = cy.$id("ab");
+    try
+    {
+        styler.setRoutes(new Map([["ab", [{ x: 20, y: 0 }, { x: 150, y: -40 }, { x: 280, y: 0 }]]]));
+        assert.equal(edge.style("curve-style"), "segments");
+
+        // e.g. libavoid's one-point route between overlapping nodes
+        styler.setRoutes(new Map([["ab", [{ x: 20, y: 0 }]]]));
+        assert.equal(edge.style("curve-style"), "taxi", "the stylesheet's look, not the old route");
+        assert.equal(edge.style("source-endpoint"), "outside-to-node");
+    }
+    finally
+    {
+        cy.destroy();
+    }
 });
 
 test("EdgeStyler applies routes, drops rounded corners and restores edges", () =>

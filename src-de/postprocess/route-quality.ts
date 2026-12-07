@@ -18,7 +18,7 @@ export interface RouteQuality
 /**
  * Misst die orthogonalen Routen einer Geometrie.
  *
- * @param geometry die zu messenden Routen; sie werden nicht geändert
+ * @param geometry die zu messenden Routen, unverändert
  * @returns ihre Überlappungen, Kreuzungen und Länge
  */
 export function measureGeometry(geometry: RouteGeometry): RouteQuality

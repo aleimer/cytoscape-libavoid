@@ -9,7 +9,7 @@ import type { Avoid, ConnEndLike, ConnRef, Router, RoutingOptionValue, RoutingPa
 
 /**
  * Ein Element eines libavoid-Enums anhand seines Namens oder undefined für einen Namen, den es nicht
- * hat; nur eigene Eigenschaften, damit Namen wie "toString" nicht gefunden werden.
+ * hat. Nur eigene Eigenschaften, damit Namen wie "toString" nicht gefunden werden.
  *
  * @param members das Enum, z. B. `avoid.RoutingParameter`
  * @param name    der Name des Elements, aus den Optionen
@@ -22,13 +22,13 @@ function enumMember<T>(members: object, name: string): T | undefined
 
 /**
  * Ein libavoid-Routing-Lauf. Dem Router gehört alles, was ihm im WebAssembly-Speicher
- * hinzugefügt wird; den Lauf daher immer mit {@link LibavoidSession.dispose} beenden, z. B. in einem `finally`-Block.
+ * hinzugefügt wird. Den Lauf daher immer mit {@link LibavoidSession.dispose} beenden, z. B. in einem `finally`-Block.
  */
 export class LibavoidSession
 {
     /** Die geladene libavoid-Instanz, mit der der Router erzeugt wird. */
     private readonly avoid: Avoid;
-    /** Der Router dieses Laufs; ihm gehören die Shapes, Pins und Connectors. */
+    /** Der Router dieses Laufs. Ihm gehören die Shapes, Pins und Connectors. */
     private readonly router: Router;
 
     /**
@@ -91,12 +91,12 @@ export class LibavoidSession
 
     /**
      * Fügt einen Pin in der Mitte einer Seite eines Shapes hinzu. Connectors hängen an einer
-     * Pin-Klasse; alle Pins eines Shapes mit derselben Klasse sind austauschbar, und beliebig
+     * Pin-Klasse. Alle Pins eines Shapes mit derselben Klasse sind austauschbar, und beliebig
      * viele Connectors dürfen sich einen Pin teilen.
      *
      * @param shape   das Shape, siehe {@link LibavoidSession.addShape}
      * @param classId die Pin-Klasse, auf die sich Connectors beziehen, siehe {@link LibavoidSession.shapeEnd}
-     * @param side    die Seite, auf der der Pin sitzt; Connectors verlassen ihn nach außen
+     * @param side    die Seite, auf der der Pin sitzt. Connectors verlassen ihn nach außen
      */
     addPin(shape: ShapeRef, classId: number, side: Side): void
     {
@@ -109,7 +109,7 @@ export class LibavoidSession
         };
         shape.addPin({
             classId,
-            // Anteile der Shape-Größe, (0, 0) = linke obere Ecke; genau auf dem Rand
+            // Anteile der Shape-Größe, (0, 0) = linke obere Ecke, genau auf dem Rand
             x: side === "left" ? 0 : side === "right" ? 1 : 0.5,
             y: side === "top" ? 0 : side === "bottom" ? 1 : 0.5,
             directions: direction[side],
@@ -117,7 +117,7 @@ export class LibavoidSession
     }
 
     /**
-     * Ein Connector-Ende an einem beliebigen Pin einer Klasse eines Shapes; libavoid wählt den Pin.
+     * Ein Connector-Ende an einem beliebigen Pin einer Klasse eines Shapes. libavoid wählt den Pin.
      *
      * @param shape    das Shape, an dem der Connector hängt
      * @param pinClass die Klasse der Pins, die er nutzen darf, siehe {@link LibavoidSession.addPin}
@@ -129,7 +129,7 @@ export class LibavoidSession
     }
 
     /**
-     * Ein Connector-Ende an einem freien Punkt, nicht an einem Shape; der Connector darf ihn in jede Richtung verlassen.
+     * Ein Connector-Ende an einem freien Punkt, nicht an einem Shape. Der Connector darf ihn in jede Richtung verlassen.
      *
      * @param point wo der Connector beginnt oder endet
      * @returns das Ende, für {@link LibavoidSession.connectEnds}
@@ -142,7 +142,8 @@ export class LibavoidSession
     /**
      * Fügt einen Connector zwischen zwei Enden hinzu.
      *
-     * @param source das Ende, an dem die Route beginnt, siehe {@link LibavoidSession.shapeEnd} und {@link LibavoidSession.pointEnd}
+     * @param source das Ende, an dem die Route beginnt, siehe {@link LibavoidSession.shapeEnd} und
+     *   {@link LibavoidSession.pointEnd}
      * @param target das Ende, an dem die Route endet
      * @returns der Connector, der dem Router gehört
      */
@@ -162,7 +163,7 @@ export class LibavoidSession
         connector.setRoutingCheckpoints(points.map(({ x, y }: Point) => ({ x, y })));
     }
 
-    /** Routet alle Connectors; danach gibt {@link LibavoidSession.pointsOf} ihre Routen zurück. */
+    /** Routet alle Connectors. Danach gibt {@link LibavoidSession.pointsOf} ihre Routen zurück. */
     route(): void
     {
         this.router.processTransaction();
@@ -179,7 +180,7 @@ export class LibavoidSession
         return connector.displayRoute().map(({ x, y }: Point) => ({ x, y }));
     }
 
-    /** Gibt den Router und alles, was ihm hinzugefügt wurde, frei; die Session ist danach nicht mehr nutzbar. */
+    /** Gibt den Router und alles, was ihm hinzugefügt wurde, frei. Die Session ist danach nicht mehr nutzbar. */
     dispose(): void
     {
         this.router.delete();

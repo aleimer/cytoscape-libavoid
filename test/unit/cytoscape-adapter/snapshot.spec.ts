@@ -1,7 +1,7 @@
 import type { Core } from "cytoscape";
 import { DEFAULT_OPTIONS } from "../../../src/cytoscape-adapter/options";
 import { readModel, takeSnapshot } from "../../../src/cytoscape-adapter/snapshot";
-import { createCy } from "../../helpers";
+import { createCy } from "../../test-helpers.spec";
 
 describe("snapshot", () =>
 {
@@ -9,7 +9,7 @@ describe("snapshot", () =>
 
     beforeEach(() =>
     {
-        // a inside the compound node p; h is hidden
+        // a inside the compound node p, h is hidden
         cy = createCy([
             { data: { id: "p" } },
             { data: { id: "a", parent: "p" }, position: { x: 0, y: 0 } },
@@ -30,7 +30,7 @@ describe("snapshot", () =>
         it("reads the visible childless nodes as obstacles, with their bounding boxes", () =>
         {
             const model = readModel(cy, DEFAULT_OPTIONS);
-            // 40 x 40 nodes; Cytoscape's bounding box adds 1 px on each side
+            // 40 x 40 nodes. Cytoscape's bounding box adds 1 px on each side
             expect(model.nodes.filter((node) => node.obstacle !== false)).toEqual([
                 { id: "a", x: 0, y: 0, width: 42, height: 42 },
                 { id: "b", x: 200, y: 50, width: 42, height: 42 },

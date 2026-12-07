@@ -1,0 +1,17 @@
+{
+  "ecd9eaf01b": "das Hindernis aus dem Weg schieben",
+  "0c2d24b7b9": "mit Compounds löst jedes Setzen eines Kanten-Styles 'style' auf allen Knoten aus, was früher endlos neu routete",
+  "4ec8e8f1f7": "Live-Daten, gleiche Geometrie",
+  "59cd0c73c1": "rerouteOnDrag: false muss auch Neu-Routen durch die style-Events zurückhalten, die das Ziehen in Compounds auslöst",
+  "7e8b83c981": "setOptions() routet auch",
+  "e70cf9f678": "beendet auch endlose Neu-Routen-Schleifen: Bei einer Regression scheitert der Test, statt zu hängen",
+  "09ebe8bf26": "jede Änderung liest die Option neu",
+  "7ed413fdb3": "aus dem Weg",
+  "d65205258b": "vollständig bei y 40 geroutet. Weg- und zurückgezogen: der übersprungene Lauf muss sie trotzdem zeigen",
+  "21d1e26a88": "kein eigener Bypass: der Wert aus dem Stylesheet kommt zurück",
+  "d3c82843ba": "libavoid, das fehlschlägt, solange `broken` gesetzt ist",
+  "83d18ece07": "das Plugin protokolliert den Fehler auch",
+  "5d09f71e40": "gleiche Geometrie: die fehlgeschlagene Eingabe wird nicht erneut versucht",
+  "cef64fa751": "das Plugin protokolliert den Fehler",
+  "76d9723a1e": "dort losgelassen, wo er ist: gleiche Geometrie"
+}

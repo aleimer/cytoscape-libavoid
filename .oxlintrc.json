@@ -17,18 +17,18 @@
     "eslint/eqeqeq": "error",
     // unknown instead of any
     "typescript/no-explicit-any": "error",
-    "typescript/adjacent-overload-signatures": "error"
+    "typescript/adjacent-overload-signatures": "error",
+    // itemAt() / defined() from errors.ts, in tests at() / get() / must() from test-helpers.spec.ts, instead of `!`
+    "typescript/no-non-null-assertion": "error"
   },
   "overrides": [
     {
-      // the plugin itself; tests and scripts may use `!` and inferred return types
+      // the plugin itself; tests and scripts may use inferred return types
       "files": ["src/**/*.ts"],
       "rules": {
         "typescript/explicit-function-return-type": "error",
         // every `let` gets a value where it is declared
-        "eslint/init-declarations": "error",
-        // itemAt() / defined() from shared/errors.ts instead of `!`
-        "typescript/no-non-null-assertion": "error"
+        "eslint/init-declarations": "error"
       }
     }
   ]

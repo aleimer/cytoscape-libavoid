@@ -4,7 +4,7 @@ import { rng, series } from './graph';
 
 // Scenarios simulate what a user does with the graph and record frame timing,
 // long tasks, libavoid routing runs and Angular change detection ticks.
-// CPU time is added by the runner (scripts/run.ts) through the DevTools protocol.
+// CPU time is added by the runner (run.ts) through the DevTools protocol.
 
 export interface ScenarioResult {
   scenario: string;

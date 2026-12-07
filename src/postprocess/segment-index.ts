@@ -19,7 +19,7 @@ export class SegmentIndex
     /** Bucket key (axis and bucket number, see {@link SegmentIndex.key}) -> the segments in it. */
     private readonly buckets: Map<string, Set<Segment>> = new Map<string, Set<Segment>>();
 
-    /** @param segments all segments to index; they are moved through {@link SegmentIndex.move} only */
+    /** @param segments all segments to index. They are moved through {@link SegmentIndex.move} only */
     constructor(segments: readonly Segment[])
     {
         this.widestStroke = segments.reduce((max: number, segment: Segment) => Math.max(max, segment.width), 0);

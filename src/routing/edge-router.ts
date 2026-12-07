@@ -1,7 +1,6 @@
 /**
  * Routing logic: turns a plain graph model into orthogonal routes. Knows
- * nothing about Cytoscape, so it can be tested in Node and reused with other
- * renderers.
+ * nothing about Cytoscape, so it can be tested and reused without it.
  */
 
 import type { Avoid, ConnEndLike, ConnRef, ShapeRef } from "../libavoid/api";
@@ -23,7 +22,7 @@ import type { RoutingOptions } from "./options";
 
 /**
  * Pins sit in the centre of a node's sides. An edge end's pin class is the sum of
- * the bits of the sides it may use (15 = all four); every obstacle gets the pins
+ * the bits of the sides it may use (15 = all four). Every obstacle gets the pins
  * of each class its edges use, and libavoid picks one of the class's pins.
  */
 const SIDE_BIT: Record<Side, number> = { top: 1, right: 2, bottom: 4, left: 8 };
@@ -31,7 +30,7 @@ const SIDE_BIT: Record<Side, number> = { top: 1, right: 2, bottom: 4, left: 8 };
 const MIN_NUDGING_DISTANCE: number = 4;
 /**
  * Share of the edges that may get a detour, those passing through over the longest
- * distance first. 30 % worked best on the bench graphs; more checkpoints make the
+ * distance first. 30 % worked best on the bench graphs. More checkpoints make the
  * second libavoid run slower without reducing the overlaps much further.
  */
 const MAX_DETOUR_SHARE: number = 0.3;
@@ -56,7 +55,7 @@ export class EdgeRouter
 
     /**
      * @param avoid   initialised libavoid instance, see `loadLibavoid()`
-     * @param options the options to change; the rest keep their defaults
+     * @param options the options to change, the rest keep their defaults
      * @throws {Error} for invalid options, see {@link resolveRoutingOptions}
      */
     constructor(avoid: Avoid, options: Partial<RoutingOptions> = {})
@@ -76,7 +75,7 @@ export class EdgeRouter
      * post-processing steps visit node sides in depend on the input order, which
      * should not change the routes.
      *
-     * @param model the graph to route; it is not changed
+     * @param model the graph to route, not changed
      * @returns edge id -> route points, from the source end to the target end
      */
     route(model: GraphModel): Map<string, Point[]>
@@ -106,7 +105,7 @@ export class EdgeRouter
      * Checkpoints for the edges that do not fit into crowded gaps, see {@link findDetours}.
      *
      * @param geometry the routes of the first run, before they are separated
-     * @returns edge id -> checkpoint; at most {@link MAX_DETOUR_SHARE} of the edges
+     * @returns edge id -> checkpoint, at most {@link MAX_DETOUR_SHARE} of the edges
      */
     private detourCheckpoints(geometry: RouteGeometry): Map<string, Point>
     {
@@ -131,7 +130,7 @@ export class EdgeRouter
     /**
      * One libavoid run, with all its WebAssembly memory freed afterwards.
      *
-     * @param model       the graph; its edges must be routable, see {@link routableEdges}
+     * @param model       the graph. Its edges must be routable, see {@link routableEdges}
      * @param checkpoints edge id -> a point the edge must pass through
      * @returns edge id -> simplified route points
      */
@@ -166,7 +165,7 @@ export class EdgeRouter
     }
 
     /**
-     * Sets libavoid's parameters from the options; the raw `routingParameters` /
+     * Sets libavoid's parameters from the options. The raw `routingParameters` /
      * `routingOptions` are set last, so they win.
      *
      * @param session the run to configure
@@ -184,7 +183,7 @@ export class EdgeRouter
         session.setParameter("idealNudgingDistance", nudgingDistance);
         session.setOption("nudgeOrthogonalSegmentsConnectedToShapes", options.nudgeConnectedSegments);
         /**
-         * on in libavoid by default; it takes ~98 % of the routing time (64 nodes /
+         * on in libavoid by default. It takes ~98 % of the routing time (64 nodes /
          * 112 edges: 3.4 s instead of 50 ms) for slightly fewer bends
          */
         session.setOption("performUnifyingNudgingPreprocessingStep", false);
@@ -210,13 +209,13 @@ export class EdgeRouter
      * Adds a shape for every obstacle, with pins for the pin classes its edges use.
      *
      * @param session the run to add them to
-     * @param model   the graph; endpoint-only nodes get no shape
+     * @param model   the graph. Endpoint-only nodes get no shape
      * @returns node id -> shape, for the obstacles only
      */
     private addShapes(session: LibavoidSession, model: GraphModel): Map<string, ShapeRef>
     {
         const pinClasses: Map<string, Set<number>> = new Map<string, Set<number>>();
-        // records that a node needs pins of the class for these sides; they are added with its shape below
+        // records that a node needs pins of the class for these sides. They are added with its shape below
         const notePinClass: (nodeId: string, sides: Side[] | undefined) => void = (
             nodeId: string,
             sides: Side[] | undefined,
@@ -258,7 +257,7 @@ export class EdgeRouter
      *
      * @param session the run to add them to
      * @param shapes  node id -> shape, see {@link EdgeRouter.addShapes}
-     * @param model   the graph; its edges must be routable, see {@link routableEdges}
+     * @param model   the graph. Its edges must be routable, see {@link routableEdges}
      * @returns edge id -> connector
      */
     private addConnectors(
@@ -297,7 +296,7 @@ export class EdgeRouter
 /**
  * The pin class of an edge end, see {@link SIDE_BIT}.
  *
- * @param sides the sides the end may use; none (or only invalid ones) = all four
+ * @param sides the sides the end may use, none (or only invalid ones) = all four
  * @returns the sum of the sides' bits, 1 to 15
  */
 function pinClass(sides: readonly Side[] | undefined): number

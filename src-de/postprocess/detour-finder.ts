@@ -18,7 +18,7 @@ export interface DetourOptions
 {
     /** Abstand zwischen benachbarten Strichen (px). */
     spacing: number;
-    /** shapeBufferDistance von libavoid; die Umweg-Lücke hält ihn zu den Knoten ein. */
+    /** shapeBufferDistance von libavoid: die Umweg-Lücke hält ihn zu den Knoten ein. */
     clearance: number;
     /**
      * Höchstens so viele Umwege, die Segmente mit der längsten Durchfahrt zuerst:
@@ -30,9 +30,9 @@ export interface DetourOptions
 /** Eine Lücke zwischen Knoten quer zur Achse eines Segments. */
 interface Gap
 {
-    /** Wo die Lücke auf der {@link Segment.positionAxis} des Segments beginnt; kann -Infinity sein. */
+    /** Wo die Lücke auf der {@link Segment.positionAxis} des Segments beginnt, kann -Infinity sein. */
     low: number;
-    /** Wo sie endet; kann Infinity sein. */
+    /** Wo sie endet, kann Infinity sein. */
     high: number;
 }
 
@@ -47,12 +47,12 @@ interface Evicted
 
 /**
  * Findet Lücken zwischen Knoten, die mehr parallele Kanten nutzen, als hineinpassen. In
- * einer solchen Lücke bleiben die kurzen, lokalen Segmente; für jedes der übrigen wird
+ * einer solchen Lücke bleiben die kurzen, lokalen Segmente. Für jedes der übrigen wird
  * ein Punkt in der nächsten Lücke gewählt, die über die ganze Länge des Segments frei von
  * Knoten und deutlich breiter ist. Erneutes Routen mit diesen Punkten als Checkpoints
  * verlegt die Kanten dorthin.
  *
- * @param geometry die Routen eines libavoid-Laufs, bevor sie getrennt werden; unverändert
+ * @param geometry die Routen eines libavoid-Laufs, bevor sie getrennt werden, unverändert
  * @param options  Abstand, Freiraum und die Höchstzahl an Umwegen
  * @returns Kanten-ID -> Checkpoint
  */
@@ -64,11 +64,11 @@ export function findDetours(geometry: RouteGeometry, options: DetourOptions): Ma
 /** Die Suche hinter {@link findDetours}, mit der Buchführung über die Lücken, die schon Umwege bekommen haben. */
 class DetourFinder
 {
-    /** Die zu durchsuchenden Routen; werden nie geändert. */
+    /** Die zu durchsuchenden Routen, werden nie geändert. */
     private readonly geometry: RouteGeometry;
     /** Siehe {@link findDetours}. */
     private readonly options: DetourOptions;
-    /** Wie viele Umwege jede Lücke bisher bekommen hat, um sie aufzureihen; Schlüssel aus Achse und Lückengrenzen. */
+    /** Wie viele Umwege jede Lücke bisher bekommen hat, um sie aufzureihen. Schlüssel aus Achse und Lückengrenzen. */
     private readonly sentToGap: Map<string, number> = new Map<string, number>();
 
     /**
@@ -122,7 +122,7 @@ class DetourFinder
      * Umwege in dieselbe Lücke reihen sich von ihrer Seite zur dichten Lücke hin auf, aber nicht
      * über ihre Mitte hinaus.
      *
-     * @param segment das Segment, das einen Umweg bekommt; seine Breite bestimmt den Schritt
+     * @param segment das Segment, das einen Umweg bekommt. Seine Breite bestimmt den Schritt
      * @param gap     die Lücke, in die es geht, siehe {@link DetourFinder.nearestWideGap}
      * @returns die Position auf der {@link Segment.positionAxis} des Segments
      */
@@ -140,7 +140,7 @@ class DetourFinder
 
     /**
      * Die Segmente, die nicht in ihre Lücke passen. Pro Bündel überlappender innerer Segmente
-     * bleiben die kürzesten, solange Platz ist; die übrigen werden verdrängt.
+     * bleiben die kürzesten, solange Platz ist. Die übrigen werden verdrängt.
      *
      * @returns die verdrängten Segmente mit dem Platz ihrer Lücke, unsortiert
      */
@@ -193,7 +193,7 @@ class DetourFinder
         const { position }: Segment = segment;
         const stroke: number = segment.width + 1;
         const minWidth: number = Math.max(MIN_WIDENING * crowdedRoom, MIN_GAP_STROKES * stroke);
-        const outerWidth: number = OUTER_GAP_STROKES * stroke; // eine endliche ferne Seite für die unbegrenzten äußeren Bereiche
+        const outerWidth: number = OUTER_GAP_STROKES * stroke; // endliche ferne Seite für die unbegrenzten Außenbereiche
         let best: Gap | undefined = undefined;
         let bestDistance: number = Infinity;
         for (let gap of this.gapsAcross(segment))
@@ -228,7 +228,7 @@ class DetourFinder
      * Die Lücken zwischen den Knoten neben einem Segment, quer zu seiner Achse.
      *
      * @param segment das Segment, in dessen Spanne die Knoten hineinreichen müssen
-     * @returns die Lücken von unten nach oben; die erste und letzte sind unbegrenzt
+     * @returns die Lücken von unten nach oben. Die erste und letzte sind unbegrenzt
      */
     private gapsAcross(segment: Segment): Gap[]
     {

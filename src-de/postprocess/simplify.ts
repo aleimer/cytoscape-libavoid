@@ -2,7 +2,7 @@
 
 import type { Point } from "../shared/geometry";
 
-/** libavoid gibt Gleitkomma-Rauschen wie 12.000000001 zurück; Koordinaten werden auf 1/1000 px gerundet. */
+/** libavoid gibt Gleitkomma-Rauschen wie 12.000000001 zurück, daher werden Koordinaten auf 1/1000 px gerundet. */
 const COORDINATE_PRECISION: number = 1000;
 /** Ein Punkt, der so nah an der Linie durch seine Nachbarn liegt, liegt auf ihr. */
 const COLLINEAR_TOLERANCE: number = 1e-6;

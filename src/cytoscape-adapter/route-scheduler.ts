@@ -1,7 +1,7 @@
 /**
  * When to re-route: one run per animation frame at most, and while a node is
  * dragged after a rest (`dragRouteDelay`) and a pause (`dragRouteInterval`).
- * Knows nothing about Cytoscape or routing; its owner supplies both.
+ * Knows nothing about Cytoscape or routing. Its owner supplies both.
  */
 
 /** What the scheduler asks its owner each time, so changed options apply at once. */
@@ -9,15 +9,15 @@ export interface ScheduleTiming
 {
     /** @returns true while a node is being dragged */
     dragging(): boolean;
-    /** @returns while dragging: how long the changes must rest before a run (ms); 0 = no rest */
+    /** @returns while dragging: how long the changes must rest before a run (ms), 0 = no rest */
     restDelay(): number;
-    /** @returns while dragging: how long to wait before the next run (ms); <= 0 = no pause */
+    /** @returns while dragging: how long to wait before the next run (ms), <= 0 = no pause */
     pause(): number;
 }
 
 /**
- * Calls back in the next animation frame: requestAnimationFrame in the browser,
- * a timer in Node.js (tests).
+ * Calls back in the next animation frame: requestAnimationFrame where there is
+ * one, otherwise a timer.
  *
  * @param callback called once
  */
@@ -40,11 +40,11 @@ export class RouteScheduler
     private readonly timing: ScheduleTiming;
     /** What a scheduled run calls. */
     private readonly run: () => void;
-    /** A run is waiting for its frame (or its pause); further schedule() calls join it. */
+    /** A run is waiting for its frame (or its pause). Further schedule() calls join it. */
     private pending: boolean = false;
-    /** Waits for the changes to rest while dragging; restarted by every schedule(). */
+    /** Waits for the changes to rest while dragging, restarted by every schedule(). */
     private restTimer: ReturnType<typeof setTimeout> | undefined;
-    /** Set by {@link RouteScheduler.stop}; nothing runs any more. */
+    /** Set by {@link RouteScheduler.stop}. Nothing runs any more. */
     private stopped: boolean = false;
 
     /**
@@ -82,7 +82,7 @@ export class RouteScheduler
         this.scheduleInFrame();
     }
 
-    /** Drops what is scheduled; later {@link RouteScheduler.schedule} calls do nothing. */
+    /** Drops what is scheduled. Later {@link RouteScheduler.schedule} calls do nothing. */
     stop(): void
     {
         this.stopped = true;
@@ -90,7 +90,7 @@ export class RouteScheduler
     }
 
     /**
-     * Runs in the next frame, after the drag pause if any; joins a run already
+     * Runs in the next frame, after the drag pause if any. Joins a run already
      * waiting instead of adding a second one.
      */
     private scheduleInFrame(): void

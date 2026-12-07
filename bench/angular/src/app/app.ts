@@ -9,7 +9,7 @@ import { attachPlugins, registerPlugins, stylesheet } from './plugins';
 import { Probe, SCENARIOS } from './scenarios';
 import type { Scenario, ScenarioContext, ScenarioResult } from './scenarios';
 
-/** What scripts/run.ts talks to. */
+/** What run.ts talks to. */
 export interface BenchApi {
   config: BenchConfig;
   label: string;

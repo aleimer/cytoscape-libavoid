@@ -1,12 +1,12 @@
 /**
  * Nachbearbeitung der Routen, die libavoid zurückgibt. libavoid hält einen Freiraum
- * (shapeBufferDistance) um Knoten ein und schiebt keine Segmente hinein; wo sich viele
+ * (shapeBufferDistance) um Knoten ein und schiebt keine Segmente hinein. Wo sich viele
  * Kanten eine enge Lücke zwischen Knoten teilen, legt es sie deshalb auf dieselbe Linie.
  * Diese Schritte arbeiten auf einer RouteGeometry, um damit umzugehen:
  *
  * - findDetours() (detour-finder.ts) findet Lücken zwischen Knoten, die mehr Kanten
  *   nutzen, als hineinpassen, und wählt für die Kanten, die nur durchlaufen, Checkpoints
- *   in breiteren Lücken; erneutes Routen durch sie verlegt die Kanten dorthin.
+ *   in breiteren Lücken. Erneutes Routen durch sie verlegt die Kanten dorthin.
  * - separateOverlaps() (overlap-separator.ts) schiebt die übrigen überlappenden
  *   Segmente nach ihren Breiten auseinander, nutzt dafür bei Bedarf einen Teil des
  *   Freiraums, dringt aber nie in einen Knoten ein. Das erste und letzte Segment einer
@@ -34,17 +34,17 @@ export class RouteGeometry
 {
     /** Der Graph, zu dem die Routen gehören. */
     readonly model: GraphModel;
-    /** Eine Kopie der Routen; das Verschieben von Segmenten ändert sie, die Eingabe bleibt, wie sie ist. */
+    /** Eine Kopie der Routen. Das Verschieben von Segmenten ändert sie, die Eingabe bleibt, wie sie ist. */
     readonly routes: Map<string, Point[]>;
     /** Alle orthogonalen Segmente von {@link RouteGeometry.routes}, siehe {@link Segment.splitRoutes}. */
     readonly segments: readonly Segment[];
-    /** Findet Segmente nach Position; jedes Verschieben läuft über ihn. */
+    /** Findet Segmente nach Position. Jedes Verschieben läuft über ihn. */
     private readonly spatialIndex: SegmentIndex;
     /** Die Segmente jeder Route, um die Nachbarn eines Segments in seiner Route zu finden. */
     private readonly segmentsByRoute: Map<Point[], Segment[]> = new Map<Point[], Segment[]>();
 
     /**
-     * @param routes Kanten-ID -> Routenpunkte; kopiert, nicht geändert
+     * @param routes Kanten-ID -> Routenpunkte, kopiert, nicht geändert
      * @param model  der Graph, zu dem die Routen gehören, für Kantenbreiten und Knoten
      */
     constructor(routes: ReadonlyMap<string, readonly Point[]>, model: GraphModel)
@@ -132,7 +132,7 @@ export class RouteGeometry
     }
 
     /**
-     * Verschiebt ein Segment auf eine neue Position auf seiner Achse; seine Nachbarsegmente dehnen sich.
+     * Verschiebt ein Segment auf eine neue Position auf seiner Achse. Seine Nachbarsegmente dehnen sich.
      *
      * @param segment  eines der {@link RouteGeometry.segments}
      * @param position die neue Position, z. B. innerhalb von {@link RouteGeometry.freeInterval}
@@ -145,7 +145,7 @@ export class RouteGeometry
     /**
      * Gruppen von Segmenten, die sich überlappen, direkt oder über andere Segmente der Gruppe.
      *
-     * @returns die Gruppen mit mindestens zwei Segmenten; jedes Segment ist in höchstens einer Gruppe
+     * @returns die Gruppen mit mindestens zwei Segmenten. Jedes Segment ist in höchstens einer Gruppe
      */
     overlappingBundles(): Segment[][]
     {
@@ -204,11 +204,11 @@ export class RouteGeometry
     /**
      * Wo ein Segment entlang seiner Achse liegen darf, ohne in einen Knoten einzudringen, ohne
      * seine Nachbarsegmente umzukehren und ohne über die Segmente dahinter hinauszugehen. End-Segmente
-     * bleiben außerdem auf der Seite ihres Knotens. Feste Segmente bleiben, wo sie sind; eines,
+     * bleiben außerdem auf der Seite ihres Knotens. Feste Segmente bleiben, wo sie sind. Eines,
      * das schon näher an einem Knoten liegt als {@link NODE_MARGIN}, darf sich nur von ihm entfernen.
      *
      * @param segment eines der {@link RouteGeometry.segments}
-     * @returns `[low, high]` auf der {@link Segment.positionAxis}; kann unbegrenzt sein (±Infinity)
+     * @returns `[low, high]` auf der {@link Segment.positionAxis}, kann unbegrenzt sein (±Infinity)
      */
     freeInterval(segment: Segment): [number, number]
     {

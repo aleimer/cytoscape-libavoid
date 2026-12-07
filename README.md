@@ -29,7 +29,7 @@ either folder.
 | `index.ts` | `register` (default) | public API: `cytoscape.use()` registration and what an app needs |
 | `shared/` | `Point`, `Side`, `GraphModel` | the base used by all folders: geometry, the plain graph model routing works on, plugin messages and option checks |
 | `cytoscape-adapter/` | `LibavoidRouting` | the only folder that knows Cytoscape: `cy.libavoid()`, options, live re-routing, converting routes to edge styles |
-| `routing/` | `EdgeRouter`, `RoutingBackend` | routing logic, independent of Cytoscape; `LocalRouter` routes in this thread |
+| `routing/` | `EdgeRouter` | routing logic, independent of Cytoscape; `LocalRouter` routes in this thread |
 | `postprocess/` | `measureRoutes` | spreads apart overlapping edges, finds detours around crowded areas, centres the widest edge on crowded node sides, measures route quality, all on one `RouteGeometry` |
 | `libavoid/` | `loadLibavoid` | libavoid connector: loads the WebAssembly module, wraps its API and memory handling |
 
@@ -88,7 +88,7 @@ libavoid needs `libavoid.wasm` (~480 kB) at runtime.
 | `rerouteOnDrag` | `true` | when live: re-route while dragging (`false` = on release only) |
 | `dragRouteInterval` | `'auto'` | pause between re-routes while dragging (ms); `'auto'` = as long as the last run kept the main thread busy, `0` = every frame |
 | `dragRouteDelay` | `0` | while dragging, re-route only once the nodes have rested this long (ms); `0` = off |
-| `hideEdgesOnDrag` | `false` | hide the edges of dragged nodes until they are routed for the new position |
+| `hideEdgesOnDrag` | `false` | hide the edges of dragged nodes until they are routed for the new position; if that run fails, they are shown in the stylesheet's look |
 | `routingParameters` | `{}` | raw libavoid `RoutingParameter`s, passed through unchanged, e.g. `{ crossingPenalty: 200 }` |
 | `routingOptions` | `{}` | raw libavoid `RoutingOption`s (on / off), passed through unchanged |
 | `wasmUrl` / `libavoid` | – | see above |
@@ -195,9 +195,8 @@ const routes = router.route({
 routes.get('ab'); // [{ x, y }, …] from source to target
 ```
 
-The plugin routes through `RoutingBackend`, implemented by `LocalRouter`
-(`routing/local-router.ts`), which waits for libavoid and runs `EdgeRouter`.
-`measureRoutes(routes, model)` measures overlaps, crossings and length. Other
+The plugin routes with `LocalRouter` (`routing/local-router.ts`), which waits
+for libavoid and runs `EdgeRouter`. `measureRoutes(routes, model)` measures overlaps, crossings and length. Other
 building blocks, e.g. `EdgeStyler` or `separateOverlaps`, are not part of the
 public API; import them from their files if you need them.
 
@@ -213,7 +212,7 @@ npm run lint        # oxlint (.oxlintrc.json), plus the style rules of src/ incl
 npm run format      # dprint: 4 spaces, double quotes, 128 columns, braces on their own line (dprint.json); format:check only checks
 npm run deps:check  # layering rules of src/ (.dependency-cruiser.cjs)
 npm run deps        # import graph of src/ as Mermaid -> docs/dependencies.md
-npm run de          # builds src-de/ from src/ and the German comments in i18n/de/; de:check only checks
+npm run de          # builds src-de/ and test-de/ from src/, test/ and the German comments in i18n/de/; de:check only checks
 npm run perf        # routing core benchmark
 npm run quality     # overlaps, crossings, bends, length on the bench graphs
 npm run demo        # bundle demo/main.ts and serve it at http://localhost:8080/demo/
@@ -222,14 +221,16 @@ npm run demo        # bundle demo/main.ts and serve it at http://localhost:8080/
 Node runs the TypeScript directly (type stripping); `scripts/ts-resolve.ts`
 maps the plugin's extensionless imports to `.ts` files.
 
-`src-de/` is generated: never edit it. After changing a comment in `src/`, run
-`npm run de`; it lists the comments without a German translation. Add them to
-`i18n/de/<file>.json` (an object from the listed id to the German text, an array
-of lines for several lines) and run it again. `npm run de -- --todo todo.json`
+`src-de/` and `test-de/` are generated: never edit them. After changing a
+comment in `src/` or `test/`, run `npm run de`; it lists the comments without a
+German translation. Add them to `i18n/de/<file>.json`, for tests
+`i18n/de/test/<file>.json` (an object from the listed id to the German text, an
+array of lines for several lines) and run it again. `npm run de -- --todo todo.json`
 writes the missing ones to a file to start from. `src/README.md` is translated
 as a whole in `i18n/de/README.md`; the hash in its first line says which
 version of the English file it matches. The code is copied unchanged, so only
-comments can differ; CI fails if `src-de/` is out of date.
+comments can differ; CI fails if `src-de/` or `test-de/` is out of date.
+`test-de/` is not run: the tests run from `test/`.
 
 The Angular app in
 [bench/angular/](bench/angular/README.md) benchmarks a copy of `src/`

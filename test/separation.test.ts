@@ -4,8 +4,9 @@ import { COLLAPSIBLE_GROUPS, plantModel, plantView } from "../demo/plant-graph";
 import { twModel } from "../demo/tw-graph";
 import { EdgeRouter, loadLibavoid, measureRoutes } from "../src";
 import type { Avoid, GraphModel, Point } from "../src";
-import { separatedRoutes } from "../src/postprocess/overlap-separator";
-import { box, segmentHitsRect } from "./helpers";
+import { separateOverlaps } from "../src/postprocess/overlap-separator";
+import { RouteGeometry } from "../src/postprocess/route-geometry";
+import { at, box, get, must, segmentHitsRect } from "./test-helpers.spec";
 
 let avoid: Avoid;
 before(async () =>
@@ -13,7 +14,19 @@ before(async () =>
     avoid = await loadLibavoid();
 });
 
-const segmentsOf = (route: readonly Point[]): Array<[Point, Point]> => route.slice(1).map((point, i) => [route[i]!, point]);
+/** separateOverlaps() on copies of plain routes. */
+function separatedRoutes(
+    routes: ReadonlyMap<string, readonly Point[]>,
+    model: GraphModel,
+    spacing: number,
+): Map<string, Point[]>
+{
+    const geometry = new RouteGeometry(routes, model);
+    separateOverlaps(geometry, spacing);
+    return geometry.routes;
+}
+
+const segmentsOf = (route: readonly Point[]): Array<[Point, Point]> => route.slice(1).map((point, i) => [at(route, i), point]);
 
 function assertOrthogonal(route: readonly Point[]): void
 {
@@ -75,16 +88,16 @@ test("separatedRoutes spreads stacked segments apart and leaves ends alone that 
         ],
     ]);
     const separated = separatedRoutes(routes, twoEdges, 2);
-    const [e1, e2] = [separated.get("e1")!, separated.get("e2")!];
-    assert.ok(Math.abs(e1[1]!.x - e2[1]!.x) >= 6 + 2 - 1e-9, "strokes plus spacing apart");
+    const [e1, e2] = [get(separated, "e1"), get(separated, "e2")];
+    assert.ok(Math.abs(at(e1, 1).x - at(e2, 1).x) >= 6 + 2 - 1e-9, "strokes plus spacing apart");
     assert.deepEqual(
         [e1[0], e1[3], e2[0], e2[3]],
-        [routes.get("e1")![0], routes.get("e1")![3], routes.get("e2")![0], routes.get("e2")![3]],
+        [get(routes, "e1")[0], get(routes, "e1")[3], get(routes, "e2")[0], get(routes, "e2")[3]],
     );
     assertOrthogonal(e1);
     assertOrthogonal(e2);
     assert.equal(measureRoutes(separated, twoEdges).overlapLength, 0);
-    assert.equal(routes.get("e1")![1]!.x, 150, "the input is not changed");
+    assert.equal(at(get(routes, "e1"), 1).x, 150, "the input is not changed");
 });
 
 test("separatedRoutes squeezes into a narrow gap without entering the nodes beside it", () =>
@@ -109,7 +122,7 @@ test("separatedRoutes squeezes into a narrow gap without entering the nodes besi
         ]),
     );
     const separated = separatedRoutes(routes, model, 2);
-    const xs = ["e1", "e2", "e3"].map((id) => separated.get(id)![1]!.x);
+    const xs = ["e1", "e2", "e3"].map((id) => at(get(separated, id), 1).x);
     assert.equal(new Set(xs).size, 3, `spread: ${xs}`);
     for (const x of xs)
     {
@@ -132,14 +145,14 @@ test("separatedRoutes slides end segments along the node side they end at", () =
         ["e2", route],
     ]);
     const separated = separatedRoutes(routes, twoEdges, 2);
-    const [e1, e2] = [separated.get("e1")!, separated.get("e2")!];
-    assert.ok(Math.abs(e1[0]!.y - e2[0]!.y) >= 6 + 2 - 1e-9, `fanned out at a: ${e1[0]!.y} / ${e2[0]!.y}`);
+    const [e1, e2] = [get(separated, "e1"), get(separated, "e2")];
+    assert.ok(Math.abs(at(e1, 0).y - at(e2, 0).y) >= 6 + 2 - 1e-9, `fanned out at a: ${at(e1, 0).y} / ${at(e2, 0).y}`);
     for (const r of [e1, e2])
     {
-        assert.equal(r[0]!.x, 20, "starts on the right side of a");
-        assert.ok(r[0]!.y - 3 >= -15 && r[0]!.y + 3 <= 25, `stroke at y = ${r[0]!.y} stays on the side`);
-        assert.equal(r[3]!.x, 280, "ends on the left side of b");
-        assert.ok(r[3]!.y - 3 >= 175 && r[3]!.y + 3 <= 215, `stroke at y = ${r[3]!.y} stays on the side`);
+        assert.equal(at(r, 0).x, 20, "starts on the right side of a");
+        assert.ok(at(r, 0).y - 3 >= -15 && at(r, 0).y + 3 <= 25, `stroke at y = ${at(r, 0).y} stays on the side`);
+        assert.equal(at(r, 3).x, 280, "ends on the left side of b");
+        assert.ok(at(r, 3).y - 3 >= 175 && at(r, 3).y + 3 <= 215, `stroke at y = ${at(r, 3).y} stays on the side`);
         assertOrthogonal(r);
     }
     assert.equal(measureRoutes(separated, twoEdges).overlapLength, 0);
@@ -158,7 +171,7 @@ test("separatedRoutes leaves end segments alone that do not end on a node side",
         ["e2", route],
     ]);
     const separated = separatedRoutes(routes, twoEdges, 2);
-    assert.deepEqual([separated.get("e1")![2], separated.get("e2")![2]], [route[2], route[2]]);
+    assert.deepEqual([get(separated, "e1")[2], get(separated, "e2")[2]], [route[2], route[2]]);
 });
 
 /**
@@ -180,15 +193,15 @@ function crowdedModel(): GraphModel
                 const x = stage * 520 + (i % 2) * 160 + 60;
                 const y = group * 248 + Math.floor(i / 2) * 104 + 32;
                 model.nodes.push({ id, x, y, width: 120, height: 64 });
-                stages[stage]!.push(id);
+                at(stages, stage).push(id);
             }
         }
     }
-    stages[0]!.forEach((source, i) =>
+    at(stages, 0).forEach((source, i) =>
     {
         for (const offset of [5, 7])
         {
-            const target = stages[1]![(i + offset) % 12]!;
+            const target = at(at(stages, 1), (i + offset) % 12);
             model.edges.push({ id: `${source}-${target}`, source, target, width: 4 + (i % 5) });
         }
     });
@@ -270,13 +283,13 @@ test("steel plant: edges into the same node side fan out along it", () =>
 {
     const model = plantModel();
     const routes = new EdgeRouter(avoid).route(model);
-    const ends = ["VSH-V4->CUST", "VSH-U1->CUST", "OV-Y->CUST"].map((id) => routes.get(id)!.at(-1)!);
+    const ends = ["VSH-V4->CUST", "VSH-U1->CUST", "OV-Y->CUST"].map((id) => at(get(routes, id), -1));
     assert.equal(new Set(ends.map((end) => end.y)).size, 3, `ends: ${JSON.stringify(ends)}`);
 });
 
 /**
  * A hub with edges to nodes above, beside and below it, all attached to its right
- * side; `into[i]` makes edge i end at the hub instead of starting there.
+ * side. `into[i]` makes edge i end at the hub instead of starting there.
  */
 function hubModel(widths: number[], into: boolean[] = [], hubHeight = 120): GraphModel
 {
@@ -299,8 +312,8 @@ const hubEnds = (model: GraphModel, routes: ReadonlyMap<string, readonly Point[]
     new Map(
         model.edges.map((edge) =>
         {
-            const route = routes.get(edge.id)!;
-            return [edge.id, edge.source === "hub" ? route[0]! : route.at(-1)!];
+            const route = get(routes, edge.id);
+            return [edge.id, edge.source === "hub" ? at(route, 0) : at(route, -1)];
         }),
     );
 
@@ -315,7 +328,7 @@ test("the widest edge on a side with three or more edges moves to its centre, st
     {
         const routes = new EdgeRouter(avoid).route(model);
         const ends = hubEnds(model, routes);
-        assert.equal(ends.get("e2")!.y, 0, `${label}: the widest (e2) at the centre`);
+        assert.equal(get(ends, "e2").y, 0, `${label}: the widest (e2) at the centre`);
         const ys = [...ends.values()].map((end) => end.y);
         assert.equal(new Set(ys).size, ys.length, `${label}: ends stay apart: ${ys.join(", ")}`);
         for (const route of routes.values())
@@ -328,26 +341,26 @@ test("the widest edge on a side with three or more edges moves to its centre, st
 
 test("where the middle slot adds crossings, the widest edge goes to the centre with the others on one side", () =>
 {
-    // the widest edge turns up; in the middle of the fan it would cross the thin edge running straight
+    // the widest edge turns up. In the middle of the fan it would cross the thin edge running straight
     const hub = hubModel([8, 2, 3]);
     const hubRoutes = new EdgeRouter(avoid).route(hub);
     const ends = hubEnds(hub, hubRoutes);
-    assert.equal(ends.get("e0")!.y, 0);
-    assert.ok(ends.get("e1")!.y > 0 && ends.get("e2")!.y > ends.get("e1")!.y, `others below: ${[...ends.values()]}`);
+    assert.equal(get(ends, "e0").y, 0);
+    assert.ok(get(ends, "e1").y > 0 && get(ends, "e2").y > get(ends, "e1").y, `others below: ${[...ends.values()]}`);
     assert.equal(measureRoutes(hubRoutes, hub).crossings, 0);
 
     // from a screenshot: the wide WBB edges arrive where the thin TW-FL <-> TW-D edges leave
     const tw = twModel();
     const twRoutes = new EdgeRouter(avoid).route(tw);
-    assert.equal(twRoutes.get("WBB->TW-FL")!.at(-1)!.x, 600, "wide edge at the centre of TW-FL");
-    assert.equal(twRoutes.get("WBB->TW-D")!.at(-1)!.x, 600, "wide edge at the centre of TW-D");
+    assert.equal(at(get(twRoutes, "WBB->TW-FL"), -1).x, 600, "wide edge at the centre of TW-FL");
+    assert.equal(at(get(twRoutes, "WBB->TW-D"), -1).x, 600, "wide edge at the centre of TW-D");
     assert.equal(measureRoutes(twRoutes, tw).crossings, 0);
     // and the thin edges right next to them, not spread over the side as libavoid has them
     const strokes = ["WBB->TW-D", "TW-FL->TW-D", "TW-D->TW-FL"].map((id) => ({
-        x: twRoutes.get(id)!.at(-1)!.x,
-        width: tw.edges.find((edge) => edge.id === id)!.width!,
+        x: at(get(twRoutes, id), -1).x,
+        width: must(must(tw.edges.find((edge) => edge.id === id)).width),
     }));
-    for (const [a, b] of [[strokes[0]!, strokes[1]!], [strokes[1]!, strokes[2]!]] as const)
+    for (const [a, b] of [[at(strokes, 0), at(strokes, 1)], [at(strokes, 1), at(strokes, 2)]] as const)
     {
         const gap = Math.abs(b.x - a.x) - (a.width + b.width) / 2;
         assert.ok(gap <= 3, `gap between neighbouring strokes: ${gap} px`);
@@ -372,7 +385,7 @@ test("the order of nodes and edges does not change the routes", () =>
 
 test("three edges between two offset nodes are packed around the widest, also mixed directions", () =>
 {
-    // libavoid spreads the ends over the side; the widest one turned into the node
+    // libavoid spreads the ends over the side. The widest one turned into the node
     // right below it (too close to it to move) or lay outermost, where the packed fan
     // with it at the centre does not fit
     const cases: Array<[widths: number[], reversed: boolean[], maxOffCentre: number]> = [
@@ -399,16 +412,16 @@ test("three edges between two offset nodes are packed around the widest, also mi
         const ends = model.edges
             .map((edge) =>
             {
-                const route = routes.get(edge.id)!;
-                return { y: (edge.source === "A" ? route[0]! : route.at(-1)!).y, width: edge.width! };
+                const route = get(routes, edge.id);
+                return { y: (edge.source === "A" ? at(route, 0) : at(route, -1)).y, width: must(edge.width) };
             })
             .sort((a, b) => a.y - b.y);
         const label = `widths ${widths}`;
-        const widest = ends.find((end) => end.width === Math.max(...widths))!;
+        const widest = must(ends.find((end) => end.width === Math.max(...widths)));
         assert.ok(Math.abs(widest.y) <= maxOffCentre, `${label}: widest at ${widest.y}`);
         for (let i = 1; i < ends.length; i++)
         {
-            const gap = ends[i]!.y - ends[i - 1]!.y - (ends[i]!.width + ends[i - 1]!.width) / 2;
+            const gap = at(ends, i).y - at(ends, i - 1).y - (at(ends, i).width + at(ends, i - 1).width) / 2;
             assert.ok(gap >= 0 && gap <= 3, `${label}: gap between neighbouring strokes: ${gap} px`);
         }
         assert.equal(measureRoutes(routes, model).crossings, 0, label);
@@ -441,5 +454,5 @@ test("two edges on a node side keep libavoid's fan", () =>
 {
     const model = hubModel([8, 2]);
     const routes = new EdgeRouter(avoid).route(model);
-    assert.notEqual(hubEnds(model, routes).get("e0")!.y, 0);
+    assert.notEqual(get(hubEnds(model, routes), "e0").y, 0);
 });

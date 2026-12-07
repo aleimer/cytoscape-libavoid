@@ -5,8 +5,8 @@ import type { GraphModel } from "../../../src/shared/graph";
 
 const model: GraphModel = { nodes: [], edges: [] };
 
-// Routing itself needs libavoid's WebAssembly and is tested in test/routing.test.ts;
-// these specs only cover the waiting and the disposing.
+// Routing itself needs libavoid's WebAssembly and is tested in routing.test.ts.
+// These specs only cover the waiting and the disposing.
 describe("LocalRouter", () =>
 {
     it("rejects when libavoid fails to load", async () =>

@@ -30,7 +30,7 @@ function callSource({ passed }: OptionsDialogSource): string
     return `const routing = cy.libavoid({\n${lines.join("\n")}\n});`;
 }
 
-/** A table row: option, value in use, default; `changed` highlights it. */
+/** A table row: option, value in use, default. `changed` highlights it. */
 function row(cells: string[], changed: boolean): HTMLTableRowElement
 {
     const tr = document.createElement("tr");

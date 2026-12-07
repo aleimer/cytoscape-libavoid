@@ -12,14 +12,17 @@ import { roundCoordinate } from "./simplify";
  */
 export class SegmentIndex
 {
-    /** Der breiteste Strich: Segmente, die weiter auseinanderliegen als seine halbe plus ihre eigene halbe Breite, können sich nicht berühren. */
+    /**
+     * Der breiteste Strich: Segmente, die weiter auseinanderliegen als seine halbe plus ihre eigene halbe Breite, können sich
+     * nicht berühren.
+     */
     readonly widestStroke: number;
     /** Fachbreite (px): breiter als jeder Strich, sodass eine Suche nach Überlappungen nur wenige Fächer ansieht. */
     private readonly bucketSize: number;
     /** Fachschlüssel (Achse und Fachnummer, siehe {@link SegmentIndex.key}) -> die Segmente darin. */
     private readonly buckets: Map<string, Set<Segment>> = new Map<string, Set<Segment>>();
 
-    /** @param segments alle zu indexierenden Segmente; sie werden nur über {@link SegmentIndex.move} verschoben */
+    /** @param segments alle zu indexierenden Segmente. Sie werden nur über {@link SegmentIndex.move} verschoben */
     constructor(segments: readonly Segment[])
     {
         this.widestStroke = segments.reduce((max: number, segment: Segment) => Math.max(max, segment.width), 0);

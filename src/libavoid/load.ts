@@ -8,17 +8,18 @@ import type { Avoid } from "./api";
 /** libavoid-js's loader, a singleton: the module can only be loaded once per page. */
 const AVOID_LIB: AvoidLibType = AvoidLib;
 
-/** The load in progress or done, shared by all callers; null before the first call and after a failed one. */
+/** The load in progress or done, shared by all callers. It is null before the first call and after a failed one. */
 let loading: Promise<Avoid> | null = null;
-/** The wasmUrl {@link loading} uses; undefined = libavoid-js's default. */
+/** The wasmUrl {@link loading} uses, undefined = libavoid-js's default. */
 let url: string | undefined = undefined;
 
 /**
- * Loads the libavoid WebAssembly module once and caches the instance; later calls
+ * Loads the libavoid WebAssembly module once and caches the instance. Later calls
  * reuse it. A failed load is retried on the next call.
  *
- * @param wasmUrl where the app serves libavoid.wasm; not needed in Node.js. Only the
- *   first call uses it; a different URL later is ignored with a console warning.
+ * @param wasmUrl where the app serves libavoid.wasm. Not needed where libavoid-js finds
+ *   the file itself. Only the first call uses it. A different URL later is ignored
+ *   with a console warning.
  * @returns the initialised instance
  */
 export function loadLibavoid(wasmUrl?: string | undefined): Promise<Avoid>

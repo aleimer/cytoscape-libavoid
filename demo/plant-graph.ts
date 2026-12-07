@@ -2,11 +2,11 @@
 // (BASE_POSITIONS, grid units, y grows downwards). The flows are made up: a
 // plausible route from raw material to the customer, plus edges that are
 // there to provoke overlaps. Each group names the problem it simulates.
-// Quantities are t/day, roughly balanced per station; the largest is the hot
+// Quantities are t/day, roughly balanced per station. The largest is the hot
 // strip mill WBB with 8000 t/day. Iron ore pellets are not part of the graph,
 // so the blast furnaces put out more than they get.
-// PLANT_GROUPS adds the app's compound nodes; plantView() collapses them.
-// Used by the demo (?graph=plant), `npm run quality` and test/separation.test.ts.
+// PLANT_GROUPS adds the app's compound nodes, plantView() collapses them.
+// Used by the demo (?graph=plant), `npm run quality` and separation.test.ts.
 
 import type { GraphModel } from "../src";
 import { flowWidth } from "./flow-width";
@@ -364,7 +364,7 @@ export interface PlantScale
  */
 export const DEFAULT_PLANT_SCALE: Readonly<PlantScale> = Object.freeze({ grid: 100, nodeWidth: 70, nodeHeight: 40 });
 
-/** One entry per flow; a repeated source / target pair gets a numbered id. */
+/** One entry per flow. A repeated source / target pair gets a numbered id. */
 export function plantFlows(): Array<{ id: string; source: string; target: string; quantity: number; }>
 {
     const seen = new Map<string, number>();
@@ -387,7 +387,7 @@ export function plantPositions(grid = DEFAULT_PLANT_SCALE.grid): Array<{ id: str
 
 /**
  * Compound nodes of the production app. Without a parent a group only frames
- * its members visually; with a parent it can be collapsed into a single node
+ * its members visually. With a parent it can be collapsed into a single node
  * that takes over its members' edges. The groups are from the app, the members
  * are guessed from the names.
  */
@@ -439,7 +439,7 @@ export interface PlantView
     nodes: Array<{ id: string; x: number; y: number; parent?: string | undefined; collapsed: boolean; }>;
     /** Expanded groups: compound nodes, neither obstacles nor edge ends. */
     groups: Array<{ id: string; parent?: string | undefined; collapsible: boolean; }>;
-    /** Edges between visible nodes; an edge into a collapsed group gets its own id. */
+    /** Edges between visible nodes. An edge into a collapsed group gets its own id. */
     edges: Array<{ id: string; source: string; target: string; quantity: number; }>;
 }
 
@@ -494,7 +494,7 @@ export function plantView(
             continue;
         }
         // collapsed: in the middle of its members
-        const members = leaves.filter((id) => ancestorsOf(id).includes(group.id)).map((id) => positions.get(id)!);
+        const members = leaves.filter((id) => ancestorsOf(id).includes(group.id)).flatMap((id) => positions.get(id) ?? []);
         const xs = members.map((p) => p.x);
         const ys = members.map((p) => p.y);
         const x = (Math.min(...xs) + Math.max(...xs)) / 2;
@@ -515,7 +515,7 @@ export function plantView(
     return view;
 }
 
-/** The plant as a routing model, optionally with collapsed groups; edge widths as drawn in the demo. */
+/** The plant as a routing model, optionally with collapsed groups, edge widths as drawn in the demo. */
 export function plantModel(scale: Partial<PlantScale> = {}, collapsed: ReadonlySet<string> = new Set()): GraphModel
 {
     const { grid, nodeWidth, nodeHeight } = { ...DEFAULT_PLANT_SCALE, ...scale };

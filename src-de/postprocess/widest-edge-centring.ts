@@ -2,18 +2,18 @@
  * Setzt die breiteste Kante in die Mitte einer Knotenseite, an der mehr als zwei Kanten
  * hängen, egal ob sie dort beginnen oder enden. libavoid fächert die Kanten entlang der
  * Seite in der Reihenfolge ihrer Richtungen auf, sodass die Mitte an die Kante geht, die
- * geradeaus läuft; dieser Schritt ordnet den Fächer um, sodass die breiteste Kante in der
+ * geradeaus läuft. Dieser Schritt ordnet den Fächer um, sodass die breiteste Kante in der
  * Mitte der Seite ansetzt und die übrigen ihre Reihenfolge um sie herum behalten. Wo das
  * Kreuzungen hinzufügen würde, z. B. eine dünne Kante, die über eine breite geschoben wird,
  * die zu ihr hin abbiegt, kommt die breiteste trotzdem in die Mitte, wobei mehr der übrigen
- * auf einer Seite von ihr liegen, falls das keine hinzufügt; sonst behält die Seite den Fächer
+ * auf einer Seite von ihr liegen, falls das keine hinzufügt. Sonst behält die Seite den Fächer
  * von libavoid. Dasselbe gilt für Überlappungen, z. B. eine dünne Kante zwischen zwei
  * Knoten, die um die breiteste Kante der Seite des einen Knotens gepackt wird und dabei in
  * eine breitere am anderen hineinreicht.
  *
  * libavoid legt die Knicke einer nach oben und einer nach unten abbiegenden Kante oft auf
  * dieselbe Linie, da sie sich nicht berühren. Nach dem Umordnen des Fächers können sie
- * neben dem Knoten ein paar Pixel übereinanderliegen; daher nach diesem Schritt erneut
+ * neben dem Knoten ein paar Pixel übereinanderliegen. Daher nach diesem Schritt erneut
  * Überlappungen trennen.
  *
  * „Ende“ meint unten jedes Ende einer Kante: ihren Anfang an der Quelle oder ihr Ende
@@ -30,7 +30,7 @@ import type { Segment, SegmentEnd } from "./segment";
 const MIN_ENDS: number = 3;
 /**
  * Ein Fächer, der nicht auf die Seite passt, wird in Schritten von 1/SQUEEZE_STEPS seiner
- * Abstände gestaucht, bis hinunter zu {@link MIN_SQUEEZE_STEPS} davon; darunter wird der volle
+ * Abstände gestaucht, bis hinunter zu {@link MIN_SQUEEZE_STEPS} davon. Darunter wird der volle
  * Fächer so wenig wie nötig aus der Mitte verschoben, damit er passt, siehe {@link shiftedFan}.
  */
 const SQUEEZE_STEPS: number = 10;
@@ -53,7 +53,7 @@ interface SideEnd
  * gestaucht oder verschoben, oder wo jeder Platz für die breiteste Kreuzungen oder
  * Überlappungen hinzufügt. Danach Überlappungen trennen, siehe Anfang der Datei.
  *
- * @param geometry die Routen; werden direkt geändert
+ * @param geometry die Routen, werden direkt geändert
  * @param spacing  Abstand zwischen benachbarten Strichen (px)
  */
 export function centreWidestEdges(geometry: RouteGeometry, spacing: number): void
@@ -71,7 +71,8 @@ export function centreWidestEdges(geometry: RouteGeometry, spacing: number): voi
  * Die End-Segmente aller Routen, gruppiert nach der Knotenseite, an der sie enden.
  *
  * @param geometry die Routen
- * @returns `"nodeId side"` -> die Enden auf dieser Seite; Enden, die nicht auf einer Seite quer zu ihrem Segment liegen, bleiben weg
+ * @returns `"nodeId side"` -> die Enden auf dieser Seite. Enden, die nicht auf einer Seite quer zu ihrem Segment liegen,
+ *   bleiben weg
  */
 function endsBySide(geometry: RouteGeometry): Map<string, SideEnd[]>
 {
@@ -109,7 +110,7 @@ function sideOf(segment: Segment, { node, pointIndex }: SegmentEnd): Side
  * wie nötig gestaucht, auf dem Platz des Fächers, der seiner Mitte am nächsten liegt und weder
  * Kreuzungen noch Überlappungen hinzufügt. Gibt es keinen solchen, bleibt die Seite, wie sie war.
  *
- * @param geometry die Routen; werden direkt geändert
+ * @param geometry die Routen, werden direkt geändert
  * @param ends     die Enden auf einer Knotenseite, mindestens {@link MIN_ENDS}
  * @param spacing  Abstand zwischen benachbarten Strichen (px)
  */
@@ -137,7 +138,7 @@ function centreWidest(geometry: RouteGeometry, ends: SideEnd[], spacing: number)
         0,
     );
 
-    // die übrigen behalten ihre Reihenfolge; die breiteste kommt auf den mittleren Platz, auf der Seite, von der sie kam
+    // die übrigen behalten ihre Reihenfolge. Die breiteste kommt auf den mittleren Platz, auf der Seite, von der sie kam
     const originalSlot: number = fan.indexOf(widest);
     const middleSlot: number = originalSlot < (fan.length - 1) / 2 ?
         Math.floor((fan.length - 1) / 2) :
@@ -225,11 +226,11 @@ function shiftedFan(
 /**
  * Der gepackte Fächer, aber Segmente, die schon weiter außen liegen als ihre gepackte
  * Position, bleiben dort, und ebenso die dahinter. Ein Segment zwischen zwei Knoten liegt
- * an einer Seite von jedem; um die breiteste Kante dieser Seite gepackt, kann es in eine
+ * an einer Seite von jedem. Um die breiteste Kante dieser Seite gepackt, kann es in eine
  * breitere am anderen Knoten hineinreichen, wo es schon gepackt ist.
  *
  * @param order  die Segmente in ihrer neuen Reihenfolge entlang der Seite
- * @param slot   der Index der breitesten in `order`; sie behält ihre gepackte Position
+ * @param slot   der Index der breitesten in `order`. Sie behält ihre gepackte Position
  * @param packed die gepackte Position jedes Segments, siehe {@link fittingFan} und {@link shiftedFan}
  * @returns eine Position für jedes Segment von `order`, nie näher an der Mitte als gepackt
  */
@@ -275,7 +276,7 @@ function fits(geometry: RouteGeometry, order: readonly Segment[], positions: rea
  * @param centre   die Mitte der Seite auf der Achse der Segmente
  * @param spacing  Abstand zwischen benachbarten Strichen (px)
  * @returns eine Position für jedes Segment von `order`: der volle Fächer, wenn er passt, sonst
- *   so wenig wie möglich gestaucht; undefined, wenn selbst der am stärksten gestauchte nicht passt
+ *   so wenig wie möglich gestaucht, oder undefined, wenn selbst der am stärksten gestauchte nicht passt
  */
 function fittingFan(
     geometry: RouteGeometry,
@@ -302,7 +303,7 @@ function fittingFan(
  *
  * @param geometry die Routen
  * @param segments die Segmente, für die gezählt wird
- * @returns die Zahl der Kreuzungen; eine Kreuzung zwischen zwei von `segments` zählt doppelt
+ * @returns die Zahl der Kreuzungen. Eine Kreuzung zwischen zwei von `segments` zählt doppelt
  */
 function crossingsOf(geometry: RouteGeometry, segments: ReadonlySet<Segment>): number
 {

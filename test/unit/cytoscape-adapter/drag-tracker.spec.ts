@@ -1,6 +1,6 @@
 import type { Core, EventObject, NodeSingular } from "cytoscape";
 import { DragTracker } from "../../../src/cytoscape-adapter/drag-tracker";
-import { createCy, setGrabbed } from "../../helpers";
+import { createCy, setGrabbed } from "../../test-helpers.spec";
 
 describe("DragTracker", () =>
 {

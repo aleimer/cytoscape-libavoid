@@ -1,0 +1,14 @@
+{
+  "a32366535c": [
+    "segmentStyleFor() gegen den eigenen Renderer von Cytoscape: Die Node-Tests prüfen es",
+    "nur gegen pointsDrawnBy(), das dieselbe Formel umkehrt."
+  ],
+  "cf1ff346a7": [
+    "Gibt jeder Kante den Style ihrer Route und gibt zurück, wo Cytoscape sie zeichnet.",
+    "",
+    "@param nodes   Knoten-ID -> Position",
+    "@param routes  Kanten-ID -> [Quell-ID, Ziel-ID, Route]",
+    "@returns Kanten-ID -> die gezeichneten Punkte, vom Quell- zum Zielende"
+  ],
+  "0b90efeece": "Cytoscape bündelt Kanten zwischen denselben Knoten und berechnet sie in einer Richtung"
+}

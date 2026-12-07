@@ -20,7 +20,7 @@
     "allowUnreachableCode": false,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    // as in Angular / Vite templates; needed for libavoid-js's typings with TypeScript < 5.2 (src/README.md)
+    // as in Angular / Vite templates; needed for libavoid-js's typings with TypeScript < 5.2 (the plugin's README.md)
     "skipLibCheck": true,
     "noEmit": true
   },

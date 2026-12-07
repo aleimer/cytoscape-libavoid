@@ -11,7 +11,7 @@
   "a77afd70b2": "y der Mitte.",
   "6f8abc65f7": "Ganze Breite, von der linken bis zur rechten Seite.",
   "f46d0d6807": "Ganze Höhe, von der oberen bis zur unteren Seite.",
-  "77eb8308f2": "Eine Seite eines Rechtecks; `top` ist die mit dem kleineren y.",
+  "736cdcf58d": "Eine Seite eines Rechtecks. `top` ist die mit dem kleineren y.",
   "2a229b90d2": "Alle vier Seiten, im Uhrzeigersinn ab oben.",
   "49542c0e10": [
     "Ob ein Wert von außen, z. B. aus der Option `edgeSides`, eine {@link Side} ist.",
@@ -33,22 +33,22 @@
     "@param axis x für die halbe Breite, y für die halbe Höhe",
     "@returns der Abstand von der Mitte zu den Seiten auf dieser Achse"
   ],
-  "d0feea8d6b": [
+  "6a4022e453": [
     "Von wo bis wo ein Rechteck auf einer Achse reicht.",
     "",
     "@param rect   das Rechteck",
     "@param axis   die Achse, auf der gemessen wird",
-    "@param margin wird auf beiden Seiten ergänzt; negative Werte verkleinern die Ausdehnung",
+    "@param margin wird auf beiden Seiten ergänzt, negative Werte verkleinern die Ausdehnung",
     "@returns die kleinste und die größte Koordinate auf `axis`"
   ],
-  "ac2220fdfa": [
+  "ed96bdca7c": [
     "Die Seite eines Rechtecks, die einem Punkt am meisten zugewandt ist. Abstände zählen in",
     "halben Größen, sodass ein breites Rechteck seine obere oder untere Seite nimmt, außer",
     "der Punkt liegt deutlich daneben.",
     "",
     "@param rect    das Rechteck",
     "@param towards der Punkt, dem die Seite zugewandt sein soll",
-    "@param allowed die Seiten, aus denen gewählt wird; bei Gleichstand gewinnt die zuerst genannte",
+    "@param allowed die Seiten, aus denen gewählt wird. Bei Gleichstand gewinnt die zuerst genannte",
     "@returns eine von `allowed`"
   ],
   "b78bdf266e": [

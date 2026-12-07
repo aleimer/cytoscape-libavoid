@@ -1,6 +1,6 @@
-// The small material flow of the demo: stores -> processes -> sinks, in t/day;
-// every station passes on what it receives. QS is an obstacle only. Used by
-// demo/main.ts and `npm run quality`.
+// The small material flow of the demo: stores -> processes -> sinks, in t/day.
+// Every station passes on what it receives. QS is an obstacle only. Used by
+// main.ts and `npm run quality`.
 
 import type { GraphModel } from "../src";
 import { flowWidth } from "./flow-width";
@@ -34,7 +34,7 @@ export const SMALL_FLOWS: ReadonlyArray<[source: string, target: string, quantit
     ["montage", "lack", 40],
 ];
 
-/** The largest flow and the stroke width it gets (px); the gaps between the nodes are wide. */
+/** The largest flow and the stroke width it gets (px). The gaps between the nodes are wide. */
 export const SMALL_MAX_QUANTITY = Math.max(...SMALL_FLOWS.map(([, , quantity]) => quantity));
 export const SMALL_MAX_WIDTH = 18;
 

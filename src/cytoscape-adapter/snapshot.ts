@@ -44,7 +44,7 @@ export function takeSnapshot(cy: Core, options: ModelOptions, draft: boolean): S
 /**
  * Reads the graph to route: the visible obstacle nodes and the visible edges
  * between two visible nodes. An edge end that is no obstacle, e.g. a compound
- * node, is added as an endpoint-only node; edges between a compound node and a
+ * node, is added as an endpoint-only node. Edges between a compound node and a
  * node inside it are left out.
  *
  * @param cy            the graph
@@ -64,7 +64,7 @@ export function readModel(cy: Core, options: ModelOptions, nodePositions: Map<st
         .flatMap((edge: EdgeSingular) => [edge.source(), edge.target()])
         .filter((node: NodeSingular) => !obstacleIds.has(node.id()));
 
-    // the model node of a Cytoscape node; also records its position
+    // the model node of a Cytoscape node, also records its position
     const toNode: (node: NodeSingular, obstacle: boolean) => GraphNode = (node: NodeSingular, obstacle: boolean): GraphNode =>
     {
         const { x, y }: Position = node.position();
@@ -141,7 +141,7 @@ function graphEdgeOf(edge: EdgeSingular, options: ModelOptions): GraphEdge
  * Cleans one end of an `edgeSides` result.
  *
  * @param sides one side, a list, or nothing
- * @returns the valid, distinct sides; undefined if that allows all four (or names none)
+ * @returns the valid, distinct sides, undefined if that allows all four (or names none)
  */
 function restrictedSides(sides: Side | readonly Side[] | undefined): Side[] | undefined
 {

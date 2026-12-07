@@ -1,6 +1,6 @@
 # cytoscape-libavoid – Lizenzrechtliche Hinweise
 
-Stand: 04.12.2026 · gilt für cytoscape-libavoid 1.0.1 (TypeScript-Quellen in `src/`) mit libavoid-js 0.5.0
+Stand: 07.12.2026 · gilt für cytoscape-libavoid 2.0.0 (TypeScript-Quellen in `src/`) mit libavoid-js 0.5.0
 
 > **Keine Rechtsberatung.** Dieses Dokument fasst die Lizenzlage aus
 > technischer Sicht zusammen und zeigt, was im Projekt zu beachten ist. Vor
@@ -230,7 +230,7 @@ Zu beachten:
 
 - [x] Lizenz für den eigenen Plugin-Code festgelegt: MIT, `package.json` und `LICENSE` angepasst (5.2)
 - [ ] `licenses/LGPL-2.1.txt` und `THIRD-PARTY-NOTICES.md` werden mit der Anwendung mitgeliefert
-- [ ] Lizenzhinweis aus `libavoid.ts` bleibt im Produktions-Build der Anwendung erhalten (6.3)
+- [ ] Bei Angular: `3rdpartylicenses.txt` aus dem Produktions-Build wird mit veröffentlicht (6.3)
 - [ ] Quellarchiv von libavoid-js (exakter Stand) und Adaptagrams-Fork bereitgestellt (5.3)
 - [ ] Sichtbarer Hinweis in der Anwendung („Open-Source-Lizenzen") (5.4)
 - [ ] Eigene EULA / AGB verbieten keine Änderungen für den Eigengebrauch und kein Reverse Engineering zur Fehlersuche (Abschnitt 3)

@@ -2,29 +2,29 @@
   "280691fecf": "Wo `cy.libavoid()` die Instanz ablegt, in `cy.scratch()`.",
   "c49a1c87c3": "Wird nach jedem Lauf auf `cy` ausgelöst, mit einer {@link RoutedEventInfo}.",
   "387a8e6c6e": "Wird mit dem Fehler auf `cy` ausgelöst, wenn ein Lauf fehlschlägt, auf den niemand wartet.",
-  "778ac4e692": "Routet die Kanten einer Cytoscape-Instanz; erzeugt von `cy.libavoid(options)`.",
+  "46f19d55aa": "Routet die Kanten einer Cytoscape-Instanz. Erzeugt von `cy.libavoid(options)`.",
   "9174801805": "Der Graph, dessen Kanten geroutet werden.",
   "56612cb0d5": "Erfüllt sich, sobald libavoid geladen und der erste Routing-Lauf fertig ist.",
   "003e5b20c5": "Siehe {@link LibavoidRouting.options}.",
   "37e56a2f1a": "Zeichnet die Routen auf die Kanten.",
   "d2ce112a98": "Entscheidet, wann eine Änderung geroutet wird.",
   "ba7f999051": "Weiß, ob gerade ein Knoten gezogen wird.",
-  "e4ffbf8bb4": [
-    "starting: Der erste Lauf ist noch nicht fertig; niemand hört auf Änderungen.",
+  "edb8072249": [
+    "starting: Der erste Lauf ist noch nicht fertig, niemand hört auf Änderungen.",
     "running: hört zu (mit `live`) und routet Änderungen.",
-    "destroyed: keine Läufe mehr; Antworten, die noch unterwegs sind, werden verworfen."
+    "destroyed: keine Läufe mehr, Antworten, die noch unterwegs sind, werden verworfen."
   ],
   "fc4af37de5": "Siehe {@link LibavoidRouting.routes}.",
-  "667d941fb9": "Der aktuelle Lauf; es gibt immer nur einen. Erfüllt sich (wird nie abgelehnt), sobald er fertig ist.",
+  "80a7017e40": "Der aktuelle Lauf, immer nur einer. Erfüllt sich (wird nie abgelehnt), sobald er fertig ist.",
   "c92fb736ff": "Während eines Laufs hat sich etwas geändert: danach erneut routen.",
-  "598f03923e": [
-    "Der letzte Lauf: sein Modell serialisiert, um Läufe zu überspringen, wenn sich nichts",
-    "bewegt hat; ob er ein Entwurf während eines Ziehens war, damit beim Loslassen noch einmal",
-    "vollständig geroutet wird; und wann er endete und wie lange er einen Thread belegt hat,",
+  "f1ee0ded64": [
+    "Der letzte Lauf. Sein Modell serialisiert, um Läufe zu überspringen, wenn sich nichts",
+    "bewegt hat. Ob er ein Entwurf während eines Ziehens war, damit beim Loslassen noch einmal",
+    "vollständig geroutet wird. Wann er endete und wie lange er einen Thread belegt hat,",
     "für die Pause zwischen Läufen beim Ziehen."
   ],
   "f355a35704": "Die Cytoscape-Listener, die {@link LibavoidRouting.startListening} hinzugefügt hat, um sie wieder zu entfernen.",
-  "c61d64726e": "Die verwendeten Optionen (eingefroren); ändern mit {@link LibavoidRouting.setOptions}.",
+  "73511b69cb": "Die verwendeten Optionen (eingefroren). Ändern mit {@link LibavoidRouting.setOptions}.",
   "196e4bdb2b": "Kanten-ID -> Routenpunkte des letzten Laufs.",
   "04504082c2": [
     "Die Route einer Kante.",
@@ -37,10 +37,10 @@
     "",
     "@returns das Modell, bei jedem Aufruf neu aus dem Graphen gelesen"
   ],
-  "116a2a3d89": [
+  "bff48c1a75": [
     "Routet alle Kanten neu, sobald der aktuelle Lauf fertig ist.",
     "",
-    "@returns die neuen Routen; wird abgelehnt, wenn das Routing fehlschlägt"
+    "@returns die neuen Routen. Wird abgelehnt, wenn das Routing fehlschlägt"
   ],
   "2a68b30a39": [
     "Fasst viele Change-Events zu einem Neu-Routen pro Animation-Frame zusammen und",
@@ -64,22 +64,22 @@
     "Der Lauf, den der Scheduler anfordert. Wartet beim Ziehen ohne `rerouteOnDrag`",
     "sowie auf den aktuellen Lauf und wird übersprungen, wenn sich die Eingabe nicht geändert hat."
   ],
-  "b3922714a8": "hier geprüft, nicht pro Event: ein Ziehen löst auch Style-Events aus (Compound-Eltern); 'free' routet neu",
+  "5d3eb93dfd": "hier geprüft, nicht pro Event: ein Ziehen löst auch Style-Events aus (Compound-Eltern), und 'free' routet neu",
   "44ec9c668f": "der Snapshot wird genommen, sobald der aktuelle Lauf fertig ist",
-  "53c792e7f1": "z. B. ein Knoten, der dorthin zurückgezogen wurde, wo er geroutet wurde",
-  "af66c39ba3": [
+  "53c792e7f1": "z. B. ein an die geroutete Stelle zurückgezogener Knoten",
+  "694ba84b89": [
     "Die aktuelle Routing-Eingabe.",
     "",
-    "@returns der Snapshot; beim Ziehen ein Entwurf, siehe {@link LibavoidRouting.routingOptionsFor}"
+    "@returns der Snapshot, beim Ziehen ein Entwurf, siehe {@link LibavoidRouting.routingOptionsFor}"
   ],
-  "7d46551061": [
+  "db44bd7533": [
     "Routet einen Snapshot und wendet die Routen an. Änderungen in der Zwischenzeit werden danach geroutet.",
     "",
     "@param snapshot die Routing-Eingabe",
-    "@returns erfüllt sich, sobald die Routen angewendet sind; wird abgelehnt, wenn das Routing fehlschlägt"
+    "@returns erfüllt sich, sobald die Routen angewendet sind. Wird abgelehnt, wenn das Routing fehlschlägt"
   ],
   "27df3ee980": "auch bei einem Fehler: dieselbe Eingabe wird nicht bei jedem folgenden Event neu versucht",
-  "d5f25335dc": "erfüllt sich in jedem Fall; einen Fehler meldet der Aufrufer von run(), der `run` bekommt",
+  "dba68f9d99": "erfüllt sich in jedem Fall. Einen Fehler meldet der Aufrufer von run(), der `run` bekommt",
   "041831b62d": [
     "Stylt die Kanten, merkt sich die Routen und das Timing des Laufs und löst `avoidrouted` aus.",
     "",
@@ -100,10 +100,10 @@
     "",
     "@param error warum der Lauf fehlgeschlagen ist"
   ],
-  "2118dcf446": [
+  "8e5a45079b": [
     "Wie lange beim Ziehen bis zum nächsten Neu-Routen gewartet wird, siehe `dragRouteInterval`.",
     "",
-    "@returns die Wartezeit (ms); <= 0 = kein Warten"
+    "@returns die Wartezeit (ms), <= 0 = kein Warten"
   ],
   "e52906f4af": "Hört auf jede Änderung, die eine Route verschieben kann, und auf Greifen / Loslassen für die Zieh-Optionen.",
   "5354bff5fc": "die Knotengröße kann von Klassen / Styles abhängen",
@@ -136,20 +136,26 @@
     "@param options die zu ändernden Optionen, siehe {@link LibavoidOptions}",
     "@throws {Error} bei ungültigen Optionen"
   ],
-  "7aa2964973": [
+  "2601107a13": [
     "Ändert Optionen und routet neu. Routing-Fehler kommen als `avoiderror`-Events an.",
     "`wasmUrl` und `libavoid` zählen nur beim Erzeugen.",
     "",
-    "@param options die zu ändernden Optionen; die übrigen behalten ihren aktuellen Wert",
+    "@param options die zu ändernden Optionen, die übrigen behalten ihren aktuellen Wert",
     "@returns diese Instanz, zum Verketten",
     "@throws {Error} bei ungültigen Optionen"
   ],
   "572ed6aae3": "Beendet das Routing und stellt die eigenen Styles der Kanten wieder her.",
-  "a51c4214f6": [
+  "9e4ed29d14": [
     "Routet einmal (lädt zuerst libavoid) und hört dann auf Änderungen.",
     "",
-    "@returns erfüllt sich, sobald der erste Lauf fertig ist; wird abgelehnt, wenn er fehlschlägt, außer die Instanz wurde inzwischen beendet"
+    "@returns erfüllt sich, sobald der erste Lauf fertig ist. Wird abgelehnt, wenn er fehlschlägt, außer die Instanz wurde inzwischen beendet"
   ],
   "2e947da5d5": "Änderungen während des ersten Laufs, z. B. während libavoid lud, wurden nicht gehört",
-  "36b3da0fa1": "die Zeit, die der Lauf einen Thread belegt hat; Warten (auf libavoid oder anderen Code) zählt nicht"
+  "411a0df5d7": "die Zeit, die der Lauf einen Thread belegt hat. Warten (auf libavoid oder anderen Code) zählt nicht",
+  "da1929b38c": [
+    "Nach einem fehlgeschlagenen Lauf: Die beim Ziehen ausgeblendeten Kanten blieben sonst",
+    "unsichtbar, bis ein späterer Lauf gelingt. Ihre Routen sind veraltet, deshalb bekommen",
+    "sie ihr Aussehen aus dem Stylesheet zurück, und {@link LibavoidRouting.getRoute} liefert",
+    "sie nicht mehr. Die übrigen Kanten behalten ihre Routen."
+  ]
 }

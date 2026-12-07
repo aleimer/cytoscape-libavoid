@@ -4,12 +4,12 @@
  *
  *   cytoscape-adapter/   the only folder that knows Cytoscape: LibavoidRouting,
  *                        options, edge styles, scheduling
- *   routing/             EdgeRouter: graph model -> routes; LocalRouter and the
+ *   routing/             EdgeRouter: graph model -> routes, LocalRouter and the
  *                        RoutingBackend interface it implements
  *   postprocess/         separating overlapping edges, detours, route quality
  *   libavoid/            loading libavoid-js and wrapping its API
  *   shared/              geometry, the plain graph model, messages and option
- *                        checks; used by all folders, imports nothing else
+ *                        checks. Used by all folders, imports nothing else
  *
  * Each folder only imports from the ones below it.
  */
@@ -20,7 +20,7 @@ import { LibavoidRouting, SCRATCH_KEY } from "./cytoscape-adapter/libavoid-routi
 import type { LibavoidOptions } from "./cytoscape-adapter/options";
 
 // the plugin
-export { LibavoidRouting } from "./cytoscape-adapter/libavoid-routing";
+export type { LibavoidRouting } from "./cytoscape-adapter/libavoid-routing";
 export { DEFAULT_OPTIONS } from "./cytoscape-adapter/options";
 export type { EdgeSides, LibavoidOptions, RoutedEventInfo } from "./cytoscape-adapter/options";
 // routing without Cytoscape
@@ -31,7 +31,6 @@ export type { RouteQuality } from "./postprocess/route-quality";
 export { EdgeRouter } from "./routing/edge-router";
 export { DEFAULT_ROUTING_OPTIONS } from "./routing/options";
 export type { PluginRoutingOptions, RawLibavoidOptions, RoutingOptions } from "./routing/options";
-export type { RouteResult, RoutingBackend } from "./routing/routing-backend";
 export type { Point, Side } from "./shared/geometry";
 export type { GraphEdge, GraphModel, GraphNode } from "./shared/graph";
 

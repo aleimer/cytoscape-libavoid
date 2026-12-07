@@ -8,6 +8,23 @@ import type { Core, EventObject, NodeSingular } from "cytoscape";
 /** The grabbed nodes, kept up to date from `grab`, `free` and `remove` events. */
 export class DragTracker
 {
+    /** The nodes grabbed now, as far as the events tell. */
+    private readonly grabbed: Set<NodeSingular> = new Set<NodeSingular>();
+
+    /** True while a node is grabbed. Re-checks the tracked nodes, so a missed `free` does not stick. */
+    get dragging(): boolean
+    {
+        for (const node of this.grabbed)
+        {
+            if (!node.removed() && node.grabbed())
+            {
+                return true;
+            }
+            this.grabbed.delete(node);
+        }
+        return false;
+    }
+
     /**
      * Listener for `grab`.
      *
@@ -27,23 +44,6 @@ export class DragTracker
     {
         this.grabbed.delete(event.target as NodeSingular);
     };
-
-    /** The nodes grabbed now, as far as the events tell. */
-    private readonly grabbed: Set<NodeSingular> = new Set<NodeSingular>();
-
-    /** True while a node is grabbed. Re-checks the tracked nodes, so a missed `free` does not stick. */
-    get dragging(): boolean
-    {
-        for (const node of this.grabbed)
-        {
-            if (!node.removed() && node.grabbed())
-            {
-                return true;
-            }
-            this.grabbed.delete(node);
-        }
-        return false;
-    }
 
     /**
      * Starts with the nodes grabbed now, e.g. when listening starts during a drag.

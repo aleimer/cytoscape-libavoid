@@ -12,16 +12,16 @@ export interface PluginRoutingOptions
 {
     /** Gap between neighbouring parallel edges (px). @default 2 */
     edgeSpacing: number;
-    /** Distance edges keep from the nodes they pass (px); libavoid's parameter of the same name. @default 12 */
+    /** Distance edges keep from the nodes they pass (px), libavoid's parameter of the same name. @default 12 */
     shapeBufferDistance: number;
     /**
-     * Distance between parallel segments (px); libavoid's parameter of the same name.
+     * Distance between parallel segments (px), libavoid's parameter of the same name.
      * `'auto'` = widest edge + `edgeSpacing`, at least 4.
      * @default 'auto'
      */
     idealNudgingDistance: number | "auto";
     /**
-     * Spread apart edge ends that share a pin in the centre of a node side; libavoid's
+     * Spread apart edge ends that share a pin in the centre of a node side, libavoid's
      * option `nudgeOrthogonalSegmentsConnectedToShapes`.
      * @default true
      */
@@ -29,7 +29,7 @@ export interface PluginRoutingOptions
     /**
      * Spread apart parallel segments that libavoid leaves on top of each other, e.g.
      * where many edges share a narrow gap between nodes or end at the same pin
-     * (see `separateOverlaps()` in postprocess/overlap-separator.ts).
+     * (see `separateOverlaps()` in overlap-separator.ts).
      * @default true
      */
     separateOverlaps: boolean;
@@ -53,9 +53,9 @@ export interface RawLibavoidOptions
      * libavoid RoutingParameters (numbers), e.g. `{ crossingPenalty: 200 }`. A name
      * left out keeps libavoid's default, except the two the plugin sets itself.
      *
-     * - `segmentPenalty`: cost of every segment after the first; fewer bends.
+     * - `segmentPenalty`: cost of every segment after the first. Higher: fewer bends.
      * - `anglePenalty`: cost of bends that are not right angles (not used for orthogonal routes).
-     * - `crossingPenalty`: cost of crossing another edge; fewer crossings, longer routes.
+     * - `crossingPenalty`: cost of crossing another edge. Higher: fewer crossings, longer routes.
      * - `clusterCrossingPenalty`: cost of crossing a cluster boundary (the plugin uses no clusters).
      * - `fixedSharedPathPenalty`: cost of sharing a path with an edge whose route is fixed.
      * - `portDirectionPenalty`: cost of leaving a pin in a direction other than the one it faces.
@@ -71,13 +71,13 @@ export interface RawLibavoidOptions
      * A name left out keeps libavoid's default, except the two the plugin sets itself.
      *
      * - `nudgeOrthogonalSegmentsConnectedToShapes`: set by the plugin from `nudgeConnectedSegments`.
-     * - `improveHyperedgeRoutesMovingJunctions`: hyperedges only (not used by the plugin); libavoid: on.
-     * - `penaliseOrthogonalSharedPathsAtConnEnds`: avoid shared paths next to edge ends; libavoid: off.
-     * - `nudgeOrthogonalTouchingColinearSegments`: also spread apart segments that only touch end to end; libavoid: off.
-     * - `performUnifyingNudgingPreprocessingStep`: set **off** by the plugin; on in libavoid, but it
+     * - `improveHyperedgeRoutesMovingJunctions`: hyperedges only (not used by the plugin), libavoid: on.
+     * - `penaliseOrthogonalSharedPathsAtConnEnds`: avoid shared paths next to edge ends (libavoid: off).
+     * - `nudgeOrthogonalTouchingColinearSegments`: also spread apart segments that only touch end to end (libavoid: off).
+     * - `performUnifyingNudgingPreprocessingStep`: set **off** by the plugin (on in libavoid), as it
      *   takes ~98 % of the routing time for slightly fewer bends.
-     * - `improveHyperedgeRoutesMovingAddingAndDeletingJunctions`: hyperedges only; libavoid: off.
-     * - `nudgeSharedPathsWithCommonEndPoint`: spread apart edges that share a path and an end; libavoid: on.
+     * - `improveHyperedgeRoutesMovingAddingAndDeletingJunctions`: hyperedges only (libavoid: off).
+     * - `nudgeSharedPathsWithCommonEndPoint`: spread apart edges that share a path and an end (libavoid: on).
      *
      * @default {}
      */

@@ -6,7 +6,7 @@
 
 export type { Avoid, ConnEndLike, ConnRef, Router, RoutingOptionValue, RoutingParameterValue, ShapeRef } from "libavoid-js";
 
-/** A libavoid RoutingParameter name; keep in step with {@link ROUTING_PARAMETER_NAMES}. */
+/** A libavoid RoutingParameter name. Keep in step with {@link ROUTING_PARAMETER_NAMES}. */
 export type RoutingParameterName =
     | "segmentPenalty"
     | "anglePenalty"
@@ -31,7 +31,7 @@ export const ROUTING_PARAMETER_NAMES: readonly RoutingParameterName[] = [
     "reverseDirectionPenalty",
 ];
 
-/** A libavoid RoutingOption name; keep in step with {@link ROUTING_OPTION_NAMES}. */
+/** A libavoid RoutingOption name. Keep in step with {@link ROUTING_OPTION_NAMES}. */
 export type RoutingOptionName =
     | "nudgeOrthogonalSegmentsConnectedToShapes"
     | "improveHyperedgeRoutesMovingJunctions"

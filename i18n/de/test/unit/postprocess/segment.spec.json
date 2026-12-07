@@ -1,0 +1,7 @@
+{
+  "74718b7e67": "Eine Route als neues Array von Punkten, aus x/y-Paaren.",
+  "2c89d7ece2": "a bei (0, 0) und b bei (200, 100), beide 40 x 40",
+  "dc48568802": "a -> rechts -> runter -> rechts -> b, beginnt und endet auf den Rändern der Knoten.",
+  "b1b40f3ec5": "beginnt in der Mitte von a statt an seinem Rand",
+  "a94afae1d2": "halbe Seite - halber Strich - Abstand"
+}

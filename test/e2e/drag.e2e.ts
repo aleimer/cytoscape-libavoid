@@ -1,6 +1,6 @@
 // Drags a node of the demo in a real browser, with the real mouse events and
 // their real order, which the headless tests only simulate. Run with
-// `npm run test:e2e` (builds the demo first). Uses the installed Chrome;
+// `npm run test:e2e` (builds the demo first). Uses the installed Chrome.
 // CHROME_PATH selects another Chromium-based browser.
 import type { Core } from "cytoscape";
 import assert from "node:assert/strict";
@@ -10,12 +10,13 @@ import { after, before, test } from "node:test";
 import { chromium } from "playwright-core";
 import type { Browser, Page } from "playwright-core";
 import type { LibavoidOptions, LibavoidRouting } from "../../src";
+import { must } from "../test-helpers.spec";
 
 declare global
 {
     interface Window
     {
-        /** Set by demo/main.ts. */
+        /** Set by the demo's main.ts. */
         demo: { cy: Core; routing: LibavoidRouting; };
         /** Counts `avoidrouted` events, see countRoutes(). */
         routed: number;
@@ -32,7 +33,10 @@ before(async () =>
     server = spawn(process.execPath, ["scripts/serve.ts"], { env: { ...process.env, PORT: String(PORT) } });
     await new Promise<void>((resolve, reject) =>
     {
-        server.stdout!.on("data", (chunk: Buffer) => chunk.toString().includes("demo:") && resolve());
+        must(server.stdout, "the demo server's stdout").on(
+            "data",
+            (chunk: Buffer) => chunk.toString().includes("demo:") && resolve(),
+        );
         server.once("exit", (code) => reject(new Error(`demo server exited with ${code}`)));
     });
     const executablePath = process.env["CHROME_PATH"];
@@ -83,7 +87,11 @@ function nodeOnPage(id: string): Promise<{ x: number; y: number; }>
     return page.evaluate((nodeId) =>
     {
         const { x, y } = window.demo.cy.$id(nodeId).renderedPosition();
-        const container = window.demo.cy.container()!.getBoundingClientRect();
+        const container = window.demo.cy.container()?.getBoundingClientRect();
+        if (!container)
+        {
+            throw new Error("the demo graph has no container");
+        }
         return { x: container.left + x, y: container.top + y };
     }, id);
 }

@@ -3,7 +3,7 @@ import { before, test } from "node:test";
 import { EdgeRouter, loadLibavoid } from "../src";
 import type { Avoid, GraphEdge, GraphModel, GraphNode, Point, RoutingOptions } from "../src";
 import { simplify } from "../src/postprocess/simplify";
-import { box, segmentHitsRect } from "./helpers";
+import { box, segmentHitsRect } from "./test-helpers.spec";
 
 let avoid: Avoid;
 before(async () =>

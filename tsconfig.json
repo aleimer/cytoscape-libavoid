@@ -1,7 +1,7 @@
 {
   // Type-checks everything (`npm run typecheck`) with the settings of a typical
   // app that copies src/: bundler resolution, extensionless imports.
-  // Node runs the tests and scripts via type stripping plus scripts/ts-resolve.ts.
+  // Node runs the tests and scripts via type stripping plus ts-resolve.ts.
   "compilerOptions": {
     "target": "es2022",
     "module": "preserve",

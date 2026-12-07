@@ -2,7 +2,7 @@
 
 import type { Point } from "../shared/geometry";
 
-/** libavoid returns float noise such as 12.000000001; coordinates are rounded to 1/1000 px. */
+/** libavoid returns float noise such as 12.000000001, so coordinates are rounded to 1/1000 px. */
 const COORDINATE_PRECISION: number = 1000;
 /** A point this close to the line through its neighbours lies on it. */
 const COLLINEAR_TOLERANCE: number = 1e-6;

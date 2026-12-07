@@ -1,6 +1,6 @@
 /**
  * Routing-Logik: macht aus einem einfachen Graphmodell orthogonale Routen. Weiß nichts
- * über Cytoscape, kann also in Node getestet und mit anderen Renderern wiederverwendet werden.
+ * über Cytoscape, kann also ohne Cytoscape getestet und wiederverwendet werden.
  */
 
 import type { Avoid, ConnEndLike, ConnRef, ShapeRef } from "../libavoid/api";
@@ -22,7 +22,7 @@ import type { RoutingOptions } from "./options";
 
 /**
  * Pins sitzen in der Mitte der Seiten eines Knotens. Die Pin-Klasse eines Kantenendes ist
- * die Summe der Bits der Seiten, die es nutzen darf (15 = alle vier); jedes Hindernis
+ * die Summe der Bits der Seiten, die es nutzen darf (15 = alle vier). Jedes Hindernis
  * bekommt die Pins jeder Klasse, die seine Kanten nutzen, und libavoid wählt einen der
  * Pins der Klasse.
  */
@@ -31,7 +31,7 @@ const SIDE_BIT: Record<Side, number> = { top: 1, right: 2, bottom: 4, left: 8 };
 const MIN_NUDGING_DISTANCE: number = 4;
 /**
  * Anteil der Kanten, die einen Umweg bekommen dürfen, die mit der längsten Durchfahrt
- * zuerst. 30 % funktionierten auf den Bench-Graphen am besten; mehr Checkpoints machen den
+ * zuerst. 30 % funktionierten auf den Bench-Graphen am besten. Mehr Checkpoints machen den
  * zweiten libavoid-Lauf langsamer, ohne die Überlappungen deutlich weiter zu verringern.
  */
 const MAX_DETOUR_SHARE: number = 0.3;
@@ -56,7 +56,7 @@ export class EdgeRouter
 
     /**
      * @param avoid   initialisierte libavoid-Instanz, siehe `loadLibavoid()`
-     * @param options die zu ändernden Optionen; die übrigen behalten ihre Vorgaben
+     * @param options die zu ändernden Optionen, die übrigen behalten ihre Vorgaben
      * @throws {Error} bei ungültigen Optionen, siehe {@link resolveRoutingOptions}
      */
     constructor(avoid: Avoid, options: Partial<RoutingOptions> = {})
@@ -76,7 +76,7 @@ export class EdgeRouter
      * die Reihenfolge, in der die Nachbearbeitungsschritte Knotenseiten besuchen, hängen von der
      * Eingabereihenfolge ab, die die Routen nicht ändern soll.
      *
-     * @param model der zu routende Graph; er wird nicht geändert
+     * @param model der zu routende Graph, unverändert
      * @returns Kanten-ID -> Routenpunkte, vom Quell- zum Zielende
      */
     route(model: GraphModel): Map<string, Point[]>
@@ -106,7 +106,7 @@ export class EdgeRouter
      * Checkpoints für die Kanten, die nicht in dichte Lücken passen, siehe {@link findDetours}.
      *
      * @param geometry die Routen des ersten Laufs, bevor sie getrennt werden
-     * @returns Kanten-ID -> Checkpoint; höchstens {@link MAX_DETOUR_SHARE} der Kanten
+     * @returns Kanten-ID -> Checkpoint, höchstens {@link MAX_DETOUR_SHARE} der Kanten
      */
     private detourCheckpoints(geometry: RouteGeometry): Map<string, Point>
     {
@@ -131,7 +131,7 @@ export class EdgeRouter
     /**
      * Ein libavoid-Lauf, danach ist sein ganzer WebAssembly-Speicher freigegeben.
      *
-     * @param model       der Graph; seine Kanten müssen routbar sein, siehe {@link routableEdges}
+     * @param model       der Graph. Seine Kanten müssen routbar sein, siehe {@link routableEdges}
      * @param checkpoints Kanten-ID -> ein Punkt, durch den die Kante laufen muss
      * @returns Kanten-ID -> vereinfachte Routenpunkte
      */
@@ -166,7 +166,7 @@ export class EdgeRouter
     }
 
     /**
-     * Setzt die Parameter von libavoid aus den Optionen; die rohen `routingParameters` /
+     * Setzt die Parameter von libavoid aus den Optionen. Die rohen `routingParameters` /
      * `routingOptions` werden zuletzt gesetzt und gewinnen daher.
      *
      * @param session der zu konfigurierende Lauf
@@ -184,7 +184,7 @@ export class EdgeRouter
         session.setParameter("idealNudgingDistance", nudgingDistance);
         session.setOption("nudgeOrthogonalSegmentsConnectedToShapes", options.nudgeConnectedSegments);
         /**
-         * in libavoid standardmäßig an; braucht ~98 % der Routing-Zeit (64 Knoten /
+         * in libavoid standardmäßig an. Braucht ~98 % der Routing-Zeit (64 Knoten /
          * 112 Kanten: 3,4 s statt 50 ms) für etwas weniger Knicke
          */
         session.setOption("performUnifyingNudgingPreprocessingStep", false);
@@ -210,13 +210,13 @@ export class EdgeRouter
      * Fügt für jedes Hindernis ein Shape hinzu, mit Pins für die Pin-Klassen, die seine Kanten nutzen.
      *
      * @param session der Lauf, dem sie hinzugefügt werden
-     * @param model   der Graph; reine Endpunkt-Knoten bekommen kein Shape
+     * @param model   der Graph. Reine Endpunkt-Knoten bekommen kein Shape
      * @returns Knoten-ID -> Shape, nur für die Hindernisse
      */
     private addShapes(session: LibavoidSession, model: GraphModel): Map<string, ShapeRef>
     {
         const pinClasses: Map<string, Set<number>> = new Map<string, Set<number>>();
-        // merkt sich, dass ein Knoten Pins der Klasse für diese Seiten braucht; sie kommen unten mit seinem Shape dazu
+        // merkt sich, dass ein Knoten Pins der Klasse für diese Seiten braucht. Sie kommen unten mit seinem Shape dazu
         const notePinClass: (nodeId: string, sides: Side[] | undefined) => void = (
             nodeId: string,
             sides: Side[] | undefined,
@@ -258,7 +258,7 @@ export class EdgeRouter
      *
      * @param session der Lauf, dem sie hinzugefügt werden
      * @param shapes  Knoten-ID -> Shape, siehe {@link EdgeRouter.addShapes}
-     * @param model   der Graph; seine Kanten müssen routbar sein, siehe {@link routableEdges}
+     * @param model   der Graph. Seine Kanten müssen routbar sein, siehe {@link routableEdges}
      * @returns Kanten-ID -> Connector
      */
     private addConnectors(
@@ -297,7 +297,7 @@ export class EdgeRouter
 /**
  * Die Pin-Klasse eines Kantenendes, siehe {@link SIDE_BIT}.
  *
- * @param sides die Seiten, die das Ende nutzen darf; keine (oder nur ungültige) = alle vier
+ * @param sides die Seiten, die das Ende nutzen darf, keine (oder nur ungültige) = alle vier
  * @returns die Summe der Bits der Seiten, 1 bis 15
  */
 function pinClass(sides: readonly Side[] | undefined): number

@@ -23,7 +23,9 @@ export interface EdgeSegmentStyle
     "source-endpoint": string;
     /** Wo die Linie endet, relativ zur Mitte des Zielknotens. */
     "target-endpoint": string;
-    /** Für jeden Segmentpunkt: wie weit er entlang der Linie vom Anfang zum Ende liegt (0 bis 1), durch Leerzeichen getrennt. */
+    /**
+     * Für jeden Segmentpunkt: wie weit er entlang der Linie vom Anfang zum Ende liegt (0 bis 1), durch Leerzeichen getrennt.
+     */
     "segment-weights": string;
     /** Für jeden Segmentpunkt: wie weit er neben dieser Linie liegt (px), durch Leerzeichen getrennt. */
     "segment-distances": string;
@@ -51,7 +53,7 @@ export const SEGMENT_STYLE_PROPERTIES: ReadonlyArray<keyof EdgeSegmentStyle> = [
     "text-margin-y",
 ];
 
-/** Wie Routen gezeichnet werden; die gleichnamigen Optionen von `cy.libavoid()`. */
+/** Wie Routen gezeichnet werden: die gleichnamigen Optionen von `cy.libavoid()`. */
 export interface EdgeStyleOptions
 {
     /** 0 = spitze Ecken, > 0 = abgerundete Ecken mit diesem Radius (px). */
@@ -59,7 +61,7 @@ export interface EdgeStyleOptions
     /**
      * `'middle'`: wo Cytoscape Labels von Segment-Kanten hinsetzt, bei Routen mit ungerader
      * Zahl von Knicken eine Ecke. `'longest-segment'`: die Mitte des längsten Segments, ein
-     * waagrechtes, wenn es mindestens halb so lang ist; ersetzt `text-margin-x` / `-y`.
+     * waagrechtes, wenn es mindestens halb so lang ist. Ersetzt `text-margin-x` / `-y`.
      */
     labelPosition: "middle" | "longest-segment";
 }
@@ -67,7 +69,7 @@ export interface EdgeStyleOptions
 /** Gilt für die Optionen, die {@link segmentStyleFor} nicht bekommt. */
 const DEFAULT_STYLE_OPTIONS: EdgeStyleOptions = { cornerRadius: 0, labelPosition: "middle" };
 
-/** Gewichte sind Anteile der Kantenlänge und behalten daher mehr Stellen als die Routenkoordinaten. */
+/** Style-Werte in px werden auf 1/STYLE_PRECISION px gerundet. */
 const STYLE_PRECISION: number = 10000;
 /** Routen, deren Anfang und Ende näher beieinander liegen (quadriert, px²), lassen sich nicht als Segmente ausdrücken. */
 const MIN_LENGTH_SQUARED: number = 1e-6;
@@ -75,23 +77,26 @@ const MIN_LENGTH_SQUARED: number = 1e-6;
 /**
  * Eine Zahl als Text für einen Style-Wert.
  *
- * @param value eine beliebige Zahl
- * @returns die Zahl, gerundet auf 1/{@link STYLE_PRECISION}, als Text
+ * @param value     eine beliebige Zahl
+ * @param precision die Zahl wird auf 1/precision gerundet
+ * @returns die gerundete Zahl als Text
  */
-const formatNumber: (value: number) => string = (value: number): string =>
-    String(Math.round(value * STYLE_PRECISION) / STYLE_PRECISION);
+const formatNumber: (value: number, precision?: number) => string = (
+    value: number,
+    precision: number = STYLE_PRECISION,
+): string => String(Math.round(value * precision) / precision);
 
 /**
  * Der `segments`-Style, mit dem Cytoscape eine Kante entlang `route` zeichnet: Die
  * Endpunkte werden zu `source-endpoint` / `target-endpoint` relativ zu den Knotenmitten,
  * die Punkte dazwischen zu Segment-Gewichten und -Abständen (siehe Anfang dieser Datei).
  * Setzt nur, wo die Linie verläuft (und mit den Optionen ihre Ecken und die
- * Label-Position); Farbe, Breite und Pfeile bleiben die des Stylesheets.
+ * Label-Position). Farbe, Breite und Pfeile bleiben die des Stylesheets.
  *
  * @param route        Routenpunkte inkl. beider Endpunkte, in Modellkoordinaten
  * @param sourceCentre Position des Quellknotens
  * @param targetCentre Position des Zielknotens
- * @param options      Eckenradius und Label-Position; fehlende nutzen {@link DEFAULT_STYLE_OPTIONS}
+ * @param options      Eckenradius und Label-Position, fehlende nutzen {@link DEFAULT_STYLE_OPTIONS}
  * @returns Style-Bypass oder null, wenn die Route weniger als zwei Punkte hat oder Anfang und Ende zusammenfallen
  */
 export function segmentStyleFor(
@@ -116,8 +121,14 @@ export function segmentStyleFor(
     }
     const length: number = Math.sqrt(lengthSquared);
     const normal: Point = { x: -along.y / length, y: along.x / length };
+    /**
+     * ein Gewicht ist ein Bruchteil der Länge. Auf 1/p gerundet, verschiebt es den Punkt also um bis
+     * zu Länge/(2p) px: eine Zehnerpotenz >= Länge * STYLE_PRECISION hält das innerhalb der
+     * Rundung der px-Werte, auch bei langen Kanten
+     */
+    const weightPrecision: number = 10 ** Math.ceil(Math.log10(length * STYLE_PRECISION));
 
-    // Cytoscape braucht mindestens einen Segmentpunkt; eine gerade Route bekommt einen in der Mitte
+    // Cytoscape braucht mindestens einen Segmentpunkt, also bekommt eine gerade Route einen in der Mitte
     const segmentPoints: Point[] = route.length > 2 ?
         route.slice(1, -1) :
         [{ x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 }];
@@ -126,7 +137,7 @@ export function segmentStyleFor(
     for (const point of segmentPoints)
     {
         const fromStart: Point = { x: point.x - start.x, y: point.y - start.y };
-        weights.push(formatNumber((fromStart.x * along.x + fromStart.y * along.y) / lengthSquared));
+        weights.push(formatNumber((fromStart.x * along.x + fromStart.y * along.y) / lengthSquared, weightPrecision));
         distances.push(formatNumber(fromStart.x * normal.x + fromStart.y * normal.y));
     }
 
@@ -161,7 +172,7 @@ export function segmentStyleFor(
  *
  * @param points        die ganze Route, inkl. beider Endpunkte
  * @param segmentPoints die Punkte zwischen den Endpunkten, wie Cytoscape sie setzt
- * @returns der Versatz für `text-margin-x` / `-y`; (0, 0), wenn nichts zu verschieben ist
+ * @returns der Versatz für `text-margin-x` / `-y`, (0, 0), wenn nichts zu verschieben ist
  */
 export function labelOffset(points: readonly Point[], segmentPoints: readonly Point[]): Point
 {

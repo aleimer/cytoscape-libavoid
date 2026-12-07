@@ -25,7 +25,7 @@ export interface Rect
     height: number;
 }
 
-/** A side of a rectangle; `top` is the one with the smaller y. */
+/** A side of a rectangle. `top` is the one with the smaller y. */
 export type Side = "top" | "right" | "bottom" | "left";
 
 /** All four sides, clockwise from the top. */
@@ -65,7 +65,7 @@ export const halfSize: (rect: Rect, axis: Axis) => number = (rect: Rect, axis: A
  *
  * @param rect   the rectangle
  * @param axis   the axis to measure on
- * @param margin added on both sides; negative values shrink the extent
+ * @param margin added on both sides, negative values shrink the extent
  * @returns the lowest and the highest coordinate on `axis`
  */
 export function extentOf(rect: Rect, axis: Axis, margin: number = 0): [low: number, high: number]
@@ -81,7 +81,7 @@ export function extentOf(rect: Rect, axis: Axis, margin: number = 0): [low: numb
  *
  * @param rect    the rectangle
  * @param towards the point to face
- * @param allowed the sides to choose from; ties go to the one listed first
+ * @param allowed the sides to choose from. Ties go to the one listed first
  * @returns one of `allowed`
  */
 export function sideFacing(rect: Rect, towards: Point, allowed: readonly Side[] = SIDES): Side

@@ -10,12 +10,17 @@
  * - every variable, destructuring, parameter and property has a type annotation
  *   (as @typescript-eslint/typedef with all options on)
  * - class members in the default order of @typescript-eslint/member-ordering
+ * - lines of at most MAX_LINE characters (as ESLint's max-len), also in src-de/,
+ *   test/, test-de/, scripts/ and demo/: dprint does not wrap comments and strings
  */
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseSync } from "oxc-parser";
 
 const ROOT = "src";
+/** The folders checked for line length only. */
+const LENGTH_ROOTS = ["src-de", "test", "test-de", "scripts", "demo"];
+const MAX_LINE = 128;
 const CONSTANT_NAME = /^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$/;
 const FIX = process.argv.includes("--fix");
 
@@ -86,7 +91,7 @@ function lineCommentRuns(lines: readonly string[]): Array<[number, number]>
 /** The lines of a `//` comment run as one JSDoc comment, at the same indentation. */
 function asJsDoc(lines: readonly string[]): string[]
 {
-    const indent = /^\s*/.exec(lines[0]!)![0];
+    const indent = /^\s*/.exec(lines[0] ?? "")?.[0] ?? "";
     const texts = lines.map((line) => line.trim().replace(/^\/\/ ?/, ""));
     return [`${indent}/**`, ...texts.map((text) => (text ? `${indent} * ${text}` : `${indent} *`)), `${indent} */`];
 }
@@ -103,7 +108,7 @@ function hasJsDoc(source: string, comments: readonly AstComment[], offset: numbe
 /**
  * True if a constant's value is a function or class, which keeps its camelCase /
  * PascalCase name. Only the value itself counts, as in Teamscale: a conditional that
- * picks one of two functions is a value; write a function declaration instead.
+ * picks one of two functions is a value. Write a function declaration instead.
  */
 function holdsFunction(declarator: AstNode): boolean
 {
@@ -219,9 +224,9 @@ function typedefProblems(path: string, source: string, program: AstNode): string
 
 /**
  * Like @typescript-eslint/member-ordering with its default order: index signatures,
- * fields, constructor, accessors, methods; within each static before instance, then
- * public, protected, private. A property is a field even if it holds a function (an
- * arrow-function listener), so every field comes before the constructor.
+ * fields, constructor, accessors, methods. Within each, static before instance, then
+ * public, protected, private. As in that rule, a property holding a function (an
+ * arrow-function listener) counts as a method, so it comes after the constructor.
  */
 function memberOrderProblems(path: string, source: string, program: AstNode): string[]
 {
@@ -234,6 +239,8 @@ function memberOrderProblems(path: string, source: string, program: AstNode): st
             "signature" :
             member.type === "MethodDefinition" ?
             (member["kind"] === "constructor" ? "constructor" : member["kind"] === "method" ? "method" : "accessor") :
+            /^(ArrowFunctionExpression|FunctionExpression)$/.test(String((member["value"] as AstNode | null)?.type)) ?
+            "method" :
             "field";
         const key = member["key"] as AstNode | undefined;
         const access = key?.type === "PrivateIdentifier" ? "#private" : String(member["accessibility"] ?? "public");
@@ -269,7 +276,7 @@ function memberOrderProblems(path: string, source: string, program: AstNode): st
     return problems;
 }
 
-/** The violations in one file; with --fix, rewrites its `//` comment runs first. */
+/** The violations in one file. With --fix, rewrites its `//` comment runs first. */
 async function check(path: string): Promise<string[]>
 {
     let source = await readFile(path, "utf8");
@@ -297,7 +304,7 @@ async function check(path: string): Promise<string[]>
     const { program, comments, errors } = parseSync(path, source);
     if (errors.length > 0)
     {
-        return [`${path}: does not parse: ${errors[0]!.message}`];
+        return [`${path}: does not parse: ${errors[0]?.message}`];
     }
     for (const statement of program.body as unknown as AstNode[])
     {
@@ -332,7 +339,21 @@ async function check(path: string): Promise<string[]>
     return problems;
 }
 
-const problems = (await Promise.all((await filesIn(ROOT)).map(check))).flat();
+/** Lines longer than MAX_LINE characters. */
+async function longLines(path: string): Promise<string[]>
+{
+    const lines = (await readFile(path, "utf8")).split("\n");
+    return lines.flatMap((line, i) =>
+        line.length > MAX_LINE ? [`${path}:${i + 1}: ${line.length} characters, at most ${MAX_LINE}`] : []
+    );
+}
+
+const sources = await filesIn(ROOT);
+const others = (await Promise.all(LENGTH_ROOTS.map(filesIn))).flat();
+const problems = [
+    ...(await Promise.all(sources.map(check))).flat(),
+    ...(await Promise.all([...sources, ...others].map(longLines))).flat(),
+];
 for (const problem of problems)
 {
     console.log(problem);

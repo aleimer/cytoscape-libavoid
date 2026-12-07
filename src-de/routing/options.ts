@@ -12,16 +12,19 @@ export interface PluginRoutingOptions
 {
     /** Abstand zwischen benachbarten parallelen Kanten (px). @default 2 */
     edgeSpacing: number;
-    /** Abstand, den Kanten zu den Knoten halten, an denen sie vorbeilaufen (px); der gleichnamige Parameter von libavoid. @default 12 */
+    /**
+     * Abstand, den Kanten zu den Knoten halten, an denen sie vorbeilaufen (px), der gleichnamige Parameter von libavoid.
+     * @default 12
+     */
     shapeBufferDistance: number;
     /**
-     * Abstand zwischen parallelen Segmenten (px); der gleichnamige Parameter von libavoid.
+     * Abstand zwischen parallelen Segmenten (px), der gleichnamige Parameter von libavoid.
      * `'auto'` = breiteste Kante + `edgeSpacing`, mindestens 4.
      * @default 'auto'
      */
     idealNudgingDistance: number | "auto";
     /**
-     * Kantenenden auseinanderschieben, die sich einen Pin in der Mitte einer Knotenseite teilen;
+     * Kantenenden auseinanderschieben, die sich einen Pin in der Mitte einer Knotenseite teilen,
      * die Option `nudgeOrthogonalSegmentsConnectedToShapes` von libavoid.
      * @default true
      */
@@ -29,7 +32,7 @@ export interface PluginRoutingOptions
     /**
      * Parallele Segmente auseinanderschieben, die libavoid übereinanderliegen lässt, z. B. wo
      * sich viele Kanten eine enge Lücke zwischen Knoten teilen oder am selben Pin enden
-     * (siehe `separateOverlaps()` in postprocess/overlap-separator.ts).
+     * (siehe `separateOverlaps()` in overlap-separator.ts).
      * @default true
      */
     separateOverlaps: boolean;
@@ -54,9 +57,9 @@ export interface RawLibavoidOptions
      * RoutingParameters von libavoid (Zahlen), z. B. `{ crossingPenalty: 200 }`. Ein
      * weggelassener Name behält die Vorgabe von libavoid, außer den beiden, die das Plugin selbst setzt.
      *
-     * - `segmentPenalty`: Kosten jedes Segments nach dem ersten; weniger Knicke.
+     * - `segmentPenalty`: Kosten jedes Segments nach dem ersten. Höher: weniger Knicke.
      * - `anglePenalty`: Kosten von Knicken, die keine rechten Winkel sind (bei orthogonalen Routen nicht verwendet).
-     * - `crossingPenalty`: Kosten für das Kreuzen einer anderen Kante; weniger Kreuzungen, längere Routen.
+     * - `crossingPenalty`: Kosten für das Kreuzen einer anderen Kante. Höher: weniger Kreuzungen, längere Routen.
      * - `clusterCrossingPenalty`: Kosten für das Kreuzen einer Cluster-Grenze (das Plugin nutzt keine Cluster).
      * - `fixedSharedPathPenalty`: Kosten für einen gemeinsamen Weg mit einer Kante, deren Route fest ist.
      * - `portDirectionPenalty`: Kosten dafür, einen Pin in eine andere Richtung zu verlassen als die, in die er zeigt.
@@ -72,13 +75,15 @@ export interface RawLibavoidOptions
      * Ein weggelassener Name behält die Vorgabe von libavoid, außer den beiden, die das Plugin selbst setzt.
      *
      * - `nudgeOrthogonalSegmentsConnectedToShapes`: vom Plugin aus `nudgeConnectedSegments` gesetzt.
-     * - `improveHyperedgeRoutesMovingJunctions`: nur Hyperkanten (vom Plugin nicht genutzt); libavoid: an.
-     * - `penaliseOrthogonalSharedPathsAtConnEnds`: gemeinsame Wege neben Kantenenden vermeiden; libavoid: aus.
-     * - `nudgeOrthogonalTouchingColinearSegments`: auch Segmente auseinanderschieben, die sich nur Ende an Ende berühren; libavoid: aus.
-     * - `performUnifyingNudgingPreprocessingStep`: vom Plugin **aus**geschaltet; in libavoid an, braucht
-     *   aber ~98 % der Routing-Zeit für etwas weniger Knicke.
-     * - `improveHyperedgeRoutesMovingAddingAndDeletingJunctions`: nur Hyperkanten; libavoid: aus.
-     * - `nudgeSharedPathsWithCommonEndPoint`: Kanten auseinanderschieben, die sich einen Weg und ein Ende teilen; libavoid: an.
+     * - `improveHyperedgeRoutesMovingJunctions`: nur Hyperkanten (vom Plugin nicht genutzt), libavoid: an.
+     * - `penaliseOrthogonalSharedPathsAtConnEnds`: gemeinsame Wege neben Kantenenden vermeiden (libavoid: aus).
+     * - `nudgeOrthogonalTouchingColinearSegments`: auch Segmente auseinanderschieben, die sich nur Ende an Ende berühren
+     *   (libavoid: aus).
+     * - `performUnifyingNudgingPreprocessingStep`: vom Plugin **aus**geschaltet (in libavoid an), da es
+     *   ~98 % der Routing-Zeit für etwas weniger Knicke braucht.
+     * - `improveHyperedgeRoutesMovingAddingAndDeletingJunctions`: nur Hyperkanten (libavoid: aus).
+     * - `nudgeSharedPathsWithCommonEndPoint`: Kanten auseinanderschieben, die sich einen Weg und ein Ende teilen (libavoid:
+     *   an).
      *
      * @default {}
      */

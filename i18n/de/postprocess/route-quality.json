@@ -4,10 +4,10 @@
   "be742df485": "Länge, auf der Striche verschiedener Kanten übereinanderliegen (px).",
   "d3057a634f": "Kreuzungen von Segmenten verschiedener Kanten.",
   "47063c9033": "Gesamtlänge der Routen (px).",
-  "c57822440b": [
+  "4e0a9be4db": [
     "Misst die orthogonalen Routen einer Geometrie.",
     "",
-    "@param geometry die zu messenden Routen; sie werden nicht geändert",
+    "@param geometry die zu messenden Routen, unverändert",
     "@returns ihre Überlappungen, Kreuzungen und Länge"
   ],
   "e5b9c8ceb5": "jedes Paar wird zweimal gesehen",

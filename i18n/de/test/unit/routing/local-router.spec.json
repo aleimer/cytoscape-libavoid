@@ -1,0 +1,4 @@
+{
+  "f79c9d3eb3": "Das Routing selbst braucht das WebAssembly von libavoid und wird in routing.test.ts getestet.",
+  "3a84dcb7f5": "diese Specs decken nur das Warten und das Freigeben ab."
+}

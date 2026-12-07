@@ -26,7 +26,7 @@ const ROUTED_EVENT: string = "avoidrouted";
 /** Emitted on `cy` when a run nobody awaits fails, with the error. */
 const ERROR_EVENT: string = "avoiderror";
 
-/** Routes the edges of one Cytoscape instance; created by `cy.libavoid(options)`. */
+/** Routes the edges of one Cytoscape instance. Created by `cy.libavoid(options)`. */
 export class LibavoidRouting
 {
     /** The graph whose edges are routed. */
@@ -45,20 +45,20 @@ export class LibavoidRouting
     /** Knows whether a node is being dragged. */
     private readonly dragTracker: DragTracker = new DragTracker();
     /**
-     * starting: the first run is not done yet; nothing listens to changes.
+     * starting: the first run is not done yet, nothing listens to changes.
      * running: listening (with `live`) and routing changes.
-     * destroyed: no more runs; answers still in flight are dropped.
+     * destroyed: no more runs, answers still in flight are dropped.
      */
     private state: "starting" | "running" | "destroyed" = "starting";
     /** See {@link LibavoidRouting.routes}. */
     private currentRoutes: Map<string, Point[]> = new Map<string, Point[]>();
-    /** The run in flight; one at a time. Settles (never rejects) once it is done. */
+    /** The run in flight, one at a time. Settles (never rejects) once it is done. */
     private inFlight: Promise<void> | undefined;
     /** Something changed while a run was in flight: route again afterwards. */
     private rerun: boolean = false;
     /**
-     * The last run: its model serialised, to skip runs when nothing moved; whether it
-     * was a draft during a drag, so the release routes once more in full; and when it
+     * The last run. Its model serialised, to skip runs when nothing moved. Whether it
+     * was a draft during a drag, so the release routes once more in full. When it
      * ended and how long it kept a thread busy, for the pause between runs while dragging.
      */
     private lastRun: { modelKey: string; draft: boolean; endedAt: number; busyMs: number; } = {
@@ -69,23 +69,6 @@ export class LibavoidRouting
     };
     /** The Cytoscape listeners added by {@link LibavoidRouting.startListening}, to remove them again. */
     private listeners: Array<[events: string, selector: string, handler: EventHandler]> = [];
-    /** Listener for `destroy`: `cy.destroy()` also ends the routing, so no pending re-route touches the destroyed graph. */
-    private readonly onGraphDestroyed: () => void = (): void => this.stop(false);
-
-    /**
-     * For runs nobody awaits: an `avoiderror` event and the console. Silent once destroyed.
-     *
-     * @param error why the run failed
-     */
-    private readonly reportError: (error: unknown) => void = (error: unknown): void =>
-    {
-        if (this.state === "destroyed")
-        {
-            return;
-        }
-        this.cy.emit(ERROR_EVENT, [error]);
-        console.error(pluginMessage("re-route failed"), error);
-    };
 
     /**
      * Starts loading libavoid and routes once, see {@link LibavoidRouting.ready}.
@@ -113,7 +96,7 @@ export class LibavoidRouting
         this.ready = this.start().then(() => this);
     }
 
-    /** The options in use (frozen); change them with {@link LibavoidRouting.setOptions}. */
+    /** The options in use (frozen). Change them with {@link LibavoidRouting.setOptions}. */
     get options(): Readonly<LibavoidOptions>
     {
         return this.currentOptions;
@@ -149,7 +132,7 @@ export class LibavoidRouting
     /**
      * Routes all edges now, after the run in flight.
      *
-     * @returns the new routes; rejects if routing fails
+     * @returns the new routes. Rejects if routing fails
      */
     async refresh(): Promise<ReadonlyMap<string, Point[]>>
     {
@@ -184,7 +167,7 @@ export class LibavoidRouting
      * Changes options and re-routes. Routing errors arrive as `avoiderror` events.
      * `wasmUrl` and `libavoid` only count on creation.
      *
-     * @param options the options to change; the others keep their current value
+     * @param options the options to change, the others keep their current value
      * @returns this instance, for chaining
      * @throws {Error} for invalid options
      */
@@ -222,10 +205,28 @@ export class LibavoidRouting
         this.stop(true);
     }
 
+    /** Listener for `destroy`: `cy.destroy()` also ends the routing, so no pending re-route touches the destroyed graph. */
+    private readonly onGraphDestroyed: () => void = (): void => this.stop(false);
+
+    /**
+     * For runs nobody awaits: an `avoiderror` event and the console. Silent once destroyed.
+     *
+     * @param error why the run failed
+     */
+    private readonly reportError: (error: unknown) => void = (error: unknown): void =>
+    {
+        if (this.state === "destroyed")
+        {
+            return;
+        }
+        this.cy.emit(ERROR_EVENT, [error]);
+        console.error(pluginMessage("re-route failed"), error);
+    };
+
     /**
      * Routes once (loading libavoid first), then listens for changes.
      *
-     * @returns resolves once the first run is done; rejects if it fails, unless destroyed meanwhile
+     * @returns resolves once the first run is done. Rejects if it fails, unless destroyed meanwhile
      */
     private async start(): Promise<void>
     {
@@ -295,7 +296,7 @@ export class LibavoidRouting
      */
     private runScheduledRoute(): void
     {
-        // checked here, not per event: a drag also fires style events (compound parents); 'free' re-routes
+        // checked here, not per event: a drag also fires style events (compound parents), and 'free' re-routes
         if (!this.currentOptions.rerouteOnDrag && this.dragTracker.dragging)
         {
             return;
@@ -317,7 +318,7 @@ export class LibavoidRouting
     /**
      * The routing input now.
      *
-     * @returns the snapshot; a draft while dragging, see {@link LibavoidRouting.routingOptionsFor}
+     * @returns the snapshot, a draft while dragging, see {@link LibavoidRouting.routingOptionsFor}
      */
     private snapshot(): Snapshot
     {
@@ -328,7 +329,7 @@ export class LibavoidRouting
      * Routes a snapshot and applies the routes. Changes in the meantime are routed afterwards.
      *
      * @param snapshot the routing input
-     * @returns resolves once the routes are applied; rejects if routing fails
+     * @returns resolves once the routes are applied. Rejects if routing fails
      */
     private run(snapshot: Snapshot): Promise<void>
     {
@@ -336,15 +337,22 @@ export class LibavoidRouting
         this.lastRun.modelKey = snapshot.modelKey;
         this.lastRun.draft = snapshot.draft;
         const start: number = performance.now();
-        const run: Promise<void> = this.backend.route(snapshot.model, this.routingOptionsFor(snapshot)).then(
-            ({ routes, routingMs }: RouteResult) =>
+        const run: Promise<void> = this.backend.route(snapshot.model, this.routingOptionsFor(snapshot))
+            .then(({ routes, routingMs }: RouteResult) =>
             {
                 if (this.state !== "destroyed")
                 {
                     this.applyRoutes(routes, snapshot, routingMs, start);
                 }
-            },
-        );
+            })
+            .catch((error: unknown) =>
+            {
+                if (this.state !== "destroyed")
+                {
+                    this.dropHiddenRoutes();
+                }
+                throw error;
+            });
         const settle: () => void = (): void =>
         {
             this.inFlight = undefined;
@@ -355,7 +363,7 @@ export class LibavoidRouting
             this.rerun = false;
             this.scheduleRoute();
         };
-        // settles either way; a failure is reported by the caller of run(), which gets `run`
+        // settles either way. A failure is reported by the caller of run(), which gets `run`
         this.inFlight = run.then(settle, settle);
         return run;
     }
@@ -376,10 +384,24 @@ export class LibavoidRouting
         this.currentRoutes = routes;
         const end: number = performance.now();
         this.lastRun.endedAt = end;
-        // the time the run kept a thread busy; waiting (for libavoid or other code) does not count
+        // the time the run kept a thread busy. Waiting (for libavoid or other code) does not count
         this.lastRun.busyMs = routingMs + (end - stylingStart);
         const info: RoutedEventInfo = { edgeCount: routes.size, routingMs, totalMs: end - start };
         this.cy.emit(ROUTED_EVENT, [info]);
+    }
+
+    /**
+     * After a failed run: the edges hidden while dragging would stay invisible until
+     * a later run succeeds. Their routes are stale, so they get the stylesheet's look
+     * back and {@link LibavoidRouting.getRoute} no longer returns them. The other
+     * edges keep their routes.
+     */
+    private dropHiddenRoutes(): void
+    {
+        for (const edgeId of this.styler.resetHidden())
+        {
+            this.currentRoutes.delete(edgeId);
+        }
     }
 
     /**
@@ -399,7 +421,7 @@ export class LibavoidRouting
     /**
      * How long to wait before the next re-route while dragging, see `dragRouteInterval`.
      *
-     * @returns the wait (ms); <= 0 = no wait
+     * @returns the wait (ms), <= 0 = no wait
      */
     private dragPause(): number
     {

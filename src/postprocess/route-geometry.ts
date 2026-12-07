@@ -6,7 +6,7 @@
  *
  * - findDetours() (detour-finder.ts) finds gaps between nodes that more edges
  *   use than fit into them and picks checkpoints in wider gaps for the edges
- *   that only pass through; routing again through them moves the edges there.
+ *   that only pass through. Routing again through them moves the edges there.
  * - separateOverlaps() (overlap-separator.ts) spreads the remaining
  *   overlapping segments apart by their widths, using part of the clearance if
  *   necessary, but never entering a node. The first and last segment of a route
@@ -34,17 +34,17 @@ export class RouteGeometry
 {
     /** The graph the routes belong to. */
     readonly model: GraphModel;
-    /** A copy of the routes; moving segments changes it, the input stays as it is. */
+    /** A copy of the routes. Moving segments changes it, the input stays as it is. */
     readonly routes: Map<string, Point[]>;
     /** All orthogonal segments of {@link RouteGeometry.routes}, see {@link Segment.splitRoutes}. */
     readonly segments: readonly Segment[];
-    /** Finds segments by position; every move goes through it. */
+    /** Finds segments by position. Every move goes through it. */
     private readonly spatialIndex: SegmentIndex;
     /** The segments of each route, to find the ones next to a segment in its route. */
     private readonly segmentsByRoute: Map<Point[], Segment[]> = new Map<Point[], Segment[]>();
 
     /**
-     * @param routes edge id -> route points; copied, not changed
+     * @param routes edge id -> route points, copied, not changed
      * @param model  the graph the routes belong to, for edge widths and nodes
      */
     constructor(routes: ReadonlyMap<string, readonly Point[]>, model: GraphModel)
@@ -132,7 +132,7 @@ export class RouteGeometry
     }
 
     /**
-     * Moves a segment to a new position on its axis; its neighbouring segments stretch.
+     * Moves a segment to a new position on its axis. Its neighbouring segments stretch.
      *
      * @param segment  one of {@link RouteGeometry.segments}
      * @param position the new position, e.g. within {@link RouteGeometry.freeInterval}
@@ -145,7 +145,7 @@ export class RouteGeometry
     /**
      * Groups of segments that overlap each other, directly or through other segments of the group.
      *
-     * @returns the groups with at least two segments; every segment is in one group at most
+     * @returns the groups with at least two segments. Every segment is in one group at most
      */
     overlappingBundles(): Segment[][]
     {
@@ -204,11 +204,11 @@ export class RouteGeometry
     /**
      * Where a segment may be placed along its axis without entering a node, without
      * reversing its neighbouring segments and without passing the ones beyond them.
-     * End segments also stay on the side of their node. Fixed segments stay where they are;
-     * one already closer to a node than {@link NODE_MARGIN} may only move away from it.
+     * End segments also stay on the side of their node. Fixed segments stay where they are.
+     * One already closer to a node than {@link NODE_MARGIN} may only move away from it.
      *
      * @param segment one of {@link RouteGeometry.segments}
-     * @returns `[low, high]` on {@link Segment.positionAxis}; may be unbounded (±Infinity)
+     * @returns `[low, high]` on {@link Segment.positionAxis}, may be unbounded (±Infinity)
      */
     freeInterval(segment: Segment): [number, number]
     {

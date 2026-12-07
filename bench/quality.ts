@@ -9,6 +9,7 @@ import { loadLibavoid } from "../src";
 import { EdgeRouter } from "../src";
 import type { GraphModel, RoutingOptions } from "../src";
 import type { Point } from "../src";
+import { itemAt } from "../src/shared/errors";
 import { buildGraph, NODE_H, NODE_W, SIZES } from "./angular/src/app/graph";
 
 export interface Quality
@@ -33,7 +34,7 @@ interface Segment
 
 const EPSILON = 0.5;
 
-/** Measures routes of `model`; strokes are as wide as the edge widths in the model. */
+/** Measures routes of `model`. Strokes are as wide as the edge widths in the model. */
 export function measure(model: GraphModel, routes: ReadonlyMap<string, Point[]>): Quality
 {
     const widths = new Map(model.edges.map((edge) => [edge.id, edge.width ?? 0]));
@@ -46,8 +47,8 @@ export function measure(model: GraphModel, routes: ReadonlyMap<string, Point[]>)
         bends += Math.max(0, points.length - 2);
         for (let i = 1; i < points.length; i++)
         {
-            const a = points[i - 1]!;
-            const b = points[i]!;
+            const a = itemAt(points, i - 1);
+            const b = itemAt(points, i);
             length += Math.hypot(b.x - a.x, b.y - a.y);
             segments.push({ edge, a, b, width: widths.get(edge) ?? 0 });
         }
@@ -60,8 +61,8 @@ export function measure(model: GraphModel, routes: ReadonlyMap<string, Point[]>)
     {
         for (let j = i + 1; j < segments.length; j++)
         {
-            const s = segments[i]!;
-            const t = segments[j]!;
+            const s = itemAt(segments, i);
+            const t = itemAt(segments, j);
             if (s.edge === t.edge)
             {
                 continue;
@@ -121,7 +122,7 @@ function rangeOverlap(a1: number, a2: number, b1: number, b2: number): number
     return Math.min(Math.max(a1, a2), Math.max(b1, b2)) - Math.max(Math.min(a1, a2), Math.min(b1, b2));
 }
 
-/** True for an X-shaped crossing; touching ends and T-junctions do not count. */
+/** True for an X-shaped crossing. Touching ends and T-junctions do not count. */
 function properlyCross(s: Segment, t: Segment): boolean
 {
     const d = (p: Point, q: Point, r: Point) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
@@ -173,7 +174,7 @@ function segmentHitsBox(segment: Segment, cx: number, cy: number, hw: number, hh
     return t1 - t0 > 1e-6;
 }
 
-/** The process nodes and flows of a bench graph; groups are not obstacles. Edge widths as drawn there. */
+/** The process nodes and flows of a bench graph. Groups are not obstacles. Edge widths as drawn there. */
 export function benchModel(sizeName: string): GraphModel
 {
     const size = SIZES[sizeName];

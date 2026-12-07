@@ -51,7 +51,7 @@ export const SEGMENT_STYLE_PROPERTIES: ReadonlyArray<keyof EdgeSegmentStyle> = [
     "text-margin-y",
 ];
 
-/** How routes are drawn; the options of the same name of `cy.libavoid()`. */
+/** How routes are drawn: the options of the same name of `cy.libavoid()`. */
 export interface EdgeStyleOptions
 {
     /** 0 = sharp corners, > 0 = rounded corners with this radius (px). */
@@ -59,7 +59,7 @@ export interface EdgeStyleOptions
     /**
      * `'middle'`: where Cytoscape puts labels of segment edges, which on routes with an odd
      * number of bends is a corner. `'longest-segment'`: the centre of the longest segment,
-     * a horizontal one if it is at least half as long; replaces `text-margin-x` / `-y`.
+     * a horizontal one if it is at least half as long. Replaces `text-margin-x` / `-y`.
      */
     labelPosition: "middle" | "longest-segment";
 }
@@ -67,7 +67,7 @@ export interface EdgeStyleOptions
 /** Used for the options {@link segmentStyleFor} is not given. */
 const DEFAULT_STYLE_OPTIONS: EdgeStyleOptions = { cornerRadius: 0, labelPosition: "middle" };
 
-/** Weights are fractions of the edge length, so they keep more digits than the route coordinates. */
+/** Style values in px are rounded to 1/STYLE_PRECISION px. */
 const STYLE_PRECISION: number = 10000;
 /** Routes whose start and end are closer than this (squared, px²) cannot be expressed as segments. */
 const MIN_LENGTH_SQUARED: number = 1e-6;
@@ -75,23 +75,26 @@ const MIN_LENGTH_SQUARED: number = 1e-6;
 /**
  * A number as text for a style value.
  *
- * @param value any number
- * @returns the number rounded to 1/{@link STYLE_PRECISION}, as text
+ * @param value     any number
+ * @param precision the number is rounded to 1/precision
+ * @returns the rounded number, as text
  */
-const formatNumber: (value: number) => string = (value: number): string =>
-    String(Math.round(value * STYLE_PRECISION) / STYLE_PRECISION);
+const formatNumber: (value: number, precision?: number) => string = (
+    value: number,
+    precision: number = STYLE_PRECISION,
+): string => String(Math.round(value * precision) / precision);
 
 /**
  * The `segments` style that makes Cytoscape draw an edge along `route`: the
  * endpoints become `source-endpoint` / `target-endpoint` relative to the node
  * centres, the points in between segment weights and distances (see the top of
  * this file). Only sets where the line runs (and, with the options, its corners
- * and label position); colour, width and arrows stay the stylesheet's.
+ * and label position). Colour, width and arrows stay the stylesheet's.
  *
  * @param route        route points incl. both endpoints, in model coordinates
  * @param sourceCentre position of the source node
  * @param targetCentre position of the target node
- * @param options      corner radius and label position; missing ones use {@link DEFAULT_STYLE_OPTIONS}
+ * @param options      corner radius and label position, missing ones use {@link DEFAULT_STYLE_OPTIONS}
  * @returns style bypass, or null if the route has fewer than two points or its start and end coincide
  */
 export function segmentStyleFor(
@@ -116,8 +119,14 @@ export function segmentStyleFor(
     }
     const length: number = Math.sqrt(lengthSquared);
     const normal: Point = { x: -along.y / length, y: along.x / length };
+    /**
+     * a weight is a fraction of the length, so rounding it to 1/p moves the point up to
+     * length/(2p) px: a power of ten >= length * STYLE_PRECISION keeps that within the
+     * rounding of the px values, also on long edges
+     */
+    const weightPrecision: number = 10 ** Math.ceil(Math.log10(length * STYLE_PRECISION));
 
-    // Cytoscape needs at least one segment point; a straight route gets one in the middle
+    // Cytoscape needs at least one segment point, so a straight route gets one in the middle
     const segmentPoints: Point[] = route.length > 2 ?
         route.slice(1, -1) :
         [{ x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 }];
@@ -126,7 +135,7 @@ export function segmentStyleFor(
     for (const point of segmentPoints)
     {
         const fromStart: Point = { x: point.x - start.x, y: point.y - start.y };
-        weights.push(formatNumber((fromStart.x * along.x + fromStart.y * along.y) / lengthSquared));
+        weights.push(formatNumber((fromStart.x * along.x + fromStart.y * along.y) / lengthSquared, weightPrecision));
         distances.push(formatNumber(fromStart.x * normal.x + fromStart.y * normal.y));
     }
 
@@ -161,7 +170,7 @@ export function segmentStyleFor(
  *
  * @param points        the whole route, incl. both endpoints
  * @param segmentPoints the points between the endpoints, as Cytoscape places them
- * @returns the offset for `text-margin-x` / `-y`; (0, 0) if there is nothing to move
+ * @returns the offset for `text-margin-x` / `-y`, (0, 0) if there is nothing to move
  */
 export function labelOffset(points: readonly Point[], segmentPoints: readonly Point[]): Point
 {

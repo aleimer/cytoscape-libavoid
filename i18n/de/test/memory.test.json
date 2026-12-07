@@ -1,0 +1,8 @@
+{
+  "f4067b1cfa": "6 x 5 Knoten, jeder mit zwei Knoten der nächsten Spalte verbunden.",
+  "a88007121c": [
+    "Der Router von libavoid besitzt die Shapes, Pins und Connectors, die ihm hinzugefügt",
+    "werden. Sie bleiben im WebAssembly-Speicher, bis der Router gelöscht wird. Dies hängt",
+    "sich in Router.processTransaction() ein, um jeden Router zu sammeln, den ein Lauf verwendet."
+  ]
+}

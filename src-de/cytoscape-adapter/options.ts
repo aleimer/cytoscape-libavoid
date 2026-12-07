@@ -10,14 +10,17 @@ import type { EdgeStyleOptions } from "./route-style";
 
 /**
  * Die Optionen, nachdem die Vorgaben angewendet sind. `cy.libavoid()` und `setOptions()`
- * nehmen beliebige Teile davon; nur die mit `?` markierten Felder haben keine Vorgabe. Die
+ * nehmen beliebige Teile davon. Nur die mit `?` markierten Felder haben keine Vorgabe. Die
  * Routing-Felder sind bei {@link RoutingOptions} beschrieben.
  */
 export interface LibavoidOptions extends RoutingOptions
 {
-    /** URL von libavoid.wasm, wie die Anwendung sie ausliefert. In Node.js nicht nötig. Nur das erste Laden verwendet sie. */
+    /**
+     * URL von libavoid.wasm, wie die Anwendung sie ausliefert. Nicht nötig, wo libavoid-js die
+     * Datei selbst findet. Nur das erste Laden verwendet sie.
+     */
     wasmUrl?: string | undefined;
-    /** Eine bereits geladene libavoid-Instanz (`AvoidLib.getInstance()`); überspringt das Laden. */
+    /** Eine bereits geladene libavoid-Instanz (`AvoidLib.getInstance()`). Überspringt das Laden. */
     libavoid?: Avoid | undefined;
     /** Selektor der zu routenden Kanten. @default 'edge' */
     edges: string;
@@ -50,13 +53,13 @@ export interface LibavoidOptions extends RoutingOptions
     /**
      * `'middle'`: die Label-Position von Cytoscape, bei Routen mit ungerader Zahl von Knicken eine Ecke.
      * `'longest-segment'`: die Mitte des längsten Segments (ein waagrechtes, wenn es mindestens
-     * halb so lang ist); ersetzt `text-margin-x` / `-y` der Kanten.
+     * halb so lang ist). Ersetzt `text-margin-x` / `-y` der Kanten.
      * @default 'middle'
      */
     labelPosition: EdgeStyleOptions["labelPosition"];
     /** Automatisch neu routen, wenn Elemente hinzugefügt, entfernt, bewegt oder geändert werden. @default true */
     live: boolean;
-    /** Mit `live`: fortlaufend neu routen, während ein Knoten gezogen wird; false = nur beim Loslassen. @default true */
+    /** Mit `live`: fortlaufend neu routen, während ein Knoten gezogen wird, false = nur beim Loslassen. @default true */
     rerouteOnDrag: boolean;
     /**
      * Mit `rerouteOnDrag`: Mindestpause zwischen Neu-Routings, während ein Knoten gezogen wird (ms).
@@ -77,7 +80,7 @@ export interface LibavoidOptions extends RoutingOptions
      * Moment, in dem sie sich bewegen, bis eine Route für ihre neue Position angewendet ist,
      * statt veraltete Routen zu zeigen. Am besten kombiniert mit `dragRouteDelay` oder
      * `rerouteOnDrag: false`. Bypässe dieser beiden Eigenschaften, die die Anwendung gesetzt
-     * hat, kommen beim Einblenden zurück; solche, die während des Ausblendens gesetzt werden,
+     * hat, kommen beim Einblenden zurück. Solche, die während des Ausblendens gesetzt werden,
      * gehen verloren.
      * @default false
      */
@@ -87,9 +90,9 @@ export interface LibavoidOptions extends RoutingOptions
 /** Ergebnis der Option {@link LibavoidOptions.edgeSides}. */
 export interface EdgeSides
 {
-    /** Die Seite(n) des Quellknotens, an denen die Kante beginnen darf; fehlend = alle vier. */
+    /** Die Seite(n) des Quellknotens, an denen die Kante beginnen darf, fehlend = alle vier. */
     source?: Side | readonly Side[] | undefined;
-    /** Die Seite(n) des Zielknotens, an denen die Kante enden darf; fehlend = alle vier. */
+    /** Die Seite(n) des Zielknotens, an denen die Kante enden darf, fehlend = alle vier. */
     target?: Side | readonly Side[] | undefined;
 }
 
@@ -104,7 +107,7 @@ export interface RoutedEventInfo
     totalMs: number;
 }
 
-/** Die Vorgaben von {@link LibavoidOptions}, eingefroren; `cy.libavoid(options)` legt `options` darüber. */
+/** Die Vorgaben von {@link LibavoidOptions}, eingefroren. `cy.libavoid(options)` legt `options` darüber. */
 export const DEFAULT_OPTIONS: Readonly<LibavoidOptions> = Object.freeze({
     ...DEFAULT_ROUTING_OPTIONS,
     edges: "edge",

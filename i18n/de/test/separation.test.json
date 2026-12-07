@@ -1,0 +1,27 @@
+{
+  "919dba5343": "separateOverlaps() auf Kopien einfacher Routen.",
+  "8592821cad": "Rand bei 140",
+  "57b44bed36": "Rand bei 160",
+  "23b0ca8348": "beide verlassen a am Pin in der Mitte seiner rechten Seite (x = 20, Seite von y = -15 bis 25)",
+  "beaa2589fe": "der letzte Punkt (150, 175) liegt nicht auf dem Rand von b",
+  "46dba18e23": [
+    "Zwei Stufen aus 2 x 2-Gruppen, übereinander gestapelt, mit fluchtenden Spalten: Die schmalen",
+    "Lücken zwischen den Spalten bilden eine Gasse durch die ganze Stufe, die libavoid",
+    "mit weit mehr Kanten füllt, als hineinpassen (wie der Graph der Angular-Bench)."
+  ],
+  "0d8e08d6ab": "libavoid allein stapelt ~70.000 px übereinander. Ein paar kurze Segmente in den engsten Lücken bleiben übrig",
+  "c09b34ba0b": [
+    "Ein Hub mit Kanten zu Knoten darüber, daneben und darunter, alle an seiner rechten",
+    "Seite angebunden. `into[i]` lässt Kante i am Hub enden, statt dort zu beginnen."
+  ],
+  "093245479d": "Wo jede Kante eines hubModel() am Hub ansetzt.",
+  "efb5e0cdc3": "die breiteste Kante biegt nach oben ab. In der Mitte des Fächers würde sie die gerade laufende dünne Kante kreuzen",
+  "a6eb6c986b": "aus einem Screenshot: die breiten WBB-Kanten kommen dort an, wo die dünnen Kanten TW-FL <-> TW-D abgehen",
+  "3fe9d7336e": "und die dünnen Kanten direkt daneben, nicht über die Seite verteilt, wie libavoid sie legt",
+  "b81f449607": "aus der Demo: mit den WBB-Kanten hinter den dünnen TW-FL <-> TW-D-Kanten wurden die dünnen Kanten",
+  "284aaddb8a": "an TW-FL um WBB->TW-FL gepackt und ragten an TW-D in die breitere Kante WBB->TW-D hinein",
+  "168803ceff": "libavoid verteilt die Enden über die Seite. Die breiteste bog in den Knoten",
+  "461ca7024e": "direkt darunter (zu nah, um sie zu verschieben) oder lag ganz außen, wo der gepackte Fächer",
+  "f21361b72f": "mit ihr in der Mitte nicht hineinpasst",
+  "da87e48e9c": "aus einem Screenshot: das Zentrieren der breiten WBB-Kanten schob eine dünne Kante über beide hinweg"
+}

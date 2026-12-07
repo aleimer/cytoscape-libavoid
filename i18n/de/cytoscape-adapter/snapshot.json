@@ -13,10 +13,10 @@
     "@param draft   true, solange ein Knoten gezogen wird",
     "@returns der Snapshot"
   ],
-  "7a84bd44b5": [
+  "352dea0fac": [
     "Liest den zu routenden Graphen: die sichtbaren Hindernis-Knoten und die sichtbaren",
     "Kanten zwischen zwei sichtbaren Knoten. Ein Kantenende, das kein Hindernis ist, z. B. ein",
-    "Compound-Knoten, kommt als reiner Endpunkt-Knoten dazu; Kanten zwischen einem",
+    "Compound-Knoten, kommt als reiner Endpunkt-Knoten dazu. Kanten zwischen einem",
     "Compound-Knoten und einem Knoten darin bleiben weg.",
     "",
     "@param cy            der Graph",
@@ -25,7 +25,7 @@
     "@returns das einfache Graphmodell, in der Elementreihenfolge von Cytoscape"
   ],
   "7ab1a66cee": "Collection.filter() verliert den Elementtyp",
-  "0a09f32382": "der Modellknoten eines Cytoscape-Knotens; merkt sich auch seine Position",
+  "0df20dd92e": "der Modellknoten eines Cytoscape-Knotens, merkt sich auch seine Position",
   "ec693aec7a": [
     "Ob eine Kante überhaupt geroutet wird.",
     "",
@@ -48,11 +48,11 @@
     "@returns ihre Enden, Breite und Seitenbeschränkungen"
   ],
   "a99068b319": "weggelassen statt undefined, wenn alle vier erlaubt sind: das Modell wird für den modelKey serialisiert",
-  "9eb7514ebf": [
+  "f4b592383d": [
     "Bereinigt ein Ende eines `edgeSides`-Ergebnisses.",
     "",
     "@param sides eine Seite, eine Liste oder nichts",
-    "@returns die gültigen, verschiedenen Seiten; undefined, wenn das alle vier erlaubt (oder keine nennt)"
+    "@returns die gültigen, verschiedenen Seiten, undefined, wenn das alle vier erlaubt (oder keine nennt)"
   ],
   "a6562decc9": [
     "Entfernt mehrfach vorkommende Knoten, z. B. einen Compound-Knoten, an dem viele Kanten enden.",

@@ -8,8 +8,8 @@ import type { Point, Side } from "../shared/geometry";
 import type { Avoid, ConnEndLike, ConnRef, Router, RoutingOptionValue, RoutingParameterValue, ShapeRef } from "./api";
 
 /**
- * A member of a libavoid enum by name, or undefined for a name it does not have;
- * own properties only, so names like "toString" are not found.
+ * A member of a libavoid enum by name, or undefined for a name it does not have.
+ * Own properties only, so names like "toString" are not found.
  *
  * @param members the enum, e.g. `avoid.RoutingParameter`
  * @param name    the member's name, from options
@@ -28,7 +28,7 @@ export class LibavoidSession
 {
     /** The loaded libavoid instance the router is created with. */
     private readonly avoid: Avoid;
-    /** The router of this run; owns the shapes, pins and connectors. */
+    /** The router of this run. It owns the shapes, pins and connectors. */
     private readonly router: Router;
 
     /**
@@ -90,13 +90,13 @@ export class LibavoidSession
     }
 
     /**
-     * Adds a pin in the centre of one side of a shape. Connectors attach to a pin class;
-     * all pins of a shape with the same class are interchangeable, and any number of
+     * Adds a pin in the centre of one side of a shape. Connectors attach to a pin class.
+     * All pins of a shape with the same class are interchangeable, and any number of
      * connectors may share a pin.
      *
      * @param shape   the shape, see {@link LibavoidSession.addShape}
      * @param classId the pin class connectors refer to, see {@link LibavoidSession.shapeEnd}
-     * @param side    the side the pin sits on; connectors leave it facing outwards
+     * @param side    the side the pin sits on. Connectors leave it facing outwards
      */
     addPin(shape: ShapeRef, classId: number, side: Side): void
     {
@@ -109,7 +109,7 @@ export class LibavoidSession
         };
         shape.addPin({
             classId,
-            // fractions of the shape size, (0, 0) = top left corner; exactly on the border
+            // fractions of the shape size, (0, 0) = top left corner, exactly on the border
             x: side === "left" ? 0 : side === "right" ? 1 : 0.5,
             y: side === "top" ? 0 : side === "bottom" ? 1 : 0.5,
             directions: direction[side],
@@ -117,7 +117,7 @@ export class LibavoidSession
     }
 
     /**
-     * A connector end at any pin of a class of a shape; libavoid picks the pin.
+     * A connector end at any pin of a class of a shape. libavoid picks the pin.
      *
      * @param shape    the shape the connector attaches to
      * @param pinClass the class of the pins it may use, see {@link LibavoidSession.addPin}
@@ -129,7 +129,7 @@ export class LibavoidSession
     }
 
     /**
-     * A connector end at a free point, not attached to a shape; the connector may leave it in any direction.
+     * A connector end at a free point, not attached to a shape. The connector may leave it in any direction.
      *
      * @param point where the connector starts or ends
      * @returns the end, for {@link LibavoidSession.connectEnds}
@@ -162,7 +162,7 @@ export class LibavoidSession
         connector.setRoutingCheckpoints(points.map(({ x, y }: Point) => ({ x, y })));
     }
 
-    /** Routes all connectors; afterwards {@link LibavoidSession.pointsOf} returns their routes. */
+    /** Routes all connectors. Afterwards {@link LibavoidSession.pointsOf} returns their routes. */
     route(): void
     {
         this.router.processTransaction();
@@ -179,7 +179,7 @@ export class LibavoidSession
         return connector.displayRoute().map(({ x, y }: Point) => ({ x, y }));
     }
 
-    /** Frees the router and everything added to it; the session cannot be used afterwards. */
+    /** Frees the router and everything added to it. The session cannot be used afterwards. */
     dispose(): void
     {
         this.router.delete();

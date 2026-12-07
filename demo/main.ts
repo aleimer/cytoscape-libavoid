@@ -35,7 +35,7 @@ const twElements: ElementDefinition[] = [
 ];
 
 // ?graph=plant: the steel plant of plant-graph.ts, with many crowded gaps and
-// groups; a double click collapses or expands a group
+// groups. A double click collapses or expands a group
 const params = new URLSearchParams(location.search);
 const graph = params.get("graph");
 const plant = graph === "plant";

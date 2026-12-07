@@ -1,16 +1,17 @@
 {
   "172c37629c": "Lädt das WebAssembly-Modul von libavoid, einmal pro Seite.",
   "c37b85d57c": "Der Loader von libavoid-js, ein Singleton: Das Modul lässt sich pro Seite nur einmal laden.",
-  "8ff0535362": "Das laufende oder fertige Laden, von allen Aufrufern geteilt; null vor dem ersten Aufruf und nach einem fehlgeschlagenen.",
-  "50c38e5af4": "Die wasmUrl, die {@link loading} verwendet; undefined = Vorgabe von libavoid-js.",
-  "d0886fee87": [
-    "Lädt das WebAssembly-Modul von libavoid einmal und merkt sich die Instanz; spätere Aufrufe",
+  "0e7fb227e0": "Das laufende oder fertige Laden, von allen Aufrufern geteilt. Es ist null vor dem ersten Aufruf und nach einem fehlgeschlagenen.",
+  "7fcd325e70": "Die wasmUrl, die {@link loading} verwendet, undefined = Vorgabe von libavoid-js.",
+  "7fe466f620": "das Modul ist in libavoid-js ein Singleton und lässt sich nicht von einer zweiten URL laden",
+  "69ebb55c3b": "einen neuen Versuch erlauben, z. B. mit einer korrigierten wasmUrl",
+  "fe83f62daa": [
+    "Lädt das WebAssembly-Modul von libavoid einmal und merkt sich die Instanz. Spätere Aufrufe",
     "nutzen sie wieder. Ein fehlgeschlagenes Laden wird beim nächsten Aufruf neu versucht.",
     "",
-    "@param wasmUrl wo die Anwendung libavoid.wasm ausliefert; in Node.js nicht nötig. Nur der",
-    "  erste Aufruf verwendet sie; eine abweichende URL bei einem späteren Aufruf wird mit einer Warnung in der Konsole ignoriert.",
+    "@param wasmUrl wo die Anwendung libavoid.wasm ausliefert. Nicht nötig, wo libavoid-js die",
+    "  Datei selbst findet. Nur der erste Aufruf verwendet sie. Eine abweichende URL bei einem",
+    "  späteren Aufruf wird mit einer Warnung in der Konsole ignoriert.",
     "@returns die initialisierte Instanz"
-  ],
-  "7fe466f620": "das Modul ist in libavoid-js ein Singleton und lässt sich nicht von einer zweiten URL laden",
-  "69ebb55c3b": "einen neuen Versuch erlauben, z. B. mit einer korrigierten wasmUrl"
+  ]
 }

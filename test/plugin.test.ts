@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { before, test } from "node:test";
 import register, { loadLibavoid } from "../src";
 import type { Avoid, RoutingOptions } from "../src";
-import { countRoutes, createCy, obstacleElements, setGrabbed, wait } from "./helpers";
+import { at, countRoutes, createCy, must, obstacleElements, setGrabbed, wait } from "./test-helpers.spec";
 
 let avoid: Avoid;
 before(async () =>
@@ -124,7 +124,7 @@ test("edges to compound nodes are routed from their border, edges into their own
         await routing.ready;
         const route = routing.getRoute("gb");
         assert.ok(route && route.length >= 4, "routed around c");
-        assert.equal(route[0]!.x, cy.$id("g").boundingBox({ includeLabels: false }).x2, "starts on the right side of g");
+        assert.equal(at(route, 0).x, cy.$id("g").boundingBox({ includeLabels: false }).x2, "starts on the right side of g");
         assert.equal(cy.$id("gb").style("curve-style"), "segments");
         assert.equal(routing.getRoute("xg"), undefined, "child to its own parent is left alone");
         assert.equal(cy.$id("xg").style("curve-style"), "taxi");
@@ -148,9 +148,9 @@ test("edgeSides restricts the sides, and a change is picked up", async () =>
         side = "bottom";
         cy.$id("a").data("flip", true); // any change re-reads the option
         await wait(30);
-        const route = routing.getRoute("ab")!;
-        assert.equal(route[0]!.y, y2, "now at the bottom");
-        assert.equal(route[route.length - 1]!.y, y2);
+        const route = must(routing.getRoute("ab"));
+        assert.equal(at(route, 0).y, y2, "now at the bottom");
+        assert.equal(at(route, route.length - 1).y, y2);
     }
     finally
     {
@@ -254,7 +254,7 @@ test("hideEdgesOnDrag hides the edges of a dragged node until they are routed ag
         await wait(30);
         assert.equal(opacity("ab"), 1, "shown on release");
 
-        // routed in full at y 40; dragged away and back: the skipped run must still show it
+        // routed in full at y 40. Dragged away and back: the skipped run must still show it
         setGrabbed(a, true);
         a.position({ x: 0, y: 60 });
         a.position({ x: 0, y: 40 });
@@ -338,6 +338,49 @@ test("a failing re-route emits avoiderror and the plugin keeps running", async (
         cy.$id("c").position({ x: 150, y: 300 });
         await wait(30);
         assert.equal(routing.getRoute("ab")?.length, 2, "routes again once the input is valid");
+    }
+    finally
+    {
+        console.error = consoleError;
+        cy.destroy();
+    }
+});
+
+test("a failing run shows the edges hidden while dragging again, in the stylesheet's look", async () =>
+{
+    const cy = createCy([
+        ...obstacleElements(),
+        { data: { id: "d" }, position: { x: 0, y: 200 } },
+        { data: { id: "cd", source: "c", target: "d" } },
+    ]);
+    let broken = false;
+    const flaky = new Proxy(avoid, {
+        get: (target, key, receiver) =>
+            key === "Router" && broken ?
+                function()
+                {
+                    throw new Error("libavoid broke");
+                } :
+                Reflect.get(target, key, receiver),
+    });
+    const routing = cy.libavoid({ libavoid: flaky, hideEdgesOnDrag: true, rerouteOnDrag: false });
+    const consoleError = console.error;
+    console.error = () => undefined; // the plugin logs the error
+    try
+    {
+        await routing.ready;
+        const a = cy.$id("a");
+        setGrabbed(a, true);
+        a.position({ x: 0, y: 20 });
+        assert.equal(Number(cy.$id("ab").style("line-opacity")), 0);
+        broken = true;
+        setGrabbed(a, false);
+        a.emit("free");
+        await wait(30);
+        assert.equal(Number(cy.$id("ab").style("line-opacity")), 1, "visible again");
+        assert.equal(cy.$id("ab").style("curve-style"), "taxi", "not along its stale route");
+        assert.equal(routing.getRoute("ab"), undefined);
+        assert.equal(cy.$id("cd").style("curve-style"), "segments", "the other edge keeps its route");
     }
     finally
     {

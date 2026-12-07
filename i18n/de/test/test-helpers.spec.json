@@ -1,0 +1,34 @@
+{
+  "cd21fb9ab1": "Gemeinsame Test-Hilfen, selbst keine Tests: node:test führt *.test.ts aus, Karma nur test/unit/**/*.spec.ts.",
+  "51175ebfdd": "Ein achsenparalleles Rechteck, gegeben durch seine Ränder, x1 <= x2 und y1 <= y2.",
+  "b8ddf1aae8": "Der linke Rand.",
+  "6fd2bef21d": "Der rechte Rand.",
+  "0272c1c2bf": "Der obere Rand.",
+  "50f816a1f2": "Der untere Rand.",
+  "b27370f96a": "Die Bounding Box eines Knotens, auf jeder Seite um padding erweitert.",
+  "292b028099": "Kreuzt das achsenparallele Segment a-b das offene Innere von r?",
+  "8f9efbeede": "Ein Headless-Cytoscape-Graph mit Knoten von 40 x 40 px und Taxi-Kanten von 3 px.",
+  "6b0c39dd8f": "das Standard-Layout 'null' würde jeden Knoten auf (0, 0) setzen",
+  "b2597d9794": "Zwei Knoten a und b mit einem Hindernis c dazwischen, Kante ab.",
+  "7b6ff838c1": [
+    "Headless-Cytoscape hat keine Maus, daher wird das Greifen über das private Flag",
+    "und das `grab`-Event nachgestellt, das der Renderer auslöst. Loslassen löst kein",
+    "`free` aus. Die Tests senden es selbst, wo es auf das Loslassen ankommt."
+  ],
+  "641e94260b": "Erfüllt sich nach ms Millisekunden, damit verzögertes Routing laufen kann.",
+  "15bfd207bc": "Zählt die `avoidrouted`-Events eines Graphen.",
+  "352f48fde6": [
+    "Wo Cytoscape eine Kante mit diesem `segments`-Style zeichnet: die absoluten Punkte",
+    "der Linie, vom Quell- zum Zielende. Die Umkehrung von segmentStyleFor(), um zu",
+    "prüfen, dass der Style die Route zeichnet, aus der er entstanden ist."
+  ],
+  "35d21aaf40": [
+    "`items.at(index)` (negative Werte zählen vom Ende), lässt den Test scheitern, wenn es das",
+    "Element nicht gibt: statt `items[index]!`, das erst später mit einem unklaren Fehler scheitert."
+  ],
+  "8a51e4b3e9": "`map.get(key)`, lässt den Test scheitern, wenn der Schlüssel fehlt: statt `map.get(key)!`.",
+  "00619720d5": [
+    "Ein Wert, auf den sich der Test verlässt. Lässt ihn scheitern, wenn der Wert null oder",
+    "undefined ist: statt `value!`."
+  ]
+}

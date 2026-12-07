@@ -27,7 +27,7 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run deps:check
-      - name: src-de (German comments) up to date with src
+      - name: src-de / test-de (German comments) up to date with src / test
         run: npm run de:check
       - run: npm test
       - name: unit specs (Jasmine) in headless Chrome with Karma

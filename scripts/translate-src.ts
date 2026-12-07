@@ -1,19 +1,23 @@
 /**
- * Builds src-de/, the plugin with German comments, from src/ and the
- * translations in i18n/de/. The code is copied unchanged; only comments are
- * replaced, so src-de/ can never differ from src/ in what it does.
+ * Builds src-de/ and test-de/, the plugin and its tests with German comments,
+ * from src/, test/ and the translations in i18n/de/. The code is copied
+ * unchanged. Only comments are replaced, so the copies can never differ from the
+ * originals in what they do.
  *
- *   node scripts/translate-src.ts               writes src-de/; fails if a comment has no translation
- *   node scripts/translate-src.ts --check       only checks that src-de/ is up to date and complete
+ *   node scripts/translate-src.ts               writes src-de/ and test-de/, fails if a comment has no translation
+ *   node scripts/translate-src.ts --check       only checks that both are up to date and complete
  *   node scripts/translate-src.ts --todo FILE   writes the untranslated comments to FILE (JSON), to translate
  *
- * Translations: i18n/de/<path in src without .ts>.json, an object from a
+ * Translations: i18n/de/<path in src without .ts>.json, for the tests
+ * i18n/de/test/<path in test without .ts>.json. Each is an object from a
  * comment's id to its German text (a string, or an array of lines for a
  * multi-line comment). The id is a hash of the English comment, so a changed
  * comment gets a new id and shows up as untranslated. Licence banners
  * (`/*! ... *\/`) stay as they are. Other files (README.md) are translated as a
- * whole in i18n/de/; their first line names the hash of the English file they
- * were translated from.
+ * whole in i18n/de/. Their first line names the hash of the English file they
+ * were translated from. German text runs longer than English, so block and JSDoc
+ * comments are wrapped to MAX_LINE. A `//` comment that does not fit is a problem
+ * to fix in its translation.
  */
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -22,9 +26,25 @@ import { dirname, join, relative } from "node:path";
 import { parseArgs } from "node:util";
 import { parseSync } from "oxc-parser";
 
-const SOURCE = "src";
-const TARGET = "src-de";
 const TRANSLATIONS = "i18n/de";
+
+/** A folder and its copy with German comments. */
+interface Tree
+{
+    /** The folder with the English comments. */
+    source: string;
+    /** The copy with the German comments. */
+    target: string;
+    /** Where its translations are, below {@link TRANSLATIONS}: "" or a folder with a trailing slash. */
+    translations: string;
+}
+
+const TREES: Tree[] = [
+    { source: "src", target: "src-de", translations: "" },
+    { source: "test", target: "test-de", translations: "test/" },
+];
+/** The longest line, as max-len in style-check.ts. */
+const MAX_LINE = 128;
 
 const { values: args } = parseArgs({ options: { check: { type: "boolean" }, todo: { type: "string" } } });
 
@@ -42,7 +62,7 @@ interface CommentText
 {
     /** `//`, `/*` or `/**` */
     kind: "line" | "block" | "jsdoc";
-    /** The text lines without comment markers; indentation inside the comment (code examples) is kept. */
+    /** The text lines without comment markers. Indentation inside the comment (code examples) is kept. */
     lines: string[];
     /** Whether the comment fits on one line in the source. */
     singleLine: boolean;
@@ -102,19 +122,71 @@ function indentAt(source: string, offset: number): string
     return /^[ \t]*/.exec(source.slice(lineStart, offset))?.[0] ?? "";
 }
 
-/** Writes a comment in the source's style, indented by `indent` from the second line on. */
-function render(kind: CommentText["kind"], lines: readonly string[], singleLine: boolean, indent: string): string
+/**
+ * Splits a comment line into words to wrap at: spaces inside `code` and {@link …}
+ * do not split.
+ */
+function wordsOf(line: string): string[]
+{
+    return line.match(/(?:`[^`]*`|\{@[^}]*\}|[^\s`{]+|[`{])+/g) ?? [];
+}
+
+/**
+ * Wraps one comment line to `width` characters. Continuation lines of a tag
+ * (`@param`) or list item (`- `) are indented two more spaces, as in src/.
+ */
+function wrap(line: string, width: number): string[]
+{
+    if (line.length <= width)
+    {
+        return [line];
+    }
+    const leading = /^\s*/.exec(line)?.[0] ?? "";
+    const continuation = leading + (/^\s*(@|- )/.test(line) ? "  " : "");
+    const wrapped: string[] = [];
+    let current = leading;
+    for (const word of wordsOf(line))
+    {
+        const candidate = current.trim() === "" ? current + word : `${current} ${word}`;
+        if (candidate.length > width && current.trim() !== "")
+        {
+            wrapped.push(current);
+            current = continuation + word;
+        }
+        else
+        {
+            current = candidate;
+        }
+    }
+    wrapped.push(current);
+    return wrapped;
+}
+
+/**
+ * Writes a comment in the source's style, indented by `indent` from the second line
+ * on. `column` is where the comment starts. A block or JSDoc comment is wrapped to
+ * fit within MAX_LINE, a `//` comment is returned as it is.
+ */
+function render(
+    kind: CommentText["kind"],
+    lines: readonly string[],
+    singleLine: boolean,
+    indent: string,
+    column: number,
+): string
 {
     if (kind === "line")
     {
         return `// ${lines.join(" ")}`;
     }
     const open = kind === "jsdoc" ? "/**" : "/*";
-    if (singleLine && lines.length === 1)
+    const oneLine = `${open} ${lines[0] ?? ""} */`;
+    if (singleLine && lines.length === 1 && column + oneLine.length <= MAX_LINE)
     {
-        return `${open} ${lines[0] ?? ""} */`;
+        return oneLine;
     }
-    const body = lines.map((line) => `${indent} *${line === "" ? "" : ` ${line}`}`);
+    const width = MAX_LINE - indent.length - " * ".length;
+    const body = lines.flatMap((line) => wrap(line, width)).map((line) => `${indent} *${line === "" ? "" : ` ${line}`}`);
     return [open, ...body, `${indent} */`].join("\n");
 }
 
@@ -148,7 +220,10 @@ async function loadTranslations(): Promise<{ all: Map<string, string[]>; files: 
 /** A comment without a translation, for --todo. */
 interface Missing
 {
+    /** The source file, e.g. src/index.ts. */
     file: string;
+    /** Its translation file, relative to {@link TRANSLATIONS}. */
+    json: string;
     id: string;
     english: string[];
 }
@@ -156,57 +231,71 @@ interface Missing
 const { all: translations, files: translationFiles } = await loadTranslations();
 const used = new Set<string>();
 const missing: Missing[] = [];
+/** Path of a file in a target folder -> its content. */
 const output = new Map<string, string>();
 const problems: string[] = [];
 
-for (const file of await filesIn(SOURCE))
+for (const tree of TREES)
 {
-    const source = await readFile(join(SOURCE, file), "utf8");
-    if (!file.endsWith(".ts"))
+    for (const file of await filesIn(tree.source))
     {
-        const translated = join(TRANSLATIONS, file);
-        if (!existsSync(translated))
+        const sourcePath = `${tree.source}/${file}`;
+        const targetPath = `${tree.target}/${file}`;
+        const source = await readFile(sourcePath, "utf8");
+        if (!file.endsWith(".ts"))
         {
-            problems.push(`${file}: no translation, add ${translated.replaceAll("\\", "/")}`);
+            const translated = `${TRANSLATIONS}/${tree.translations}${file}`;
+            if (!existsSync(translated))
+            {
+                problems.push(`${sourcePath}: no translation, add ${translated}`);
+                continue;
+            }
+            const [header = "", ...rest] = (await readFile(translated, "utf8")).split("\n");
+            const expected = hash(source);
+            if (!header.includes(expected))
+            {
+                problems.push(`${sourcePath} changed: update ${translated} and put ${expected} in its first line`);
+            }
+            output.set(targetPath, rest.join("\n"));
             continue;
         }
-        const [header = "", ...rest] = (await readFile(translated, "utf8")).split("\n");
-        const expected = hash(source);
-        if (!header.includes(expected))
+        const json = `${tree.translations}${file.replace(/\.ts$/, ".json")}`;
+        const { comments } = parseSync(file, source) as unknown as { comments: AstComment[]; };
+        let result = "";
+        let position = 0;
+        for (const comment of comments)
         {
-            problems.push(
-                `${file} changed: update ${translated.replaceAll("\\", "/")} and put ${expected} in its first line`,
-            );
+            result += source.slice(position, comment.start);
+            position = comment.end;
+            const original = source.slice(comment.start, comment.end);
+            if (comment.type === "Block" && comment.value.startsWith("!"))
+            {
+                result += original; // licence banner, kept verbatim
+                continue;
+            }
+            const text = textOf(comment);
+            const id = idOf(text);
+            const german = translations.get(id);
+            if (!german)
+            {
+                missing.push({ file: sourcePath, json, id, english: text.lines });
+                result += original;
+                continue;
+            }
+            used.add(id);
+            const lineStart = source.lastIndexOf("\n", comment.start - 1) + 1;
+            result += render(text.kind, german, text.singleLine, indentAt(source, comment.start), comment.start - lineStart);
         }
-        output.set(file, rest.join("\n"));
-        continue;
+        const content = result + source.slice(position);
+        content.split("\n").forEach((line, i) =>
+        {
+            if (line.length > MAX_LINE)
+            {
+                problems.push(`${targetPath}:${i + 1}: longer than ${MAX_LINE} characters, shorten its translation`);
+            }
+        });
+        output.set(targetPath, content);
     }
-    const { comments } = parseSync(file, source) as unknown as { comments: AstComment[]; };
-    let result = "";
-    let position = 0;
-    for (const comment of comments)
-    {
-        result += source.slice(position, comment.start);
-        position = comment.end;
-        const original = source.slice(comment.start, comment.end);
-        if (comment.type === "Block" && comment.value.startsWith("!"))
-        {
-            result += original; // licence banner, kept verbatim
-            continue;
-        }
-        const text = textOf(comment);
-        const id = idOf(text);
-        const german = translations.get(id);
-        if (!german)
-        {
-            missing.push({ file, id, english: text.lines });
-            result += original;
-            continue;
-        }
-        used.add(id);
-        result += render(text.kind, german, text.singleLine, indentAt(source, comment.start));
-    }
-    output.set(file, result + source.slice(position));
 }
 
 for (const { file, id, english } of missing)
@@ -218,10 +307,9 @@ const unused = [...translations.keys()].filter((id) => !used.has(id));
 if (args.todo)
 {
     const todo: Record<string, Record<string, Translation>> = {};
-    for (const { file, id, english } of missing)
+    for (const { json, id, english } of missing)
     {
-        const target = file.replace(/\.ts$/, ".json");
-        todo[target] = { ...todo[target], [id]: english.length === 1 ? english[0] ?? "" : english };
+        todo[json] = { ...todo[json], [id]: english.length === 1 ? english[0] ?? "" : english };
     }
     await writeFile(args.todo, `${JSON.stringify(todo, null, 2)}\n`);
     console.log(`${missing.length} untranslated comments written to ${args.todo}`);
@@ -229,28 +317,34 @@ if (args.todo)
 
 if (args.check)
 {
-    const existing = existsSync(TARGET) ? await filesIn(TARGET) : [];
-    for (const file of new Set([...existing, ...output.keys()]))
+    for (const tree of TREES)
     {
-        const wanted = output.get(file);
-        const actual = existing.includes(file) ? await readFile(join(TARGET, file), "utf8") : undefined;
-        if (wanted !== actual)
+        const existing = existsSync(tree.target) ? (await filesIn(tree.target)).map((file) => `${tree.target}/${file}`) : [];
+        const wanted = [...output.keys()].filter((path) => path.startsWith(`${tree.target}/`));
+        for (const path of new Set([...existing, ...wanted]))
         {
-            problems.push(`${TARGET}/${file} is out of date, run node scripts/translate-src.ts`);
+            const actual = existing.includes(path) ? await readFile(path, "utf8") : undefined;
+            if (output.get(path) !== actual)
+            {
+                problems.push(`${path} is out of date, run node scripts/translate-src.ts`);
+            }
         }
     }
     for (const id of unused)
     {
-        problems.push(`translation ${id} belongs to no comment in ${SOURCE}/, run node scripts/translate-src.ts`);
+        problems.push(`translation ${id} belongs to no comment, run node scripts/translate-src.ts`);
     }
 }
 else if (problems.length === 0)
 {
-    await rm(TARGET, { recursive: true, force: true });
-    for (const [file, content] of output)
+    for (const tree of TREES)
     {
-        await mkdir(dirname(join(TARGET, file)), { recursive: true });
-        await writeFile(join(TARGET, file), content);
+        await rm(tree.target, { recursive: true, force: true });
+    }
+    for (const [path, content] of output)
+    {
+        await mkdir(dirname(path), { recursive: true });
+        await writeFile(path, content);
     }
     // drop translations of comments that no longer exist
     for (const [file, entries] of translationFiles)
@@ -261,7 +355,8 @@ else if (problems.length === 0)
             await writeFile(join(TRANSLATIONS, file), `${JSON.stringify(kept, null, 2)}\n`);
         }
     }
-    console.log(`wrote ${TARGET}/ (${output.size} files, ${used.size} translated comments)`);
+    const targets = TREES.map((tree) => `${tree.target}/`).join(" and ");
+    console.log(`wrote ${targets} (${output.size} files, ${used.size} translated comments)`);
 }
 
 if (problems.length > 0)

@@ -18,7 +18,7 @@ export interface DetourOptions
 {
     /** Space kept between neighbouring strokes (px). */
     spacing: number;
-    /** libavoid's shapeBufferDistance; the detour gap keeps it to the nodes. */
+    /** libavoid's shapeBufferDistance: the detour gap keeps it to the nodes. */
     clearance: number;
     /**
      * At most this many detours, the segments passing through over the longest distance first:
@@ -30,9 +30,9 @@ export interface DetourOptions
 /** A gap between nodes across a segment's axis. */
 interface Gap
 {
-    /** Where the gap starts on the segment's {@link Segment.positionAxis}; may be -Infinity. */
+    /** Where the gap starts on the segment's {@link Segment.positionAxis}, may be -Infinity. */
     low: number;
-    /** Where it ends; may be Infinity. */
+    /** Where it ends, may be Infinity. */
     high: number;
 }
 
@@ -47,12 +47,12 @@ interface Evicted
 
 /**
  * Finds gaps between nodes that more parallel edges use than fit
- * into them. The segments that stay in such a gap are the short, local ones;
- * for each of the others it picks a point in the nearest gap that is free
+ * into them. The segments that stay in such a gap are the short, local ones.
+ * For each of the others it picks a point in the nearest gap that is free
  * of nodes over the segment's whole length and clearly wider. Routing again with
  * these points as checkpoints moves the edges there.
  *
- * @param geometry the routes of a libavoid run, before they are separated; not changed
+ * @param geometry the routes of a libavoid run, before they are separated, not changed
  * @param options  spacing, clearance and the maximum number of detours
  * @returns edge id -> checkpoint
  */
@@ -64,11 +64,11 @@ export function findDetours(geometry: RouteGeometry, options: DetourOptions): Ma
 /** The search behind {@link findDetours}, with the bookkeeping of the gaps that already got detours. */
 class DetourFinder
 {
-    /** The routes to search; never changed. */
+    /** The routes to search, never changed. */
     private readonly geometry: RouteGeometry;
     /** See {@link findDetours}. */
     private readonly options: DetourOptions;
-    /** How many detours each gap got so far, to line them up; keyed by axis and gap bounds. */
+    /** How many detours each gap got so far, to line them up. Keyed by axis and gap bounds. */
     private readonly sentToGap: Map<string, number> = new Map<string, number>();
 
     /**
@@ -121,7 +121,7 @@ class DetourFinder
      * The next free position in a gap for a detour, and counts it as taken: detours
      * into the same gap line up from its side facing the crowded one, but not beyond its centre.
      *
-     * @param segment the segment to detour; its width sets the step
+     * @param segment the segment to detour. Its width sets the step
      * @param gap     the gap it goes to, see {@link DetourFinder.nearestWideGap}
      * @returns the position on the segment's {@link Segment.positionAxis}
      */
@@ -139,7 +139,7 @@ class DetourFinder
 
     /**
      * The segments that do not fit into their gap. Per bundle of overlapping inner
-     * segments, the shortest ones stay as long as there is room; the rest are evicted.
+     * segments, the shortest ones stay as long as there is room. The rest are evicted.
      *
      * @returns the evicted segments with the room of their gap, unsorted
      */
@@ -227,7 +227,7 @@ class DetourFinder
      * The gaps between the nodes beside a segment, across its axis.
      *
      * @param segment the segment whose span the nodes must reach into
-     * @returns the gaps from low to high; the first and last are unbounded
+     * @returns the gaps from low to high. The first and last are unbounded
      */
     private gapsAcross(segment: Segment): Gap[]
     {

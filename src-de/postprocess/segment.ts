@@ -27,7 +27,7 @@ export class Segment
 {
     /** ID der Kante, zu deren Route dieses Segment gehört. */
     readonly edgeId: string;
-    /** Die ganze Route; das Verschieben des Segments ändert sie direkt. */
+    /** Die ganze Route. Das Verschieben des Segments ändert sie direkt. */
     readonly route: Point[];
     /** Wo das Segment in {@link Segment.route} beginnt. */
     readonly startIndex: number;
@@ -65,7 +65,9 @@ export class Segment
         return itemAt(this.route, this.startIndex)[this.positionAxis];
     }
 
-    /** Von wo bis wo das Segment entlang seiner Länge reicht, auf der anderen Achse: der y-Bereich eines senkrechten Segments. */
+    /**
+     * Von wo bis wo das Segment entlang seiner Länge reicht, auf der anderen Achse: der y-Bereich eines senkrechten Segments.
+     */
     get span(): [number, number]
     {
         const along: Axis = otherAxis(this.positionAxis);
@@ -82,7 +84,7 @@ export class Segment
     }
 
     /**
-     * Zerlegt alle Routen in ihre orthogonalen Segmente; diagonale werden übersprungen.
+     * Zerlegt alle Routen in ihre orthogonalen Segmente. Diagonale werden übersprungen.
      * Die Routen werden direkt verwendet, nicht kopiert, sodass das Verschieben eines Segments sie ändert.
      *
      * @param routes Kanten-ID -> Routenpunkte
@@ -140,7 +142,7 @@ export class Segment
      * liegen, dass sich ihre Striche berühren. Überlappungen bis {@link MIN_SHARED_LENGTH} zählen nicht.
      *
      * @param other das Segment, mit dem verglichen wird
-     * @returns die gemeinsame Länge (px); 0 für senkrecht zueinander liegende Segmente und Segmente derselben Kante
+     * @returns die gemeinsame Länge (px), 0 für senkrecht zueinander liegende Segmente und Segmente derselben Kante
      */
     overlapLength(other: Segment): number
     {
@@ -162,7 +164,8 @@ export class Segment
      * Ob sich dieses Segment und ein senkrechtes einer anderen Kante in einem X kreuzen.
      *
      * @param other das Segment, mit dem verglichen wird
-     * @returns true, wenn sie sich kreuzen; false, wenn sie sich nur an einem Ende berühren, parallel sind oder zur selben Kante gehören
+     * @returns true, wenn sie sich kreuzen, false, wenn sie sich nur an einem Ende berühren, parallel sind oder zur selben
+     *   Kante gehören
      */
     crosses(other: Segment): boolean
     {

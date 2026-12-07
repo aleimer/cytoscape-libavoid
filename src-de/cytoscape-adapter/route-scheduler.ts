@@ -1,7 +1,7 @@
 /**
  * Wann neu geroutet wird: höchstens ein Lauf pro Animation-Frame, und beim Ziehen eines
  * Knotens nach einer Ruhezeit (`dragRouteDelay`) und einer Pause (`dragRouteInterval`).
- * Weiß nichts über Cytoscape oder das Routing; sein Besitzer liefert beides.
+ * Weiß nichts über Cytoscape oder das Routing. Sein Besitzer liefert beides.
  */
 
 /** Was der Scheduler seinen Besitzer jedes Mal fragt, damit geänderte Optionen sofort gelten. */
@@ -9,15 +9,15 @@ export interface ScheduleTiming
 {
     /** @returns true, solange ein Knoten gezogen wird */
     dragging(): boolean;
-    /** @returns beim Ziehen: wie lange die Änderungen vor einem Lauf ruhen müssen (ms); 0 = keine Ruhezeit */
+    /** @returns beim Ziehen: wie lange die Änderungen vor einem Lauf ruhen müssen (ms), 0 = keine Ruhezeit */
     restDelay(): number;
-    /** @returns beim Ziehen: wie lange bis zum nächsten Lauf gewartet wird (ms); <= 0 = keine Pause */
+    /** @returns beim Ziehen: wie lange bis zum nächsten Lauf gewartet wird (ms), <= 0 = keine Pause */
     pause(): number;
 }
 
 /**
- * Ruft im nächsten Animation-Frame zurück: requestAnimationFrame im Browser,
- * ein Timer in Node.js (Tests).
+ * Ruft im nächsten Animation-Frame zurück: requestAnimationFrame, wo es das gibt,
+ * sonst ein Timer.
  *
  * @param callback wird einmal aufgerufen
  */
@@ -40,11 +40,11 @@ export class RouteScheduler
     private readonly timing: ScheduleTiming;
     /** Was ein geplanter Lauf aufruft. */
     private readonly run: () => void;
-    /** Ein Lauf wartet auf seinen Frame (oder seine Pause); weitere schedule()-Aufrufe schließen sich ihm an. */
+    /** Ein Lauf wartet auf seinen Frame (oder seine Pause). Weitere schedule()-Aufrufe schließen sich ihm an. */
     private pending: boolean = false;
-    /** Wartet beim Ziehen darauf, dass die Änderungen ruhen; jedes schedule() startet ihn neu. */
+    /** Wartet beim Ziehen darauf, dass die Änderungen ruhen, jedes schedule() startet ihn neu. */
     private restTimer: ReturnType<typeof setTimeout> | undefined;
-    /** Gesetzt von {@link RouteScheduler.stop}; es läuft nichts mehr. */
+    /** Gesetzt von {@link RouteScheduler.stop}. Es läuft nichts mehr. */
     private stopped: boolean = false;
 
     /**
@@ -82,7 +82,7 @@ export class RouteScheduler
         this.scheduleInFrame();
     }
 
-    /** Verwirft, was geplant ist; spätere Aufrufe von {@link RouteScheduler.schedule} tun nichts. */
+    /** Verwirft, was geplant ist. Spätere Aufrufe von {@link RouteScheduler.schedule} tun nichts. */
     stop(): void
     {
         this.stopped = true;
@@ -90,7 +90,7 @@ export class RouteScheduler
     }
 
     /**
-     * Läuft im nächsten Frame, nach der Zieh-Pause, falls es eine gibt; schließt sich einem
+     * Läuft im nächsten Frame, nach der Zieh-Pause, falls es eine gibt. Schließt sich einem
      * schon wartenden Lauf an, statt einen zweiten hinzuzufügen.
      */
     private scheduleInFrame(): void

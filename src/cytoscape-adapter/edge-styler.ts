@@ -15,11 +15,11 @@ interface RouteLook
 {
     /** The style bypass, see {@link segmentStyleFor}. */
     style: EdgeSegmentStyle;
-    /** `style` as JSON; equal keys mean equal styles. */
+    /** `style` as JSON. Equal keys mean equal styles. */
     key: string;
 }
 
-/** What one edge should look like; an edge with neither is left to the stylesheet. */
+/** What one edge should look like. An edge with neither is left to the stylesheet. */
 interface WantedLook
 {
     /** The segments style that draws its route. */
@@ -64,7 +64,7 @@ export class EdgeStyler
      * Draws every routed edge along its route, gives the edges that are no longer
      * routed their own look back, and shows the hidden edges whose route is now up to date.
      *
-     * @param routes        edge id -> route points; edges not in it lose their route style
+     * @param routes        edge id -> route points. Edges not in it lose their route style
      * @param options       corner radius and label position, see {@link segmentStyleFor}
      * @param nodePositions positions of the nodes when the routes were computed. The
      *   edge ends are anchored relative to them, so routes that arrive late (e.g. after
@@ -96,10 +96,11 @@ export class EdgeStyler
             const sourceCentre: Point = nodePositions.get(source.id()) ?? source.position();
             const targetCentre: Point = nodePositions.get(target.id()) ?? target.position();
             const style: EdgeSegmentStyle | null = segmentStyleFor(points, sourceCentre, targetCentre, options);
-            if (style)
-            {
-                this.want(edgeId, { route: { style, key: JSON.stringify(style) } });
-            }
+            /**
+             * no style (e.g. a one-point route between overlapping nodes): drop the previous
+             * route, which would otherwise stay drawn relative to the moved nodes
+             */
+            this.want(edgeId, { route: style ? { style, key: JSON.stringify(style) } : undefined });
         }
         this.markUpToDateVisible(nodePositions);
         this.render();
@@ -109,7 +110,7 @@ export class EdgeStyler
      * Hides edges until {@link EdgeStyler.setRoutes} or {@link EdgeStyler.unhideUpToDate}
      * finds their route up to date.
      *
-     * @param edges the edges to hide; only those with a route style are hidden
+     * @param edges the edges to hide. Only those with a route style are hidden
      */
     hide(edges: EdgeCollection): void
     {
@@ -135,6 +136,31 @@ export class EdgeStyler
         this.render();
     }
 
+    /**
+     * Gives the hidden edges their own look from the stylesheet back, e.g. after a
+     * failed run: they would stay invisible, and their routes are stale, as their
+     * nodes moved. The other edges keep their routes.
+     *
+     * @returns the ids of the edges reset
+     */
+    resetHidden(): string[]
+    {
+        const hidden: string[] = [];
+        for (const [edgeId, wanted] of this.wanted)
+        {
+            if (wanted.hidden)
+            {
+                hidden.push(edgeId);
+            }
+        }
+        for (const edgeId of hidden)
+        {
+            this.want(edgeId, NOTHING_WANTED); // after the loop: want() changes this.wanted
+        }
+        this.render();
+        return hidden;
+    }
+
     /** Gives every edge styled so far its own look from the stylesheet back. */
     reset(): void
     {
@@ -149,7 +175,7 @@ export class EdgeStyler
      * Changes the wanted look of an edge, to be written by the next {@link EdgeStyler.render}.
      *
      * @param edgeId the edge
-     * @param change the fields to change; the others keep their wanted value
+     * @param change the fields to change, the others keep their wanted value
      */
     private want(edgeId: string, change: Partial<WantedLook>): void
     {
@@ -200,7 +226,7 @@ export class EdgeStyler
     }
 
     /**
-     * Writes the difference for one edge and updates its records; an edge that is
+     * Writes the difference for one edge and updates its records. An edge that is
      * gone or needs nothing any more is forgotten.
      *
      * @param edgeId a dirty edge
@@ -211,7 +237,7 @@ export class EdgeStyler
         const edge: CollectionReturnValue = this.cy.getElementById(edgeId);
         if (!edge.isEdge())
         {
-            // gone: nothing to write to; a new edge with this id starts from the stylesheet
+            // gone: nothing to write to. A new edge with this id starts from the stylesheet
             this.written.delete(edgeId);
             this.forgetIfNothingWanted(edgeId, wanted);
             return;
@@ -268,7 +294,7 @@ export class EdgeStyler
  *
  * @param edge the edge to write to
  * @param from the route style on it now, if any
- * @param to   the route style to write; undefined = the stylesheet's own line
+ * @param to   the route style to write, undefined = the stylesheet's own line
  */
 function writeRoute(edge: SingularElementArgument, from: RouteLook | undefined, to: RouteLook | undefined): void
 {
@@ -323,7 +349,7 @@ function hideEdge(edge: SingularElementArgument): Partial<Record<HidingProperty,
  * Makes a hidden edge visible again.
  *
  * @param edge        the edge to show
- * @param appBypasses what {@link hideEdge} returned for it; properties without one go back to the stylesheet
+ * @param appBypasses what {@link hideEdge} returned for it. Properties without one go back to the stylesheet
  */
 function unhideEdge(edge: SingularElementArgument, appBypasses: Partial<Record<HidingProperty, string>>): void
 {
@@ -343,7 +369,7 @@ function unhideEdge(edge: SingularElementArgument, appBypasses: Partial<Record<H
 
 /**
  * The edge's bypass of a style property set by the app. Cytoscape marks bypassed
- * properties on the parsed style that pstyle() returns; neither is in its typings.
+ * properties on the parsed style that pstyle() returns. Neither is in its typings.
  *
  * @param edge     the edge
  * @param property a style property name
@@ -362,7 +388,7 @@ function bypassOf(edge: SingularElementArgument, property: string): string | und
  *
  * @param node            the node
  * @param routedPositions node id -> position when the routes were computed
- * @returns true if it is elsewhere now; a node without a routed position counts as moved
+ * @returns true if it is elsewhere now. A node without a routed position counts as moved
  */
 function hasMoved(node: NodeSingular, routedPositions: ReadonlyMap<string, Point>): boolean
 {

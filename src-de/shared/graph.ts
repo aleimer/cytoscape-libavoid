@@ -8,11 +8,11 @@ import type { Rect, Side } from "./geometry";
 /** Ein Rechteck, um das Kanten herumgeroutet werden (ein Hindernis) und an dem seine eigenen Kanten beginnen oder enden. */
 export interface GraphNode extends Rect
 {
-    /** Eindeutig unter den Knoten; Kanten beziehen sich darauf. */
+    /** Eindeutig unter den Knoten. Kanten beziehen sich darauf. */
     id: string;
     /**
      * false: nur ein Endpunkt, z. B. ein Compound-Knoten um andere Knoten. Seine Kanten enden
-     * in der Mitte der Seite, die zu ihrem anderen Ende zeigt; andere Kanten dürfen ihn kreuzen.
+     * in der Mitte der Seite, die zu ihrem anderen Ende zeigt. Andere Kanten dürfen ihn kreuzen.
      * @default true
      */
     obstacle?: boolean | undefined;
@@ -21,7 +21,7 @@ export interface GraphNode extends Rect
 /** Eine zu routende Verbindung zwischen zwei Knoten, angegeben über ihre IDs. */
 export interface GraphEdge
 {
-    /** Eindeutig unter den Kanten; die Routen sind danach geschlüsselt. */
+    /** Eindeutig unter den Kanten. Die Routen sind danach geschlüsselt. */
     id: string;
     /** {@link GraphNode.id} des Knotens, an dem die Kante beginnt. */
     source: string;
@@ -40,7 +40,7 @@ export interface GraphModel
 {
     /** Die Hindernisse und reinen Endpunkt-Knoten. */
     nodes: GraphNode[];
-    /** Die zu routenden Kanten; welche routbar sind, siehe {@link routableEdges}. */
+    /** Die zu routenden Kanten. Welche routbar sind, siehe {@link routableEdges}. */
     edges: GraphEdge[];
 }
 

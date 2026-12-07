@@ -1,4 +1,5 @@
 import { roundCoordinate, simplify } from "../../../src/postprocess/simplify";
+import { at } from "../../test-helpers.spec";
 
 describe("roundCoordinate", () =>
 {
@@ -42,7 +43,7 @@ describe("simplify", () =>
         const route = [{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: 10, y: 0 }];
         const result = simplify(route);
         expect(route.length).toBe(3);
-        expect(result[0]).not.toBe(route[0]!);
+        expect(result[0]).not.toBe(at(route, 0));
     });
 
     it("handles empty and single-point routes", () =>

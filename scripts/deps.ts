@@ -1,5 +1,5 @@
 // dependency-cruiser on src/:
-//   node scripts/deps.ts          writes docs/dependencies.md, the import graph as
+//   node scripts/deps.ts          writes dependencies.md, the import graph as
 //                                 Mermaid diagrams, one per folder and one per file
 //   node scripts/deps.ts --check  checks the layering rules of .dependency-cruiser.cjs
 //
@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 
 const OUT = "docs/dependencies.md";
 
-/** Runs depcruise on src/ and returns its output; throws if it exits with an error. */
+/** Runs depcruise on src/ and returns its output. Throws if it exits with an error. */
 function depcruise(...args: string[]): string
 {
     const npx = ["--yes", "-p", "node@24", "-p", "typescript@5", "-p", "dependency-cruiser@18.6.0", "--"];

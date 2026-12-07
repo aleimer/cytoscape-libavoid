@@ -1,6 +1,7 @@
 import { NODE_MARGIN, Segment } from "../../../src/postprocess/segment";
 import type { Point } from "../../../src/shared/geometry";
 import type { GraphModel } from "../../../src/shared/graph";
+import { at } from "../../test-helpers.spec";
 
 /** A route as a fresh array of points, from x / y pairs. */
 function route(...xy: number[]): Point[]
@@ -8,7 +9,7 @@ function route(...xy: number[]): Point[]
     const points: Point[] = [];
     for (let i = 0; i < xy.length; i += 2)
     {
-        points.push({ x: xy[i]!, y: xy[i + 1]! });
+        points.push({ x: at(xy, i), y: at(xy, i + 1) });
     }
     return points;
 }
@@ -52,16 +53,16 @@ describe("Segment", () =>
             const segments = Segment.splitRoutes(new Map([["ab", ab]]), model);
             expect(segments.map((s) => [s.startIndex, s.positionAxis])).toEqual([[0, "y"], [1, "x"], [2, "y"]]);
             expect(segments.every((s) => s.route === ab && s.width === 4 && s.movable)).toBeTrue();
-            expect(segments[0]!.ends.map((end) => [end.node.id, end.pointIndex])).toEqual([["a", 0]]);
-            expect(segments[1]!.ends).toEqual([]);
-            expect(segments[2]!.ends.map((end) => [end.node.id, end.pointIndex])).toEqual([["b", 3]]);
+            expect(at(segments, 0).ends.map((end) => [end.node.id, end.pointIndex])).toEqual([["a", 0]]);
+            expect(at(segments, 1).ends).toEqual([]);
+            expect(at(segments, 2).ends.map((end) => [end.node.id, end.pointIndex])).toEqual([["b", 3]]);
         });
 
         it("gives a single segment both ends", () =>
         {
-            const level: GraphModel = { ...model, nodes: [model.nodes[0]!, { ...model.nodes[1]!, y: 0 }] };
-            const [segment] = Segment.splitRoutes(new Map([["ab", route(20, 0, 180, 0)]]), level);
-            expect(segment!.ends.map((end) => end.node.id)).toEqual(["a", "b"]);
+            const level: GraphModel = { ...model, nodes: [at(model.nodes, 0), { ...at(model.nodes, 1), y: 0 }] };
+            const segment = at(Segment.splitRoutes(new Map([["ab", route(20, 0, 180, 0)]]), level), 0);
+            expect(segment.ends.map((end) => end.node.id)).toEqual(["a", "b"]);
         });
 
         it("skips diagonal segments", () =>
@@ -79,8 +80,8 @@ describe("Segment", () =>
         it("pins an end segment whose end is not on a node side", () =>
         {
             // starts at a's centre instead of its border
-            const [first] = Segment.splitRoutes(new Map([["ab", route(0, 0, 100, 0, 100, 100, 180, 100)]]), model);
-            expect(first!.movable).toBeFalse();
+            const first = at(Segment.splitRoutes(new Map([["ab", route(0, 0, 100, 0, 100, 100, 180, 100)]]), model), 0);
+            expect(first.movable).toBeFalse();
         });
     });
 
@@ -88,17 +89,17 @@ describe("Segment", () =>
     {
         it("is the node side minus half the stroke and the margin", () =>
         {
-            const [first] = Segment.splitRoutes(new Map([["ab", zigzag()]]), model);
+            const first = at(Segment.splitRoutes(new Map([["ab", zigzag()]]), model), 0);
             const reach = 20 - 2 - NODE_MARGIN; // half the side - half the stroke - margin
-            expect(first!.sideInterval(first!.ends[0]!)).toEqual([-reach, reach]);
+            expect(first.sideInterval(at(first.ends, 0))).toEqual([-reach, reach]);
         });
 
         it("is undefined when the stroke is wider than the side", () =>
         {
-            const wide: GraphModel = { ...model, edges: [{ ...model.edges[0]!, width: 50 }] };
-            const [first] = Segment.splitRoutes(new Map([["ab", zigzag()]]), wide);
-            expect(first!.sideInterval(first!.ends[0]!)).toBeUndefined();
-            expect(first!.movable).toBeFalse();
+            const wide: GraphModel = { ...model, edges: [{ ...at(model.edges, 0), width: 50 }] };
+            const first = at(Segment.splitRoutes(new Map([["ab", zigzag()]]), wide), 0);
+            expect(first.sideInterval(at(first.ends, 0))).toBeUndefined();
+            expect(first.movable).toBeFalse();
         });
     });
 

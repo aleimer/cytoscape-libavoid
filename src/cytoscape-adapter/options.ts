@@ -10,14 +10,17 @@ import type { EdgeStyleOptions } from "./route-style";
 
 /**
  * The options after the defaults are applied. `cy.libavoid()` and `setOptions()`
- * take any part of them; only the fields marked `?` have no default. The routing
+ * take any part of them. Only the fields marked `?` have no default. The routing
  * fields are documented on {@link RoutingOptions}.
  */
 export interface LibavoidOptions extends RoutingOptions
 {
-    /** URL of libavoid.wasm as served by the app. Not needed in Node.js. Only the first load uses it. */
+    /**
+     * URL of libavoid.wasm as served by the app. Not needed where libavoid-js finds
+     * the file itself. Only the first load uses it.
+     */
     wasmUrl?: string | undefined;
-    /** An already loaded libavoid instance (`AvoidLib.getInstance()`); skips loading. */
+    /** An already loaded libavoid instance (`AvoidLib.getInstance()`). Skips loading. */
     libavoid?: Avoid | undefined;
     /** Selector of the edges to route. @default 'edge' */
     edges: string;
@@ -50,13 +53,13 @@ export interface LibavoidOptions extends RoutingOptions
     /**
      * `'middle'`: Cytoscape's label position, on routes with an odd number of bends a corner.
      * `'longest-segment'`: the centre of the longest segment (a horizontal one if it is at
-     * least half as long); this replaces the edges' `text-margin-x` / `-y`.
+     * least half as long). This replaces the edges' `text-margin-x` / `-y`.
      * @default 'middle'
      */
     labelPosition: EdgeStyleOptions["labelPosition"];
     /** Re-route automatically when elements are added, removed, moved or changed. @default true */
     live: boolean;
-    /** With `live`: re-route continuously while a node is dragged; false = only on release. @default true */
+    /** With `live`: re-route continuously while a node is dragged, false = only on release. @default true */
     rerouteOnDrag: boolean;
     /**
      * With `rerouteOnDrag`: minimum pause between re-routes while a node is dragged (ms).
@@ -77,7 +80,7 @@ export interface LibavoidOptions extends RoutingOptions
      * moment they move until a route for their new position is applied, instead of
      * showing stale routes. Best combined with `dragRouteDelay` or `rerouteOnDrag: false`.
      * Bypasses of these two properties set by the app come back when the edges are
-     * shown; ones set while they are hidden are lost.
+     * shown. Ones set while they are hidden are lost.
      * @default false
      */
     hideEdgesOnDrag: boolean;
@@ -86,9 +89,9 @@ export interface LibavoidOptions extends RoutingOptions
 /** Result of the {@link LibavoidOptions.edgeSides} option. */
 export interface EdgeSides
 {
-    /** The side(s) of the source node the edge may leave from; missing = all four. */
+    /** The side(s) of the source node the edge may leave from, missing = all four. */
     source?: Side | readonly Side[] | undefined;
-    /** The side(s) of the target node the edge may end at; missing = all four. */
+    /** The side(s) of the target node the edge may end at, missing = all four. */
     target?: Side | readonly Side[] | undefined;
 }
 
@@ -103,7 +106,7 @@ export interface RoutedEventInfo
     totalMs: number;
 }
 
-/** The defaults of {@link LibavoidOptions}, frozen; `cy.libavoid(options)` merges `options` onto them. */
+/** The defaults of {@link LibavoidOptions}, frozen. `cy.libavoid(options)` merges `options` onto them. */
 export const DEFAULT_OPTIONS: Readonly<LibavoidOptions> = Object.freeze({
     ...DEFAULT_ROUTING_OPTIONS,
     edges: "edge",

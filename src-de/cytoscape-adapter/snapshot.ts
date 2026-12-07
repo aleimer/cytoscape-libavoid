@@ -44,7 +44,7 @@ export function takeSnapshot(cy: Core, options: ModelOptions, draft: boolean): S
 /**
  * Liest den zu routenden Graphen: die sichtbaren Hindernis-Knoten und die sichtbaren
  * Kanten zwischen zwei sichtbaren Knoten. Ein Kantenende, das kein Hindernis ist, z. B. ein
- * Compound-Knoten, kommt als reiner Endpunkt-Knoten dazu; Kanten zwischen einem
+ * Compound-Knoten, kommt als reiner Endpunkt-Knoten dazu. Kanten zwischen einem
  * Compound-Knoten und einem Knoten darin bleiben weg.
  *
  * @param cy            der Graph
@@ -64,7 +64,7 @@ export function readModel(cy: Core, options: ModelOptions, nodePositions: Map<st
         .flatMap((edge: EdgeSingular) => [edge.source(), edge.target()])
         .filter((node: NodeSingular) => !obstacleIds.has(node.id()));
 
-    // der Modellknoten eines Cytoscape-Knotens; merkt sich auch seine Position
+    // der Modellknoten eines Cytoscape-Knotens, merkt sich auch seine Position
     const toNode: (node: NodeSingular, obstacle: boolean) => GraphNode = (node: NodeSingular, obstacle: boolean): GraphNode =>
     {
         const { x, y }: Position = node.position();
@@ -141,7 +141,7 @@ function graphEdgeOf(edge: EdgeSingular, options: ModelOptions): GraphEdge
  * Bereinigt ein Ende eines `edgeSides`-Ergebnisses.
  *
  * @param sides eine Seite, eine Liste oder nichts
- * @returns die gültigen, verschiedenen Seiten; undefined, wenn das alle vier erlaubt (oder keine nennt)
+ * @returns die gültigen, verschiedenen Seiten, undefined, wenn das alle vier erlaubt (oder keine nennt)
  */
 function restrictedSides(sides: Side | readonly Side[] | undefined): Side[] | undefined
 {

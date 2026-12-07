@@ -1,13 +1,13 @@
 {
-  "46c9947586": [
+  "03ebd338db": [
     "Nachbearbeitung der Routen, die libavoid zurückgibt. libavoid hält einen Freiraum",
-    "(shapeBufferDistance) um Knoten ein und schiebt keine Segmente hinein; wo sich viele",
+    "(shapeBufferDistance) um Knoten ein und schiebt keine Segmente hinein. Wo sich viele",
     "Kanten eine enge Lücke zwischen Knoten teilen, legt es sie deshalb auf dieselbe Linie.",
     "Diese Schritte arbeiten auf einer RouteGeometry, um damit umzugehen:",
     "",
     "- findDetours() (detour-finder.ts) findet Lücken zwischen Knoten, die mehr Kanten",
     "  nutzen, als hineinpassen, und wählt für die Kanten, die nur durchlaufen, Checkpoints",
-    "  in breiteren Lücken; erneutes Routen durch sie verlegt die Kanten dorthin.",
+    "  in breiteren Lücken. Erneutes Routen durch sie verlegt die Kanten dorthin.",
     "- separateOverlaps() (overlap-separator.ts) schiebt die übrigen überlappenden",
     "  Segmente nach ihren Breiten auseinander, nutzt dafür bei Bedarf einen Teil des",
     "  Freiraums, dringt aber nie in einen Knoten ein. Das erste und letzte Segment einer",
@@ -22,12 +22,12 @@
   ],
   "923a92cbc2": "In Segmente zerlegte Routen, mit einem räumlichen Index und den Abfragen, die die Nachbearbeitungsschritte teilen.",
   "33baef12cd": "Der Graph, zu dem die Routen gehören.",
-  "1d7f9bf6dc": "Eine Kopie der Routen; das Verschieben von Segmenten ändert sie, die Eingabe bleibt, wie sie ist.",
+  "41c6c8f446": "Eine Kopie der Routen. Das Verschieben von Segmenten ändert sie, die Eingabe bleibt, wie sie ist.",
   "ed17939b0c": "Alle orthogonalen Segmente von {@link RouteGeometry.routes}, siehe {@link Segment.splitRoutes}.",
-  "547e2cdf69": "Findet Segmente nach Position; jedes Verschieben läuft über ihn.",
+  "dcc6e88a5d": "Findet Segmente nach Position. Jedes Verschieben läuft über ihn.",
   "df472c7718": "Die Segmente jeder Route, um die Nachbarn eines Segments in seiner Route zu finden.",
-  "e50035b175": [
-    "@param routes Kanten-ID -> Routenpunkte; kopiert, nicht geändert",
+  "bf3358c72c": [
+    "@param routes Kanten-ID -> Routenpunkte, kopiert, nicht geändert",
     "@param model  der Graph, zu dem die Routen gehören, für Kantenbreiten und Knoten"
   ],
   "f4e83621b2": [
@@ -59,16 +59,16 @@
     "@param high die größte Position",
     "@returns die Segmente, in keiner bestimmten Reihenfolge"
   ],
-  "f3f6406d8d": [
-    "Verschiebt ein Segment auf eine neue Position auf seiner Achse; seine Nachbarsegmente dehnen sich.",
+  "84fc27c23a": [
+    "Verschiebt ein Segment auf eine neue Position auf seiner Achse. Seine Nachbarsegmente dehnen sich.",
     "",
     "@param segment  eines der {@link RouteGeometry.segments}",
     "@param position die neue Position, z. B. innerhalb von {@link RouteGeometry.freeInterval}"
   ],
-  "cdef2308dc": [
+  "19bb8d28a5": [
     "Gruppen von Segmenten, die sich überlappen, direkt oder über andere Segmente der Gruppe.",
     "",
-    "@returns die Gruppen mit mindestens zwei Segmenten; jedes Segment ist in höchstens einer Gruppe"
+    "@returns die Gruppen mit mindestens zwei Segmenten. Jedes Segment ist in höchstens einer Gruppe"
   ],
   "adbbe98f98": [
     "Die Hindernisse neben einem Segment: Es quer zu seiner Achse zu verschieben, würde sie treffen.",
@@ -77,14 +77,14 @@
     "@param clearance wird vor der Prüfung um jeden Knoten ergänzt",
     "@returns die Hindernisse, die in die {@link Segment.span} des Segments hineinreichen, um `clearance` vergrößert"
   ],
-  "af173c9e62": [
+  "cfc791079d": [
     "Wo ein Segment entlang seiner Achse liegen darf, ohne in einen Knoten einzudringen, ohne",
     "seine Nachbarsegmente umzukehren und ohne über die Segmente dahinter hinauszugehen. End-Segmente",
-    "bleiben außerdem auf der Seite ihres Knotens. Feste Segmente bleiben, wo sie sind; eines,",
+    "bleiben außerdem auf der Seite ihres Knotens. Feste Segmente bleiben, wo sie sind. Eines,",
     "das schon näher an einem Knoten liegt als {@link NODE_MARGIN}, darf sich nur von ihm entfernen.",
     "",
     "@param segment eines der {@link RouteGeometry.segments}",
-    "@returns `[low, high]` auf der {@link Segment.positionAxis}; kann unbegrenzt sein (±Infinity)"
+    "@returns `[low, high]` auf der {@link Segment.positionAxis}, kann unbegrenzt sein (±Infinity)"
   ],
   "271fd2bb12": "die Nachbarn behalten ihre Richtung: route[startIndex - 1] und route[startIndex + 2] bleiben auf ihrer Seite",
   "f87b889091": "ein End-Segment",
